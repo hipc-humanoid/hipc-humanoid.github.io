@@ -346,7 +346,7 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           <h4 class="title is-5 goal-type-title" id="end-effector-position">#5 End-Effector Position</h4>
           <div class="paper-video-row loop-comparison-row">
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/end_effector/static.mp4" aria-label="Static end-effector position goal"></video>
+              <video class="paper-video" style="aspect-ratio: 49 / 31; object-fit: cover; object-position: center;" autoplay muted loop playsinline controls src="./static/video/goal/end_effector/static.mp4" aria-label="Static end-effector position goal"></video>
               <figcaption><b>Static Goal</b></figcaption>
             </figure>
             <figure class="paper-video-item">
@@ -367,7 +367,25 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
               <figcaption><b>Marching</b></figcaption>
             </figure>
           </div>
-          <p class="figure-caption non-gallery-caption"><b>Text as a Motion Prior.</b> Text conditions guide the style and behavior of generated whole-body motion. These examples show running and marching priors used alongside geometric goal conditions.</p>
+          <p class="figure-caption non-gallery-caption"><b>Text as a Motion Style.</b> Text conditions guide the style and behavior of generated whole-body motion. These examples show running and marching styles used alongside geometric goal conditions.</p>
+          <div class="paper-video-row root-position-grid">
+            <figure class="paper-video-item">
+              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/composition/pos_orient.mp4" aria-label="Composed position and orientation goals"></video>
+              <figcaption><b>Position + Orientation</b></figcaption>
+            </figure>
+            <figure class="paper-video-item">
+              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/composition/pos_vel.mp4" aria-label="Composed position and velocity goals"></video>
+              <figcaption><b>Position + Velocity</b></figcaption>
+            </figure>
+            <figure class="paper-video-item">
+              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/composition/orient_vel.mp4" aria-label="Composed orientation and velocity goals"></video>
+              <figcaption><b>Orientation + Velocity</b></figcaption>
+            </figure>
+            <figure class="paper-video-item">
+              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/composition/pos_orient_joint.mp4" aria-label="Composed position, orientation, and joint configuration goals"></video>
+              <figcaption><b>Position + Orientation + Joint</b></figcaption>
+            </figure>
+          </div>
         </div>
         <div class="demo-subsection" id="dynamic-goal-switching">
           <h3 class="title is-4" id="static-and-switching-goal-reaching">1.3 Static and Switching Goal Reaching</h3>
