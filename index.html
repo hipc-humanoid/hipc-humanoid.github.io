@@ -11,6 +11,8 @@
     HIPC: Humanoid Iterative Planning and Control via Goal-Conditioned Motion Closure
   </title>
 
+  <link rel="preload" href="./static/video/teaser/top.mp4" as="video" type="video/mp4" fetchpriority="high">
+  <link rel="preload" href="./static/video/teaser/top-poster.jpg" as="image" fetchpriority="high">
   <link rel="icon" href="./static/images/skateboarding_icon.png">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QZ38WT2YPD"></script>
@@ -41,13 +43,13 @@
 <!-- Title cover with the main teaser video. -->
 <section class="hero is-link is-fullheight title-cover" style="overflow: hidden; position: relative;">
   <div class="hero-video" style="height: 100%; width: 177.77777778vh; min-width: 100%; min-height: 56.25vw;">
-    <video playsinline autoplay muted loop>
+    <video playsinline autoplay muted loop preload="auto" poster="./static/video/teaser/top-poster.jpg">
       <source src="./static/video/teaser/top.mp4" type="video/mp4">
     </video>
   </div>
   <div class="hero-video is-hidden-tablet is-inline-block-mobile"
     style="height: 154.28571428vw; width: 100%; min-width: 64.81481481vh; min-height: 100%;">
-    <video playsinline autoplay muted loop>
+    <video playsinline autoplay muted loop preload="auto" poster="./static/video/teaser/top-poster.jpg">
       <source src="./static/video/teaser/top.mp4" type="video/mp4">
     </video>
   </div>
@@ -242,27 +244,27 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           <p class="figure-caption non-gallery-caption">HIPC reaches root-position goals across different target distances and heights.</p>
           <div class="paper-video-row root-position-grid">
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/position/distance_1.mp4" aria-label="Root position goal at a distance of 1 meter"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/position/distance_1.mp4" aria-label="Root position goal at a distance of 1 meter"></video>
               <figcaption><b>Goal Distance: 1 m</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/position/distance_2.mp4" aria-label="Root position goal at a distance of 2 meters"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/position/distance_2.mp4" aria-label="Root position goal at a distance of 2 meters"></video>
               <figcaption><b>Goal Distance: 2 m</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/position/distance_3.mp4" aria-label="Root position goal at a distance of 3 meters"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/position/distance_3.mp4" aria-label="Root position goal at a distance of 3 meters"></video>
               <figcaption><b>Goal Distance: 3 m</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/position/height_0_4.mp4" aria-label="Root position goal at a height of 0.4 meters"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/position/height_0_4.mp4" aria-label="Root position goal at a height of 0.4 meters"></video>
               <figcaption><b>Goal Height: 0.4 m</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/position/height_0_6.mp4" aria-label="Root position goal at a height of 0.6 meters"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/position/height_0_6.mp4" aria-label="Root position goal at a height of 0.6 meters"></video>
               <figcaption><b>Goal Height: 0.6 m</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/position/height_0_8.mp4" aria-label="Root position goal at a height of 0.8 meters"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/position/height_0_8.mp4" aria-label="Root position goal at a height of 0.8 meters"></video>
               <figcaption><b>Goal Height: 0.8 m</b></figcaption>
             </figure>
           </div>
@@ -270,35 +272,35 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           <h4 class="title is-5 goal-type-title" id="root-orientation">#2 Root Orientation</h4>
           <div class="paper-video-row root-position-grid">
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/orientation/yaw_90.mp4" aria-label="Root-orientation goal with a yaw of 90 degrees"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/yaw_90.mp4" aria-label="Root-orientation goal with a yaw of 90 degrees"></video>
               <figcaption><b>Yaw: 90&deg;</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/orientation/yaw_180.mp4" aria-label="Root-orientation goal with a yaw of 180 degrees"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/yaw_180.mp4" aria-label="Root-orientation goal with a yaw of 180 degrees"></video>
               <figcaption><b>Yaw: 180&deg;</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/orientation/pitch_45.mp4" aria-label="Root-orientation goal with a pitch of 45 degrees"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/pitch_45.mp4" aria-label="Root-orientation goal with a pitch of 45 degrees"></video>
               <figcaption><b>Pitch: 45&deg;</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/orientation/pitch_m45.mp4" aria-label="Root-orientation goal with a pitch of -45 degrees"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/pitch_m45.mp4" aria-label="Root-orientation goal with a pitch of -45 degrees"></video>
               <figcaption><b>Pitch: -45&deg;</b></figcaption>
             </figure>
                         <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/orientation/roll_30.mp4" aria-label="Root-orientation goal with a roll of 30 degrees"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/roll_30.mp4" aria-label="Root-orientation goal with a roll of 30 degrees"></video>
               <figcaption><b>Roll: 30&deg;</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/orientation/roll_m30.mp4" aria-label="Root-orientation goal with a roll of -30 degrees"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/roll_m30.mp4" aria-label="Root-orientation goal with a roll of -30 degrees"></video>
               <figcaption><b>Roll: -30&deg;</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/orientation/roll_30_pitch_40.mp4" aria-label="Root-orientation goal with a roll of 30 degrees and a pitch of 40 degrees"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/roll_30_pitch_40.mp4" aria-label="Root-orientation goal with a roll of 30 degrees and a pitch of 40 degrees"></video>
               <figcaption><b>Roll: 30&deg;, Pitch: 40&deg;</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/orientation/pitch_45_yaw_m90.mp4" aria-label="Root-orientation goal with a pitch of 45 degrees and a yaw of -90 degrees"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/pitch_45_yaw_m90.mp4" aria-label="Root-orientation goal with a pitch of 45 degrees and a yaw of -90 degrees"></video>
               <figcaption><b>Pitch: 45&deg;, Yaw: -90&deg;</b></figcaption>
             </figure>
           </div>
@@ -306,27 +308,27 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           <h4 class="title is-5 goal-type-title" id="root-velocity">#3 Root Velocity</h4>
           <div class="paper-video-row root-position-grid">
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/velocity/forward_0_6.mp4" aria-label="Forward root-velocity goal at 0.6 meters per second"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/velocity/forward_0_6.mp4" aria-label="Forward root-velocity goal at 0.6 meters per second"></video>
               <figcaption><b>Forward: 0.6 m/s</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/velocity/forward_1_0.mp4" aria-label="Forward root-velocity goal at 1.0 meters per second"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/velocity/forward_1_0.mp4" aria-label="Forward root-velocity goal at 1.0 meters per second"></video>
               <figcaption><b>Forward: 1.0 m/s</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/velocity/forward_2_5.mp4" aria-label="Forward root-velocity goal at 2.5 meters per second"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/velocity/forward_2_5.mp4" aria-label="Forward root-velocity goal at 2.5 meters per second"></video>
               <figcaption><b>Forward: 2.5 m/s</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/velocity/backward_1_0.mp4" aria-label="Backward root-velocity goal at 1.0 meters per second"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/velocity/backward_1_0.mp4" aria-label="Backward root-velocity goal at 1.0 meters per second"></video>
               <figcaption><b>Backward: 1.0 m/s</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/velocity/left_1_0.mp4" aria-label="Leftward root-velocity goal at 1.0 meters per second"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/velocity/left_1_0.mp4" aria-label="Leftward root-velocity goal at 1.0 meters per second"></video>
               <figcaption><b>Left: 1.0 m/s</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/velocity/right_1_0.mp4" aria-label="Rightward root-velocity goal at 1.0 meters per second"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/velocity/right_1_0.mp4" aria-label="Rightward root-velocity goal at 1.0 meters per second"></video>
               <figcaption><b>Right: 1.0 m/s</b></figcaption>
             </figure>
           </div>
@@ -334,11 +336,11 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           <h4 class="title is-5 goal-type-title" id="joint-configuration">#4 Joint Configuration</h4>
           <div class="paper-video-row loop-comparison-row">
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/joint/half_squat.mp4" aria-label="Half-squat joint-configuration goal"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/joint/half_squat.mp4" aria-label="Half-squat joint-configuration goal"></video>
               <figcaption><b>Half Squat</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/joint/upper_body_stretch.mp4" aria-label="Upper-body stretch joint-configuration goal"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/joint/upper_body_stretch.mp4" aria-label="Upper-body stretch joint-configuration goal"></video>
               <figcaption><b>Upper Body Stretch</b></figcaption>
             </figure>
           </div>
@@ -346,43 +348,44 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           <h4 class="title is-5 goal-type-title" id="end-effector-position">#5 End-Effector Position</h4>
           <div class="paper-video-row loop-comparison-row">
             <figure class="paper-video-item">
-              <video class="paper-video" style="aspect-ratio: 49 / 31; object-fit: cover; object-position: center;" autoplay muted loop playsinline controls src="./static/video/goal/end_effector/static.mp4" aria-label="Static end-effector position goal"></video>
+              <video class="paper-video" style="aspect-ratio: 49 / 31; object-fit: cover; object-position: center;" autoplay muted loop playsinline controls data-src="./static/video/goal/end_effector/static.mp4" aria-label="Static end-effector position goal"></video>
               <figcaption><b>Static Goal</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/end_effector/dynamic.mp4" aria-label="Dynamic end-effector position goal"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/end_effector/dynamic.mp4" aria-label="Dynamic end-effector position goal"></video>
               <figcaption><b>Dynamic Goal</b></figcaption>
             </figure>
           </div>
         </div>
         <div class="demo-subsection" id="text-conditioned-motion-priors">
           <h3 class="title is-4" id="composed-goals">1.2 Composed Goals</h3>
+          <p class="figure-caption non-gallery-caption">HIPC supports flexible combinations of fine-grained geometric goals, along with text instructions that guide motion style.</p>
           <div class="paper-video-row motion-prior-row">
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/text/run.mp4" aria-label="Running motion prior"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/text/run.mp4" aria-label="Running motion prior"></video>
               <figcaption><b>Running</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/text/march.mp4" aria-label="Marching motion prior"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/text/march.mp4" aria-label="Marching motion prior"></video>
               <figcaption><b>Marching</b></figcaption>
             </figure>
           </div>
           <p class="figure-caption non-gallery-caption"><b>Text as a Motion Style.</b> Text conditions guide the style and behavior of generated whole-body motion. These examples show running and marching styles used alongside geometric goal conditions.</p>
           <div class="paper-video-row root-position-grid">
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/composition/pos_orient.mp4" aria-label="Composed position and orientation goals"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/composition/pos_orient.mp4" aria-label="Composed position and orientation goals"></video>
               <figcaption><b>Position + Orientation</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/composition/pos_vel.mp4" aria-label="Composed position and velocity goals"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/composition/pos_vel.mp4" aria-label="Composed position and velocity goals"></video>
               <figcaption><b>Position + Velocity</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/composition/orient_vel.mp4" aria-label="Composed orientation and velocity goals"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/composition/orient_vel.mp4" aria-label="Composed orientation and velocity goals"></video>
               <figcaption><b>Orientation + Velocity</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/composition/pos_orient_joint.mp4" aria-label="Composed position, orientation, and joint configuration goals"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/composition/pos_orient_joint.mp4" aria-label="Composed position, orientation, and joint configuration goals"></video>
               <figcaption><b>Position + Orientation + Joint</b></figcaption>
             </figure>
           </div>
@@ -391,11 +394,11 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           <h3 class="title is-4" id="static-and-switching-goal-reaching">1.3 Static and Switching Goal Reaching</h3>
           <div class="paper-video-row loop-comparison-row dynamic-goal-row">
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/goal_attraction.mp4" aria-label="Root-position goal attraction"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/goal_attraction.mp4" aria-label="Root-position goal attraction"></video>
               <figcaption><b>Goal Attraction</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/goal/goal_switching.mp4" aria-label="Dynamic goal switching"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/goal_switching.mp4" aria-label="Dynamic goal switching"></video>
               <figcaption><b>Dynamic Goal Switching</b></figcaption>
             </figure>
           </div>
@@ -405,11 +408,11 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           <h3 class="title is-4" id="real-world-goal-tracking-title">1.4 Real-World Goal Tracking</h3>
           <div class="paper-video-row loop-comparison-row">
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/real/open_loop.mp4" aria-label="Real-world open-loop goal tracking"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/real/open_loop.mp4" aria-label="Real-world open-loop goal tracking"></video>
               <figcaption><b>Open-Loop</b></figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/real/closed_loop.mp4" aria-label="Real-world closed-loop goal tracking with HIPC"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/real/closed_loop.mp4" aria-label="Real-world closed-loop goal tracking with HIPC"></video>
               <figcaption><b>Closed-Loop (HIPC)</b></figcaption>
             </figure>
           </div>
@@ -429,7 +432,7 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           <h3 class="title is-4" id="robustness-under-perturbations">2.1 Robustness under Perturbations</h3>
           <div class="paper-video-row">
             <div class="paper-video-item">
-              <video class="paper-video" style="height: auto;" autoplay muted loop playsinline controls src="./static/video/recovery/cube_rain.mp4"></video>
+              <video class="paper-video" style="height: auto;" autoplay muted loop playsinline controls data-src="./static/video/recovery/cube_rain.mp4"></video>
             </div>
           </div>
           <p class="figure-caption non-gallery-caption">HIPC corrects spatial drift and maintains the desired motion under persistent physical perturbations.</p>
@@ -438,13 +441,13 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           <h3 class="title is-4" id="fall-recovery-and-get-up">2.2 Fall Recovery &amp; Get-Up</h3>
           <div class="paper-video-row">
             <div class="paper-video-item">
-              <video class="paper-video" style="height: auto;" autoplay muted loop playsinline controls src="./static/video/recovery/getup.mp4"></video>
+              <video class="paper-video" style="height: auto;" autoplay muted loop playsinline controls data-src="./static/video/recovery/getup.mp4"></video>
             </div>
           </div>
           <p class="figure-caption non-gallery-caption">The humanoid recovers from falls caused by large disturbances and resumes tracking the desired motion.</p>
           <div class="paper-video-row">
             <div class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls src="./static/video/real/robot_fall.mp4"></video>
+              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/real/robot_fall.mp4"></video>
             </div>
           </div>
           <p class="figure-caption non-gallery-caption"><b>Real-World Recovery.</b> The humanoid recovers from a fall and returns to a standing posture.</p>
@@ -465,27 +468,27 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           <p class="figure-caption non-gallery-caption">We compare HIPC with TextOp, OMG, Kimodo, and ARDY. For each comparison case, both the input motion history and the future root positions used as planar goals are sampled from 100STYLE. All methods are connected to the same SONIC tracker under the same closed-loop protocol. The videos below show the resulting planning-and-control executions after SONIC tracking, alongside the corresponding ground-truth motions.</p>
           <div class="paper-video-row" style="max-width: 840px;">
             <div class="paper-video-item" style="width: 100%;">
-              <video class="paper-video" style="width: 100%; height: auto;" autoplay muted loop playsinline controls src="./static/video/baselines/case_07.mp4" aria-label="Baseline comparison case 07"></video>
+              <video class="paper-video" style="width: 100%; height: auto;" autoplay muted loop playsinline controls data-src="./static/video/baselines/case_07.mp4" aria-label="Baseline comparison case 07"></video>
             </div>
           </div>
           <div class="paper-video-row" style="max-width: 840px;">
             <div class="paper-video-item" style="width: 100%;">
-              <video class="paper-video" style="width: 100%; height: auto;" autoplay muted loop playsinline controls src="./static/video/baselines/case_10.mp4" aria-label="Baseline comparison case 10"></video>
+              <video class="paper-video" style="width: 100%; height: auto;" autoplay muted loop playsinline controls data-src="./static/video/baselines/case_10.mp4" aria-label="Baseline comparison case 10"></video>
             </div>
           </div>
           <div class="paper-video-row" style="max-width: 840px;">
             <div class="paper-video-item" style="width: 100%;">
-              <video class="paper-video" style="width: 100%; height: auto;" autoplay muted loop playsinline controls src="./static/video/baselines/case_23.mp4" aria-label="Baseline comparison case 23"></video>
+              <video class="paper-video" style="width: 100%; height: auto;" autoplay muted loop playsinline controls data-src="./static/video/baselines/case_23.mp4" aria-label="Baseline comparison case 23"></video>
             </div>
           </div>
           <div class="paper-video-row" style="max-width: 840px;">
             <div class="paper-video-item" style="width: 100%;">
-              <video class="paper-video" style="width: 100%; height: auto;" autoplay muted loop playsinline controls src="./static/video/baselines/case_84.mp4" aria-label="Baseline comparison case 84"></video>
+              <video class="paper-video" style="width: 100%; height: auto;" autoplay muted loop playsinline controls data-src="./static/video/baselines/case_84.mp4" aria-label="Baseline comparison case 84"></video>
             </div>
           </div>
           <div class="paper-video-row" style="max-width: 840px;">
             <div class="paper-video-item" style="width: 100%;">
-              <video class="paper-video" style="width: 100%; height: auto;" autoplay muted loop playsinline controls src="./static/video/baselines/case_99.mp4" aria-label="Baseline comparison case 99"></video>
+              <video class="paper-video" style="width: 100%; height: auto;" autoplay muted loop playsinline controls data-src="./static/video/baselines/case_99.mp4" aria-label="Baseline comparison case 99"></video>
             </div>
           </div>
         </div>
@@ -494,11 +497,11 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           <p class="figure-caption non-gallery-caption">In the open-loop setting, the planner autoregressively generates motion based on its own predicted history, without feedback from physical execution. This causes spatial drift to accumulate, leading to an increasing error between the realized state and the reference motion. HIPC instead feeds back the realized state to re-anchor the planning history and update future motion references, enabling correction when physical execution deviates from the plan.</p>
           <div class="paper-video-row loop-comparison-row">
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay controls muted loop playsinline src="./static/video/ablation/open_loop.mp4" aria-label="Open-loop motion planning"></video>
+              <video class="paper-video" autoplay controls muted loop playsinline data-src="./static/video/ablation/open_loop.mp4" aria-label="Open-loop motion planning"></video>
               <figcaption><b>Open-Loop</b><br>Planning from predicted history</figcaption>
             </figure>
             <figure class="paper-video-item">
-              <video class="paper-video" autoplay controls muted loop playsinline src="./static/video/ablation/closed_loop.mp4" aria-label="Closed-loop motion planning with HIPC"></video>
+              <video class="paper-video" autoplay controls muted loop playsinline data-src="./static/video/ablation/closed_loop.mp4" aria-label="Closed-loop motion planning with HIPC"></video>
               <figcaption><b>Closed-Loop (HIPC)</b><br>Replanning with realized state</figcaption>
             </figure>
           </div>
@@ -520,7 +523,7 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           <p class="figure-caption non-gallery-caption">Starting near the center of the maze, the humanoid follows waypoints from an occupancy-map-based A* planner with obstacle inflation through the corridors toward the exit.</p>
           <div class="paper-video-row">
             <div class="paper-video-item">
-              <video class="paper-video" style="width: min(680px, 100%); height: auto;" autoplay muted loop playsinline controls src="./static/video/navigation/astar_maze.mp4" aria-label="A*-guided maze navigation"></video>
+              <video class="paper-video" style="width: min(680px, 100%); height: auto;" autoplay muted loop playsinline controls data-src="./static/video/navigation/astar_maze.mp4" aria-label="A*-guided maze navigation"></video>
             </div>
           </div>
         </div>
@@ -532,32 +535,32 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           <p class="figure-caption non-gallery-caption">We evaluate VLN-guided indoor navigation in six Replica scenes imported into Isaac Sim. OmniNav uses visual observations and language instructions to provide dynamically updated waypoints, which HIPC executes as egocentric goals. Each example below pairs an input frame with the humanoid execution video.</p>
         <div class="scene-experiment-list">
           <div style="width: 100%;">
-            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/1.png" alt="Scene experiment 1"><video class="paper-video" autoplay muted loop playsinline controls src="./static/video/video_vln/r1.mp4"></video></div>
+            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/1.png" alt="Scene experiment 1"><video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/video_vln/r1.mp4"></video></div>
             <p class="figure-caption non-gallery-caption" style="margin-bottom: 0;"><b>Case #1 — Instruction:</b> Go straight, step out of the door, and stop immediately.</p>
           </div><br><br>
 
           <div style="width: 100%;">
-            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/2.png" alt="Scene experiment 2"><video class="paper-video" autoplay muted loop playsinline controls src="./static/video/video_vln/r2.mp4"></video></div>
+            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/2.png" alt="Scene experiment 2"><video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/video_vln/r2.mp4"></video></div>
             <p class="figure-caption non-gallery-caption" style="margin-bottom: 0;"><b>Case #2 — Instruction:</b> Walk to the right and forward, then enter the first door on the right and stop.</p>
           </div><br><br>
 
           <div style="width: 100%;">
-            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/3.png" alt="Scene experiment 3"><video class="paper-video" autoplay muted loop playsinline controls src="./static/video/video_vln/r3.mp4"></video></div>
+            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/3.png" alt="Scene experiment 3"><video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/video_vln/r3.mp4"></video></div>
             <p class="figure-caption non-gallery-caption" style="margin-bottom: 0;"><b>Case #3 — Instruction:</b> Go straight and walk into the open door on the right.</p>
           </div><br><br>
 
           <div style="width: 100%;">
-            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/4.png" alt="Scene experiment 4"><video class="paper-video" autoplay muted loop playsinline controls src="./static/video/video_vln/r4.mp4"></video></div>
+            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/4.png" alt="Scene experiment 4"><video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/video_vln/r4.mp4"></video></div>
             <p class="figure-caption non-gallery-caption" style="margin-bottom: 0;"><b>Case #4 — Instruction:</b> Go straight, passing through the narrow gap between the blue chair and the blue low sofa. Then stop.</p>
           </div><br><br>
 
           <div style="width: 100%;">
-            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/5.png" alt="Scene experiment 5"><video class="paper-video" autoplay muted loop playsinline controls src="./static/video/video_vln/r6.mp4"></video></div>
+            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/5.png" alt="Scene experiment 5"><video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/video_vln/r6.mp4"></video></div>
             <p class="figure-caption non-gallery-caption" style="margin-bottom: 0;"><b>Case #5 — Instruction:</b> Go straight, passing the bed, and stop.</p>
           </div><br><br>
 
           <div style="width: 100%;">
-            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/6.png" alt="Scene experiment 6"><video class="paper-video" autoplay muted loop playsinline controls src="./static/video/video_vln/r5.mp4"></video></div>
+            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/6.png" alt="Scene experiment 6"><video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/video_vln/r5.mp4"></video></div>
             <p class="figure-caption non-gallery-caption" style="margin-bottom: 0;"><b>Case #6 — Instruction:</b> Go straight and stop in front of the dark blue sofa.</p>
           </div>
         </div>

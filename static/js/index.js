@@ -20,6 +20,32 @@ document.addEventListener('DOMContentLoaded', () => {
 	});
 });
 
+// Start below-the-fold videos only as visitors approach them.
+document.addEventListener('DOMContentLoaded', () => {
+  const videos = [...document.querySelectorAll('video[data-src]')]
+    .filter((video) => !video.closest('.video-slot'));
+  const loadVideo = (video) => {
+    video.src = video.dataset.src;
+    delete video.dataset.src;
+    video.load();
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    videos.forEach(loadVideo);
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      loadVideo(entry.target);
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '300px 0px' });
+
+  videos.forEach((video) => observer.observe(video));
+});
+
 
 // Reserved video paths are configured only in index.html via data-src.
 document.addEventListener('DOMContentLoaded', () => {
