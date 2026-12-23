@@ -189,7 +189,7 @@ const trials = [
 ]
 const modes = {
   'Individual goals': {'Root position':[0,6], 'Root orientation':[6,14], 'Root velocity':[14,20], 'Joint configuration':[20,22], 'End-effector position':[22,24]},
-  'Composed goals': {'Geometric goals':[26,30], 'Semantic conditions':[24,26]},
+  'Composed goals': {'Geometric goals':[26,30], 'Semantic instructions':[24,26]},
   'Switching goals': {'Goal updates':[30,32]}
 }
 options($('modes'), Object.keys(modes), m => {
