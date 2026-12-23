@@ -11,7 +11,6 @@
     HIPC: Humanoid Iterative Planning and Control via Goal-Conditioned Motion Closure
   </title>
 
-  <link rel="preload" href="./static/video/teaser/top.mp4" as="video" type="video/mp4" fetchpriority="high">
   <link rel="preload" href="./static/video/teaser/top-poster.jpg" as="image" fetchpriority="high">
   <link rel="icon" href="./static/images/skateboarding_icon.png">
   <!-- Google tag (gtag.js) -->
@@ -24,98 +23,30 @@
     gtag('config', 'G-QZ38WT2YPD');
   </script>
 
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
-
-  <meta property="og:image" content="./static/images/teaser.svg" />
-  <meta property="og:image:secure" content="./static/images/teaser.svg" />
+    <link rel="stylesheet" href="static/css/showcase.css">
+  <script defer src="static/js/showcase.js"></script>
 </head>
-
 <body>
-<!-- Title cover with the main teaser video. -->
-<section class="hero is-link is-fullheight title-cover" style="overflow: hidden; position: relative;">
-  <div class="hero-video" style="height: 100%; width: 177.77777778vh; min-width: 100%; min-height: 56.25vw;">
-    <video playsinline autoplay muted loop preload="auto" poster="./static/video/teaser/top-poster.jpg">
-      <source src="./static/video/teaser/top.mp4" type="video/mp4">
-    </video>
+<header>
+  <a class="brand" href="#top">HIPC</a>
+  <nav><a href="#method">Motion Closure</a><a href="#demos">Goal Reaching</a><a href="#recovery">Robustness &amp; Recovery</a><a href="#results">Evaluation</a><a href="#navigation">Navigation</a><a href="#bibtex">Citation</a></nav>
+  <a href="static/hipc.pdf">Paper ↗</a>
+</header>
+<main>
+<section id="top">
+  <video muted playsinline loop preload="none" poster="static/video/teaser/top-poster.jpg" src="static/video/teaser/top.mp4" aria-label="HIPC overview"></video>
+  <div class="wrap">
+    <div id="cover-title" aria-hidden="true"></div>
+    <div class="links"><a href="#demos">Explore goals ↓</a><a href="static/hipc.pdf">Paper ↗</a><a href="https://arxiv.org/abs/2610.41334">arXiv ↗</a></div>
+    <a class="soon" href="https://hipc-humanoid.github.io/">Code (coming soon)</a>
   </div>
-  <div class="hero-video is-hidden-tablet is-inline-block-mobile"
-    style="height: 154.28571428vw; width: 100%; min-width: 64.81481481vh; min-height: 100%;">
-    <video playsinline autoplay muted loop preload="auto" poster="./static/video/teaser/top-poster.jpg">
-      <source src="./static/video/teaser/top.mp4" type="video/mp4">
-    </video>
-  </div>
-  <div class="overlay"></div>
-  <!-- Hero content: will be in the middle -->
-  <div class="hero-body">
-    <div class="container has-text-centered">
-      <h1 class="title is-1 publication-title is-size-1-mobile" style="font-size: 6rem;">
-        <span style="color: #ff9900;">HIPC</span>
-      </h1>
-      <h1 class="subtitle is-1 publication-title is-size-4-mobile" style="font-size: 4rem;">
-      <span style="color: #ff9900;">H</span>umanoid 
-      <span style="color: #ff9900;">I</span>terative
-      <span style="color: #ff9900;">P</span>lanning
-      and
-      <span style="color: #ff9900;">C</span>ontrol 
-      <br> via Goal-Conditioned Motion Closure
-      </h1>
-
-    </div>
-
-  </div>
-
+  <button id="motion" hidden>Play video</button>
 </section>
-
-
-<section class="hero">
-  <nav class="toc" aria-label="Page content">
-    <h3>Content</h3>
-    <hr>
-    <ul>
-      <li><a href="#abstract-title">Abstract</a></li>
-      <li><a href="#goal-conditioned-tracking">1. Goal-Conditioned Tracking</a></li>
-      <li class="toc-subsection"><a href="#individual-goals">1.1 Individual Goals</a></li>
-      <li class="toc-subsection toc-subsubsection"><a href="#root-position" data-parent="#individual-goals">#1 Root Position</a></li>
-      <li class="toc-subsection toc-subsubsection"><a href="#root-orientation" data-parent="#individual-goals">#2 Root Orientation</a></li>
-      <li class="toc-subsection toc-subsubsection"><a href="#root-velocity" data-parent="#individual-goals">#3 Root Velocity</a></li>
-      <li class="toc-subsection toc-subsubsection"><a href="#joint-configuration" data-parent="#individual-goals">#4 Joint Configuration</a></li>
-      <li class="toc-subsection toc-subsubsection"><a href="#end-effector-position" data-parent="#individual-goals">#5 End-Effector Position</a></li>
-      <li class="toc-subsection"><a href="#composed-goals">1.2 Composed Goals</a></li>
-      <li class="toc-subsection"><a href="#static-and-switching-goal-reaching">1.3 Static and Switching Goal Reaching</a></li>
-      <li class="toc-subsection"><a href="#real-world-goal-tracking-title">1.4 Real-World Goal Tracking</a></li>
-      <li><a href="#robust-tracking-and-recovery">2. Robust Tracking &amp; Recovery</a></li>
-      <li class="toc-subsection"><a href="#robustness-under-perturbations">2.1 Robustness under Perturbations</a></li>
-      <li class="toc-subsection"><a href="#fall-recovery-and-get-up">2.2 Fall Recovery &amp; Get-Up</a></li>
-      <li><a href="#comparison-experiments">3. Comparison Experiments</a></li>
-      <li class="toc-subsection"><a href="#baseline-comparison">3.1 Baseline Comparison</a></li>
-      <li class="toc-subsection"><a href="#open-loop-vs-closed-loop">3.2 Open-Loop vs. Closed-Loop</a></li>
-      <li><a href="#scene-navigation-title">4. Scene Navigation</a></li>
-      <li class="toc-subsection"><a href="#a-guided-maze-navigation">4.1 A*-Guided Maze Navigation</a></li>
-      <li class="toc-subsection"><a href="#vln-guided-indoor-navigation">4.2 VLN-Guided Indoor Navigation</a></li>
-      <li><a href="#conclusion-title">Conclusion</a></li>
-    </ul>
-  </nav>
-  <div class="hero-body">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title" id="main-title">
-            <span style="color: #ff9900;">HIPC</span>: <span style="color: #ff9900;">H</span>umanoid <span
-              style="color: #ff9900;">I</span>terative <span style="color: #ff9900;">P</span>lanning and <span
-              style="color: #ff9900;">C</span>ontrol 
-              <br> via Goal-Conditioned Motion Closure
-          </h1>
-          <!-- Authors -->
-          <div class="is-size-5 publication-authors" style="line-height: 1.6; margin-top: 10px; color: #000;">
+<h1 class="wrap" id="paper-title"><span class="name">HIPC<span class="colon">:</span></span> <span class="subject"><span>H</span>umanoid <span>I</span>terative <span>P</span>lanning and <span>C</span>ontrol</span>
+  <span class="subtitle">via Goal-Conditioned Motion Closure</span>
+</h1>
+<div class="credits wrap">
+<div class="is-size-5 publication-authors">
             <span class="author-block">
                <a href="https://blattvorhang.github.io/" target="_blank" rel="noopener noreferrer">Yi Han</a><sup>1*</sup>,
             </span>
@@ -138,7 +69,7 @@
               <a href="https://scholar.google.com/citations?user=seNYsXsAAAAJ" target="_blank" rel="noopener noreferrer">Liang Li</a><sup>7</sup>,
             </span>
           </div>
-          <div class="is-size-5 publication-authors" style="line-height: 1.8; color: #000;">
+          <div class="is-size-5 publication-authors">
             <span class="author-block">
               <a href="https://ldt29.github.io/" target="_blank" rel="noopener noreferrer">Dongting Li</a><sup>7</sup>,
             </span>
@@ -159,62 +90,22 @@
             </span>
           </div>
 
-          <div class="is-size-6 publication-authors" style="margin-top: 12px; margin-bottom: 12px;">
-            <sup style="color: #ff9900;">*</sup>Equal Contribution &nbsp;&nbsp; <sup style="color: #ff9900;">†</sup>Equal Advising
-          </div>
-
           <!-- Institution Names -->
-          <div class="institution-names" style="font-family: 'Google Sans', sans-serif; font-size: 1rem; color: #555; line-height: 1.6;">
+          <div class="institution-names">
             <sup>1</sup> SJTU &nbsp;&nbsp; <sup>2</sup> HKUST(GZ) &nbsp;&nbsp; <sup>3</sup> Noitom Robotics &nbsp;&nbsp; <sup>4</sup> ShanghaiTech &nbsp;&nbsp; <sup>5</sup> ZJU &nbsp;&nbsp; <sup>6</sup> HKU &nbsp;&nbsp; <sup>7</sup> THU
           </div>
-
-          <!-- Publication links -->
-          <div class="publication-links" style="margin-top: 15px;">
-            <span class="link-block">
-              <a href="./static/hipc.pdf" class="external-link button is-normal is-rounded is-dark" style="margin: 5px;">
-                <span class="icon">
-                  <img src="./static/images/pdf.svg" alt="PDF" />
-                </span>
-                <span>PDF</span>
-              </a>
-            </span>
-            <span class="link-block">
-              <a href="https://arxiv.org/abs/2610.41334" class="external-link button is-normal is-rounded is-dark" style="margin: 5px;">
-                <span class="icon">
-                  <img src="./static/images/arxiv.svg" alt="arXiv" />
-                </span>
-                <span>arXiv</span>
-              </a>
-            </span>
-            <span class="link-block">
-              <a href="https://hipc-humanoid.github.io/" class="external-link button is-normal is-rounded is-dark" style="margin: 5px;">
-                <span class="icon">
-                  <img src="./static/images/github.svg" alt="GitHub" style="filter: invert(1);" />
-                </span>
-                <span>Code (coming soon)</span>
-              </a>
-            </span>
+          <div class="is-size-6 publication-authors">
+            <sup>*</sup>Equal contribution &nbsp;&nbsp; <sup>†</sup>Corresponding author
           </div>
-        </div>
-      </div>
-    </div>
-    <!-- MEDIA SLOT: Teaser image. Replace the image file or change only img src below. -->
-    <div class="teaser-image-container">
-      <img class="teaser-image" src="./static/images/teaser.svg" alt="HIPC teaser" />
-    </div>
-  </div>
-</section>
 
 
-<section class="section" id="abstract">
-  <div class="container">
-    <!-- Abstract. -->
-    <h2 class="title is-2" id="abstract-title">Abstract</h2>
-    <div class="columns is-centered">
-      <div class="column is-four-fifths">
-        <div class="content has-text-justified">
-          <p>
-Recent generative models are widely used to provide whole-body motion for humanoid tracking. Current methods combine motion generators with controllers in an open-loop paradigm, which leads to critical issues: tracking errors can accumulate into spatial drift, and the planner cannot adapt to unexpected physical disturbances without feedback from physical execution. 
+</div>
+<div class="wrap" id="overview">
+  <img src="static/images/teaser.svg" loading="lazy" alt="HIPC overview and examples of goal tracking">
+  <article id="abstract">
+    <h2>Abstract</h2>
+    <p>
+Recent generative models are widely used to provide whole-body motion for humanoid tracking. Current methods combine motion generators with controllers in an open-loop paradigm, which leads to critical issues: tracking errors can accumulate into spatial drift, and the planner cannot adapt to unexpected physical disturbances without feedback from physical execution.
 However, directly feeding realized states back to the planner in a closed loop can cause discontinuities, resulting in physical jitter and even falls, since such states are out of distribution during training.
 To bridge this gap, we propose HIPC, a real-time Humanoid Iterative Planning and Control framework that couples a generative model with motion tracking into a unified planning-and-control paradigm.
 HIPC introduces a goal-conditioned motion planning trained with a canonical motion representation that avoids gimbal-lock singularities under extreme orientations and supports motion generation on diverse geometric and semantic conditions.
@@ -222,528 +113,83 @@ Then, HIPC adopts two strategies, deviation-decayed recovery and history re-anch
 Finally, HIPC operates a real-time asynchronous planning-and-control system, with latency compensation to reduce temporal mismatch for inference delay.
 Extensive experiments confirm the effectiveness of HIPC under switching and composition of diverse conditions. Results show that HIPC achieves state-of-the-art goal-reaching accuracy among existing methods while simultaneously demonstrating robustness to physical perturbations and the ability to recover from falls.
           </p>
-
-        </div>
-      </div>
-    </div>
+  </article>
+</div>
+<section id="method" class="wrap">
+  <h2>Motion Closure</h2>
+  <p>Tracking errors can accumulate into spatial drift. To close the loop between planning and control, HIPC applies the current tracking deviation to each frame of the generated history. The resulting hybrid history is anchored at the latest realized state and preserves the kinematic structure of the generated motion.</p>
+  <div id="environment" class="choices"></div>
+  <div class="pair">
+    <figure><video id="open" muted playsinline aria-label="Open-loop execution"></video><figcaption>Open-loop planning <span>Generated history</span></figcaption></figure>
+    <figure><video id="closed" muted playsinline aria-label="HIPC replanning with realized-state feedback"></video><figcaption><strong>HIPC</strong> <span>Replanning with realized-state feedback</span></figcaption></figure>
   </div>
+  <div class="choices"><button id="toggle">Play both</button><button id="restart">↺ Restart both</button></div>
+  <p>HIPC replans asynchronously at 2 Hz, while SONIC tracks the latest reference at 50 Hz. The previous reference remains active until the new one takes effect.</p>
+
 </section>
-
-
-<section class="section" id="goal-planning-control">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-2" id="goal-conditioned-tracking">1. Goal-Conditioned Tracking</h2>
-        <p class="figure-caption non-gallery-caption">HIPC generates whole-body motion references from geometric and semantic conditions, and closes the loop with physical execution. These examples show goal reaching, online goal updates, and real-world deployment.</p>
-        <div class="demo-subsection" id="goal-conditions">
-          <h3 class="title is-4" id="individual-goals">1.1 Individual Goals</h3>
-          <p class="figure-caption non-gallery-caption">HIPC supports geometric goal conditions at different levels of the humanoid state and body configuration.</p>
-
-          <h4 class="title is-5 goal-type-title" id="root-position">#1 Root Position</h4>
-          <p class="figure-caption non-gallery-caption">HIPC reaches root-position goals across different target distances and heights.</p>
-          <div class="paper-video-row root-position-grid">
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/position/distance_1.mp4" aria-label="Root position goal at a distance of 1 meter"></video>
-              <figcaption><b>Goal Distance: 1 m</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/position/distance_2.mp4" aria-label="Root position goal at a distance of 2 meters"></video>
-              <figcaption><b>Goal Distance: 2 m</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/position/distance_3.mp4" aria-label="Root position goal at a distance of 3 meters"></video>
-              <figcaption><b>Goal Distance: 3 m</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/position/height_0_4.mp4" aria-label="Root position goal at a height of 0.4 meters"></video>
-              <figcaption><b>Goal Height: 0.4 m</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/position/height_0_6.mp4" aria-label="Root position goal at a height of 0.6 meters"></video>
-              <figcaption><b>Goal Height: 0.6 m</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/position/height_0_8.mp4" aria-label="Root position goal at a height of 0.8 meters"></video>
-              <figcaption><b>Goal Height: 0.8 m</b></figcaption>
-            </figure>
-          </div>
-
-          <h4 class="title is-5 goal-type-title" id="root-orientation">#2 Root Orientation</h4>
-          <div class="paper-video-row root-position-grid">
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/yaw_90.mp4" aria-label="Root-orientation goal with a yaw of 90 degrees"></video>
-              <figcaption><b>Yaw: 90&deg;</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/yaw_180.mp4" aria-label="Root-orientation goal with a yaw of 180 degrees"></video>
-              <figcaption><b>Yaw: 180&deg;</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/pitch_45.mp4" aria-label="Root-orientation goal with a pitch of 45 degrees"></video>
-              <figcaption><b>Pitch: 45&deg;</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/pitch_m45.mp4" aria-label="Root-orientation goal with a pitch of -45 degrees"></video>
-              <figcaption><b>Pitch: -45&deg;</b></figcaption>
-            </figure>
-                        <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/roll_30.mp4" aria-label="Root-orientation goal with a roll of 30 degrees"></video>
-              <figcaption><b>Roll: 30&deg;</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/roll_m30.mp4" aria-label="Root-orientation goal with a roll of -30 degrees"></video>
-              <figcaption><b>Roll: -30&deg;</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/roll_30_pitch_40.mp4" aria-label="Root-orientation goal with a roll of 30 degrees and a pitch of 40 degrees"></video>
-              <figcaption><b>Roll: 30&deg;, Pitch: 40&deg;</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/orientation/pitch_45_yaw_m90.mp4" aria-label="Root-orientation goal with a pitch of 45 degrees and a yaw of -90 degrees"></video>
-              <figcaption><b>Pitch: 45&deg;, Yaw: -90&deg;</b></figcaption>
-            </figure>
-          </div>
-
-          <h4 class="title is-5 goal-type-title" id="root-velocity">#3 Root Velocity</h4>
-          <div class="paper-video-row root-position-grid">
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/velocity/forward_0_6.mp4" aria-label="Forward root-velocity goal at 0.6 meters per second"></video>
-              <figcaption><b>Forward: 0.6 m/s</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/velocity/forward_1_0.mp4" aria-label="Forward root-velocity goal at 1.0 meters per second"></video>
-              <figcaption><b>Forward: 1.0 m/s</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/velocity/forward_2_5.mp4" aria-label="Forward root-velocity goal at 2.5 meters per second"></video>
-              <figcaption><b>Forward: 2.5 m/s</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/velocity/backward_1_0.mp4" aria-label="Backward root-velocity goal at 1.0 meters per second"></video>
-              <figcaption><b>Backward: 1.0 m/s</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/velocity/left_1_0.mp4" aria-label="Leftward root-velocity goal at 1.0 meters per second"></video>
-              <figcaption><b>Left: 1.0 m/s</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/velocity/right_1_0.mp4" aria-label="Rightward root-velocity goal at 1.0 meters per second"></video>
-              <figcaption><b>Right: 1.0 m/s</b></figcaption>
-            </figure>
-          </div>
-
-          <h4 class="title is-5 goal-type-title" id="joint-configuration">#4 Joint Configuration</h4>
-          <div class="paper-video-row loop-comparison-row">
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/joint/half_squat.mp4" aria-label="Half-squat joint-configuration goal"></video>
-              <figcaption><b>Half Squat</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/joint/upper_body_stretch.mp4" aria-label="Upper-body stretch joint-configuration goal"></video>
-              <figcaption><b>Upper Body Stretch</b></figcaption>
-            </figure>
-          </div>
-
-          <h4 class="title is-5 goal-type-title" id="end-effector-position">#5 End-Effector Position</h4>
-          <div class="paper-video-row loop-comparison-row">
-            <figure class="paper-video-item">
-              <video class="paper-video" style="aspect-ratio: 49 / 31; object-fit: cover; object-position: center;" autoplay muted loop playsinline controls data-src="./static/video/goal/end_effector/static.mp4" aria-label="Static end-effector position goal"></video>
-              <figcaption><b>Static Goal</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/end_effector/dynamic.mp4" aria-label="Dynamic end-effector position goal"></video>
-              <figcaption><b>Dynamic Goal</b></figcaption>
-            </figure>
-          </div>
-        </div>
-        <div class="demo-subsection" id="text-conditioned-motion-priors">
-          <h3 class="title is-4" id="composed-goals">1.2 Composed Goals</h3>
-          <p class="figure-caption non-gallery-caption">HIPC supports flexible combinations of fine-grained geometric goals, along with text instructions that guide motion style.</p>
-          <div class="paper-video-row motion-prior-row">
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/text/run.mp4" aria-label="Running motion prior"></video>
-              <figcaption><b>Running</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/text/march.mp4" aria-label="Marching motion prior"></video>
-              <figcaption><b>Marching</b></figcaption>
-            </figure>
-          </div>
-          <p class="figure-caption non-gallery-caption"><b>Text as a Motion Style.</b> Text conditions guide the style and behavior of generated whole-body motion. These examples show running and marching styles used alongside geometric goal conditions.</p>
-          <div class="paper-video-row root-position-grid">
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/composition/pos_orient.mp4" aria-label="Composed position and orientation goals"></video>
-              <figcaption><b>Position + Orientation</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/composition/pos_vel.mp4" aria-label="Composed position and velocity goals"></video>
-              <figcaption><b>Position + Velocity</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/composition/orient_vel.mp4" aria-label="Composed orientation and velocity goals"></video>
-              <figcaption><b>Orientation + Velocity</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/composition/pos_orient_joint.mp4" aria-label="Composed position, orientation, and joint configuration goals"></video>
-              <figcaption><b>Position + Orientation + Joint</b></figcaption>
-            </figure>
-          </div>
-        </div>
-        <div class="demo-subsection" id="dynamic-goal-switching">
-          <h3 class="title is-4" id="static-and-switching-goal-reaching">1.3 Static and Switching Goal Reaching</h3>
-          <div class="paper-video-row loop-comparison-row dynamic-goal-row">
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/goal_attraction.mp4" aria-label="Root-position goal attraction"></video>
-              <figcaption><b>Goal Attraction</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/goal/goal_switching.mp4" aria-label="Dynamic goal switching"></video>
-              <figcaption><b>Dynamic Goal Switching</b></figcaption>
-            </figure>
-          </div>
-          <p class="figure-caption non-gallery-caption"><b>Static and switching goal reaching.</b> Left: Trajectories from diverse initial states converge to a shared fixed goal. Right: The robot continuously adapts its motion to switching goals.</p>
-        </div>
-        <div class="demo-subsection" id="real-world-goal-tracking">
-          <h3 class="title is-4" id="real-world-goal-tracking-title">1.4 Real-World Goal Tracking</h3>
-          <div class="paper-video-row loop-comparison-row">
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/real/open_loop.mp4" aria-label="Real-world open-loop goal tracking"></video>
-              <figcaption><b>Open-Loop</b></figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/real/closed_loop.mp4" aria-label="Real-world closed-loop goal tracking with HIPC"></video>
-              <figcaption><b>Closed-Loop (HIPC)</b></figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </div>
+<section id="demos"><div class="wrap">
+  <h2>Goal-conditioned motion generation</h2>
+  <p>A single planner supports root position, root orientation, root velocity, joint configuration, and end-effector position goals. Geometric and semantic conditions can be specified independently or jointly.</p>
+  <div class="choices tabs" id="modes"></div>
+  <div class="explorer">
+    <div id="goals"></div>
+    <video controls muted playsinline loop id="trial"></video>
+    <div id="settings"></div>
   </div>
-</section>
-
-<section class="section" id="robust-tracking-recovery">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-2" id="robust-tracking-and-recovery">2. Robust Tracking &amp; Recovery</h2>
-        <p class="figure-caption non-gallery-caption">Execution feedback allows HIPC to revise motion plans when physical motion deviates from the reference. The following examples distinguish trajectory correction from recovery after a fall.</p>
-        <div class="demo-subsection" id="perturbation-recovery">
-          <h3 class="title is-4" id="robustness-under-perturbations">2.1 Robustness under Perturbations</h3>
-          <div class="paper-video-row">
-            <div class="paper-video-item">
-              <video class="paper-video" style="height: auto;" autoplay muted loop playsinline controls data-src="./static/video/recovery/cube_rain.mp4"></video>
-            </div>
-          </div>
-          <p class="figure-caption non-gallery-caption">HIPC corrects spatial drift and maintains the desired motion under persistent physical perturbations.</p>
-        </div>
-        <div class="demo-subsection" id="fall-recovery">
-          <h3 class="title is-4" id="fall-recovery-and-get-up">2.2 Fall Recovery &amp; Get-Up</h3>
-          <div class="paper-video-row">
-            <div class="paper-video-item">
-              <video class="paper-video" style="height: auto;" autoplay muted loop playsinline controls data-src="./static/video/recovery/getup.mp4"></video>
-            </div>
-          </div>
-          <p class="figure-caption non-gallery-caption">The humanoid recovers from falls caused by large disturbances and resumes tracking the desired motion.</p>
-          <div class="paper-video-row">
-            <div class="paper-video-item">
-              <video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/real/robot_fall.mp4"></video>
-            </div>
-          </div>
-          <p class="figure-caption non-gallery-caption"><b>Real-World Recovery.</b> The humanoid recovers from a fall and returns to a standing posture.</p>
-        </div>
-
-      </div>
-    </div>
+</div></section>
+<section id="recovery"><div class="wrap">
+  <h2>Robustness and recovery</h2>
+  <p>Under external perturbations, HIPC replans from the hybrid history to correct deviations while preserving the goal. For fall recovery, we command an upright standing goal at the same position after the robot falls.</p>
+  <div class="pair">
+    <figure><video controls muted playsinline loop data-file="recovery/cube_rain" aria-label="Physical perturbations in simulation"></video><figcaption>Robustness to physical perturbations <span>Simulation</span></figcaption></figure>
+    <figure><video controls muted playsinline loop id="rise"></video><figcaption>Fall recovery</figcaption><div class="choices" id="recover"></div></figure>
   </div>
-</section>
-
-<section class="section" id="motion-closure-comparison">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-2" id="comparison-experiments">3. Comparison Experiments</h2>
-        <div class="demo-subsection">
-          <h3 class="title is-4" id="baseline-comparison">3.1 Baseline Comparison</h3>
-          <p class="figure-caption non-gallery-caption">We compare HIPC with TextOp, OMG, Kimodo, and ARDY. For each comparison case, both the input motion history and the future root positions used as planar goals are sampled from 100STYLE. All methods are connected to the same SONIC tracker under the same closed-loop protocol. The videos below show the resulting planning-and-control executions after SONIC tracking, alongside the corresponding ground-truth motions.</p>
-          <div class="paper-video-row" style="max-width: 840px;">
-            <div class="paper-video-item" style="width: 100%;">
-              <video class="paper-video" style="width: 100%; height: auto;" autoplay muted loop playsinline controls data-src="./static/video/baselines/case_07.mp4" aria-label="Baseline comparison case 07"></video>
-            </div>
-          </div>
-          <div class="paper-video-row" style="max-width: 840px;">
-            <div class="paper-video-item" style="width: 100%;">
-              <video class="paper-video" style="width: 100%; height: auto;" autoplay muted loop playsinline controls data-src="./static/video/baselines/case_10.mp4" aria-label="Baseline comparison case 10"></video>
-            </div>
-          </div>
-          <div class="paper-video-row" style="max-width: 840px;">
-            <div class="paper-video-item" style="width: 100%;">
-              <video class="paper-video" style="width: 100%; height: auto;" autoplay muted loop playsinline controls data-src="./static/video/baselines/case_23.mp4" aria-label="Baseline comparison case 23"></video>
-            </div>
-          </div>
-          <div class="paper-video-row" style="max-width: 840px;">
-            <div class="paper-video-item" style="width: 100%;">
-              <video class="paper-video" style="width: 100%; height: auto;" autoplay muted loop playsinline controls data-src="./static/video/baselines/case_84.mp4" aria-label="Baseline comparison case 84"></video>
-            </div>
-          </div>
-          <div class="paper-video-row" style="max-width: 840px;">
-            <div class="paper-video-item" style="width: 100%;">
-              <video class="paper-video" style="width: 100%; height: auto;" autoplay muted loop playsinline controls data-src="./static/video/baselines/case_99.mp4" aria-label="Baseline comparison case 99"></video>
-            </div>
-          </div>
-        </div>
-        <div class="demo-subsection">
-          <h3 class="title is-4" id="open-loop-vs-closed-loop">3.2 Open-Loop vs. Closed-Loop</h3>
-          <p class="figure-caption non-gallery-caption">In the open-loop setting, the planner autoregressively generates motion based on its own predicted history, without feedback from physical execution. This causes spatial drift to accumulate, leading to an increasing error between the realized state and the reference motion. HIPC instead feeds back the realized state to re-anchor the planning history and update future motion references, enabling correction when physical execution deviates from the plan.</p>
-          <div class="paper-video-row loop-comparison-row">
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay controls muted loop playsinline data-src="./static/video/ablation/open_loop.mp4" aria-label="Open-loop motion planning"></video>
-              <figcaption><b>Open-Loop</b><br>Planning from predicted history</figcaption>
-            </figure>
-            <figure class="paper-video-item">
-              <video class="paper-video" autoplay controls muted loop playsinline data-src="./static/video/ablation/closed_loop.mp4" aria-label="Closed-loop motion planning with HIPC"></video>
-              <figcaption><b>Closed-Loop (HIPC)</b><br>Replanning with realized state</figcaption>
-            </figure>
-          </div>
-          <p class="figure-caption non-gallery-caption">The solid G1 shows the motion under physics simulation, the semi-transparent G1 shows the reference motion generated online by the planner, and the blue G1 indicates the goal.</p>
-        </div>
-      </div>
-    </div>
+</div></section>
+<section class="wrap" id="results">
+  <h2>Static goal achievement</h2>
+  <p>We evaluate 11 goal configurations over 330 trials, with 30 trials per configuration and states and targets sampled from 100STYLE. The values below are mean errors for three individual goals.</p>
+  <div class="metrics">
+    <div>Root position<b>0.079 m</b></div>
+    <div>Root orientation<b>0.092 rad</b></div>
+    <div>Root velocity<b>0.361 m/s</b></div>
   </div>
+  <h3>Planner comparison</h3>
+  <p>We compare HIPC with Kimodo, ARDY, TextOp, and OMG. All methods share the same SONIC tracker and 2 Hz closed-loop replanning protocol.</p>
+  <video id="baseline" controls muted playsinline loop></video>
+  <div id="cases" class="choices"></div>
 </section>
-
-<section class="section" id="scene-navigation">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-full-width" style="text-align: left;">
-        <h2 class="title is-2" id="scene-navigation-title" style="text-align: left; padding-bottom: 10px;">4. Scene Navigation</h2>
-        <p class="figure-caption non-gallery-caption">We demonstrate HIPC with two upstream navigation modules: an occupancy-map-based A* planner with obstacle inflation for maze navigation, and the vision-and-language navigation model OmniNav for indoor navigation. Their waypoints are transformed into HIPC's egocentric goal conditions for online navigation.</p>
-        <div class="demo-subsection" id="map-based-navigation">
-          <h3 class="title is-4" id="a-guided-maze-navigation">4.1 A*-Guided Maze Navigation</h3>
-          <p class="figure-caption non-gallery-caption">Starting near the center of the maze, the humanoid follows waypoints from an occupancy-map-based A* planner with obstacle inflation through the corridors toward the exit.</p>
-          <div class="paper-video-row">
-            <div class="paper-video-item">
-              <video class="paper-video" style="width: min(680px, 100%); height: auto;" autoplay muted loop playsinline controls data-src="./static/video/navigation/astar_maze.mp4" aria-label="A*-guided maze navigation"></video>
-            </div>
-          </div>
-        </div>
-        <div class="demo-subsection" id="vision-language-navigation">
-          <h3 class="title is-4" id="vln-guided-indoor-navigation">4.2 VLN-Guided Indoor Navigation</h3>
-          <figure class="paper-video-row" style="max-width: 1000px;">
-            <img src="./static/images/teaser_vln/vln.svg" loading="lazy" alt="Overview of VLN-guided indoor navigation" style="width: 100%; height: auto;">
-          </figure>
-          <p class="figure-caption non-gallery-caption">We evaluate VLN-guided indoor navigation in six Replica scenes imported into Isaac Sim. OmniNav uses visual observations and language instructions to provide dynamically updated waypoints, which HIPC executes as egocentric goals. Each example below pairs an input frame with the humanoid execution video.</p>
-        <div class="scene-experiment-list">
-          <div style="width: 100%;">
-            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/1.webp" loading="lazy" width="1120" height="630" alt="Scene experiment 1"><video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/video_vln/r1.mp4"></video></div>
-            <p class="figure-caption non-gallery-caption" style="margin-bottom: 0;"><b>Case #1 — Instruction:</b> Go straight, step out of the door, and stop immediately.</p>
-          </div><br><br>
-
-          <div style="width: 100%;">
-            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/2.webp" loading="lazy" width="1120" height="630" alt="Scene experiment 2"><video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/video_vln/r2.mp4"></video></div>
-            <p class="figure-caption non-gallery-caption" style="margin-bottom: 0;"><b>Case #2 — Instruction:</b> Walk to the right and forward, then enter the first door on the right and stop.</p>
-          </div><br><br>
-
-          <div style="width: 100%;">
-            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/3.webp" loading="lazy" width="1120" height="630" alt="Scene experiment 3"><video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/video_vln/r3.mp4"></video></div>
-            <p class="figure-caption non-gallery-caption" style="margin-bottom: 0;"><b>Case #3 — Instruction:</b> Go straight and walk into the open door on the right.</p>
-          </div><br><br>
-
-          <div style="width: 100%;">
-            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/4.webp" loading="lazy" width="1120" height="630" alt="Scene experiment 4"><video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/video_vln/r4.mp4"></video></div>
-            <p class="figure-caption non-gallery-caption" style="margin-bottom: 0;"><b>Case #4 — Instruction:</b> Go straight, passing through the narrow gap between the blue chair and the blue low sofa. Then stop.</p>
-          </div><br><br>
-
-          <div style="width: 100%;">
-            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/5.webp" loading="lazy" width="1120" height="630" alt="Scene experiment 5"><video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/video_vln/r6.mp4"></video></div>
-            <p class="figure-caption non-gallery-caption" style="margin-bottom: 0;"><b>Case #5 — Instruction:</b> Go straight, passing the bed, and stop.</p>
-          </div><br><br>
-
-          <div style="width: 100%;">
-            <div class="scene-experiment-row"><img src="./static/images/teaser_vln/6.webp" loading="lazy" width="1120" height="630" alt="Scene experiment 6"><video class="paper-video" autoplay muted loop playsinline controls data-src="./static/video/video_vln/r5.mp4"></video></div>
-            <p class="figure-caption non-gallery-caption" style="margin-bottom: 0;"><b>Case #6 — Instruction:</b> Go straight and stop in front of the dark blue sofa.</p>
-          </div>
-        </div>
-        </div>
-      </div>
+<section id="navigation"><div class="wrap">
+  <h2>Dynamic goal tracking</h2>
+  <p>We evaluate HIPC with two upstream navigation modules. Both global waypoints from A* and local waypoints from OmniNav are converted into HIPC’s egocentric goal conditions.</p>
+  <div class="choices tabs" id="routes"></div>
+  <div id="indoor">
+    <h3>Navigation pipeline</h3>
+    <p>We evaluate vision-and-language navigation in six Replica indoor scenes imported into Isaac Sim. OmniNav replans at 0.5 Hz to provide updated local waypoints.</p>
+    <img loading="lazy" src="static/images/teaser_vln/vln.svg" alt="Vision-and-language navigation pipeline">
+    <div class="pair">
+      <figure><img id="scene" alt="Input view"><figcaption>Input view</figcaption></figure>
+      <figure><video id="execution" controls muted playsinline loop></video><figcaption>HIPC execution</figcaption></figure>
     </div>
+    <div class="choices" id="scenes"></div>
   </div>
-</section>
-
-<section class="section" id="conclusion">
-  <div class="container">
-    <h2 class="title is-2" id="conclusion-title">Conclusion</h2>
-    <div class="columns is-centered">
-      <div class="column is-four-fifths">
-        <div class="content has-text-justified">
-          <p>
-We presented HIPC, a closed-loop humanoid planning-and-control framework that integrates goal-conditioned generative motion planning with execution-consistent feedback and latency-aware asynchronous control.
-By closing the loop between motion generation and physical execution while preserving planner–controller modularity, HIPC supports accurate goal reaching, robust perturbation recovery, and recovery from unseen fallen configurations across diverse whole-body tasks.
-          </p>
-        </div>
-      </div>
-    </div>
+  <div hidden id="maze">
+    <p>The occupancy-map-based A* planner uses obstacle inflation and generates global waypoints once at the beginning of each task.</p>
+    <video controls playsinline muted loop data-file="navigation/astar_maze" aria-label="Maze navigation"></video>
   </div>
-</section>
+</div></section>
+</main>
+<footer class="wrap">
 
-<section class="section" id="bibtex">
-  <div class="container">
-    <h2 class="title is-3" style="text-align: left; padding-bottom: 10px;">BibTeX</h2>
-    <div class="columns is-centered">
-      <div class="column is-four-fifths">
-        <div class="content">
-          <pre><code>@article{han2026hipc,
+  <h3 id="bibtex">BibTeX</h3>
+  <button id="copy">Copy citation</button>
+  <pre><code>@article{han2026hipc,
   title={HIPC: Humanoid Iterative Planning and Control via Goal-Conditioned Motion Closure},
   author={Han, Yi and Chen, Xingyu and Lang, Zixuan and Wu, Qianyang and Lin, Yuhang and Ma, Ji and Li, Liang and Li, Dongting and Liu, Xinpeng and Dai, Ruoli and Wang, Hesheng and Xu, Renjing and Han, Lei},
   journal={arXiv preprint arXiv:2610.41334},
   year={2026}
 }</code></pre>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-    <footer class="footer">
-      <div class="container">
-        <div class="content has-text-centered">
-          <p>Page template borrowed from <a href="https://haic-humanoid.github.io/" target="_blank" class="dnerf">HAIC</a></p>
-        </div>
-      </div>
-    </footer>
-
-
-  <!-- JavaScript for TOC Scroll Behavior -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const toc = document.querySelector('.toc');
-      const mainTitle = document.getElementById('main-title');
-      
-      if (toc && mainTitle) {
-        // Function to check if we should show the TOC
-        function checkTocVisibility() {
-          const titleRect = mainTitle.getBoundingClientRect();
-          
-          // Show TOC when the main title is getting close to the top (with 100px buffer)
-          if (titleRect.top <= 100) {
-            toc.classList.add('show');
-          } else {
-            toc.classList.remove('show');
-          }
-        }
-        
-        // Check on scroll
-        window.addEventListener('scroll', checkTocVisibility);
-        
-        // Check on load
-        checkTocVisibility();
-      }
-
-      // Active section highlighting in TOC
-      const tocLinks = document.querySelectorAll('.toc a');
-      const sections = [];
-      
-      // Collect all sections that have corresponding TOC links
-      tocLinks.forEach(link => {
-        const href = link.getAttribute('href');
-        if (href && href.startsWith('#')) {
-          const sectionId = href.substring(1);
-          const section = document.getElementById(sectionId);
-          if (section) {
-            sections.push({
-              id: sectionId,
-              element: section,
-              link: link
-            });
-          }
-        }
-      });
-
-      function updateActiveTocLink() {
-        // Get current scroll position (with offset from top)
-        const scrollPosition = window.scrollY + 150; // 150px offset to trigger earlier
-        const windowHeight = window.innerHeight;
-        const documentHeight = document.documentElement.scrollHeight;
-        
-        // Find the current section
-        let currentSection = null;
-        
-        // Check if we're at the bottom of the page
-        if (window.scrollY + windowHeight >= documentHeight - 50) {
-          // If at bottom, highlight the last section
-          currentSection = sections[sections.length - 1];
-        } else {
-          // Find the section that's currently in view
-          for (let i = 0; i < sections.length; i++) {
-            const section = sections[i];
-            const rect = section.element.getBoundingClientRect();
-            const sectionTop = rect.top + window.scrollY;
-            
-            // Keep a heading active through its content until the next heading.
-            if (scrollPosition >= sectionTop) {
-              currentSection = section;
-            }
-          }
-          
-          // If no section found in viewport, use the last section that's above current position
-          if (!currentSection) {
-            for (let i = sections.length - 1; i >= 0; i--) {
-              const section = sections[i];
-              const sectionTop = section.element.getBoundingClientRect().top + window.scrollY;
-              if (sectionTop <= scrollPosition) {
-                currentSection = section;
-                break;
-              }
-            }
-          }
-        }
-
-        // Update active class on TOC links
-        tocLinks.forEach(link => {
-          link.classList.remove('active');
-        });
-
-        if (currentSection) {
-          currentSection.link.classList.add('active');
-
-          // A third-level item also highlights its parent subsection.
-          const parentHref = currentSection.link.dataset.parent;
-          if (parentHref) {
-            const parentLink = document.querySelector('.toc a[href="' + parentHref + '"]');
-            if (parentLink) parentLink.classList.add('active');
-          }
-          
-          // Also highlight parent link if this is a subsection
-          const parentLi = currentSection.link.closest('li');
-          if (parentLi && parentLi.classList.contains('toc-subsection')) {
-            // Find the previous sibling that is not a subsection (the parent section)
-            let prevSibling = parentLi.previousElementSibling;
-            while (prevSibling) {
-              if (!prevSibling.classList.contains('toc-subsection')) {
-                const parentSectionLink = prevSibling.querySelector('a');
-                if (parentSectionLink) {
-                  parentSectionLink.classList.add('active');
-                }
-                break;
-              }
-              prevSibling = prevSibling.previousElementSibling;
-            }
-          }
-        }
-      }
-
-      // Update on scroll
-      window.addEventListener('scroll', updateActiveTocLink);
-      
-      // Update on load
-      updateActiveTocLink();
-    });
-  </script>
-
-<!-- Cloudflare Web Analytics -->
+  <a href="#top">↑ Back to top</a> · Original template by <a href="https://haic-humanoid.github.io/">HAIC</a>
+</footer>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "040ca2fe957f48618b17ea0575342762"}'></script>
-<!-- End Cloudflare Web Analytics -->
-
 </body>
-
 </html>
