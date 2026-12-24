@@ -1,0 +1,92 @@
+/* Linked formulation and reference handoff */
+.closure,.bench{margin:32px 0;padding:24px 30px;border:1px solid #dedfe3;border-radius:20px;background:white}
+.closure .tabs{margin:0 0 18px}
+.guide{font-size:15px;color:#575c64;margin:0 0 24px}
+.flow-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:4%;align-items:center}
+#loop-diagram,#timing{display:block;width:100%}
+.node,#delay-definition{cursor:pointer;outline:none}
+#delay-definition{color:var(--ink);pointer-events:bounding-box}
+#delay-definition:focus-visible{outline:2px dashed var(--accent);outline-offset:4px}
+#delay-definition[aria-pressed=true]{color:var(--accent)}
+.show-replan-time .replan-time{color:var(--delay-accent)}
+.node rect{fill:#f8f9fb;stroke:#d4d8de;stroke-width:1.6}
+.annotations rect{fill:#fff;stroke:#bac3cd;stroke-width:1.5}
+.node text{text-anchor:middle;font:650 18px system-ui;fill:var(--ink)}
+.node .sub{font:16px system-ui;fill:#505863}
+.node[aria-pressed=true] rect{fill:color-mix(in srgb,var(--accent) 8%,white);stroke:var(--accent);stroke-width:2.6}
+.node:focus-visible rect{stroke-dasharray:4 3}
+.node[aria-pressed=true] text,#equations [aria-pressed=true] .term{color:var(--accent);fill:var(--accent)}
+#equations{display:grid;gap:10px;min-width:0;grid-template-columns:minmax(0,1fr);--rate-width:68px}
+.rate-group{display:grid;grid-template-columns:minmax(0,1fr) var(--rate-width);align-items:center}
+.rate-group>div{display:grid;gap:4px;grid-template-columns:minmax(0,1fr)}
+.rate-group>span{display:flex;align-items:center;justify-content:flex-end;position:relative;align-self:stretch;margin:6px 0;font:600 15px system-ui;color:#525865}
+.rate-group>span:before{content:'';position:absolute;left:4px;top:0;bottom:0;width:8px;border:solid #acb4be;border-width:1.6px 1.6px 1.6px 0;border-radius:0 8px 8px 0}
+#navigation .bench p{font-size:17px;margin:10px 0 20px}
+#equations button{display:block;width:100%;border-radius:12px;background:white;text-align:left;color:var(--ink);font-weight:500;padding:9px 6px;font-size:clamp(17px,1.6vw,23px);border:1px solid transparent;min-width:0}
+#equations button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 5%,white)}
+#equations svg{display:block;max-width:100%;margin:auto}
+.explanation{background:var(--gray);border-radius:12px;padding:16px 20px;margin:20px 0 0;min-height:88px;font-size:17px}
+.explanation strong{margin-right:10px}
+.timing-inputs,.timeline-controls,.lane-key,.nav-key{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;font-size:15px}
+.timing-inputs label{display:flex;align-items:center;gap:10px;font-weight:600}
+.closure input{accent-color:var(--primary);cursor:pointer}
+.closure output{font-variant-numeric:tabular-nums;min-width:64px}
+.timeline-controls{gap:12px}
+#frame{min-width:60px;flex:1}
+#run{background:var(--ink);color:white;min-width:85px}
+#timing{font:500 15px system-ui}
+.lane-key{margin:18px 0 12px}
+.lane-key span:before,.nav-key span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#3868b4}
+.lane-key span:nth-child(2):before{background:#df5619}
+.lane-key span:last-child:before{background:#202632}
+.closure details{font-size:15px;margin:14px 0}
+.closure summary{font-weight:600;cursor:pointer}
+.closure details div{margin-top:10px}
+.closure small,.bench small,.metrics small{color:#565e68;font-size:14px;display:block}
+.coverage{width:min(100%,680px);background:white;padding:14px 18px;border-radius:18px;margin:28px auto}
+.coverage img{height:auto}
+.coverage figcaption{text-align:center;margin:8px 0 0;font-size:16px}
+#demos .metrics{margin:28px 0 0}
+#results .metrics b{color:var(--rust)}
+.bench h3{margin:0}
+#metric{margin-top:0}
+.scoreline,.nav-group{display:grid;align-items:center;grid-template-columns:100px 1fr;font-weight:600;padding:7px 0;font-size:16px}
+.nav-group{grid-template-columns:260px 1fr;border-top:1px solid #eee;padding:14px 0}
+.bar-row{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.bar-row div{flex:1;background:#edeef1;border-radius:8px}
+.bar-row i{display:block;height:9px;border-radius:8px}
+.bar-row span,.missing{min-width:76px;text-align:right}
+.bar-row i,.nav-key span:first-child:before{background:#788797}
+.bar-row.accent i,.nav-key span:last-child:before{background:var(--primary)}
+.nav-key{justify-content:flex-end;margin:10px 0}
+.bench small{margin-top:16px}
+@media(max-width:880px){
+ .flow-grid{grid-template-columns:1fr;gap:14px}
+ #loop-diagram{max-width:510px;margin:auto}
+ #equations{width:min(100%,510px);margin:auto}
+ #equations button{padding:8px}
+ .nav-group{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:640px){
+ .closure,.bench,.coverage{padding:12px}
+ #views{margin-bottom:14px;justify-content:space-between;gap:4px}
+ #views button{font-size:clamp(11px,3.15vw,14px)}
+ #equations{gap:4px;--rate-width:50px}
+ .rate-group>span{font-size:12px}
+ .rate-group>span:before{left:2px;width:6px}
+ #equations button{padding:5px}
+ .explanation{font-size:14px;padding:12px;margin-top:10px}
+ .explanation strong{display:block}
+ .timing-inputs,.timeline-controls,.lane-key{gap:6px;font-size:12px}
+ .timing-inputs label{width:100%}
+ .timing-inputs input{flex:1;width:50px}
+ .closure output{min-width:48px}
+ .timeline-controls button,#run{min-width:0;padding:6px 10px}
+ .scoreline{grid-template-columns:68px 1fr;font-size:14px}
+ .bar-row{font-size:12px;gap:6px}
+ .bar-row span{min-width:60px}
+ .metrics div:has(small){display:block}
+ .nav-key{justify-content:flex-start}
+ #metric button{padding:7px 9px}
+ .coverage figcaption span{display:block;margin:0}
+}

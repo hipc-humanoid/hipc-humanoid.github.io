@@ -23,8 +23,11 @@
     gtag('config', 'G-QZ38WT2YPD');
   </script>
 
-    <link rel="stylesheet" href="static/css/showcase.css">
+  <link rel="stylesheet" href="static/css/showcase.css">
+  <link rel="stylesheet" href="static/css/research.css">
   <script defer src="static/js/showcase.js"></script>
+  <script defer src="static/js/formulae.js"></script>
+  <script defer src="static/js/research.js"></script>
 </head>
 <body>
 <header>
@@ -124,17 +127,99 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
     <figure><video id="closed" muted playsinline aria-label="HIPC replanning with realized-state feedback"></video><figcaption><strong>HIPC</strong> <span>Replanning with realized-state feedback</span></figcaption></figure>
   </div>
   <div class="choices"><button id="toggle">Play both</button><button id="restart">↺ Restart both</button></div>
-  <p>HIPC replans asynchronously at 2 Hz, while SONIC tracks the latest reference at 50 Hz. The previous reference remains active until the new one takes effect.</p>
+  <p>HIPC replans asynchronously at 2 Hz, while the universal controller tracks the latest reference at 50 Hz. The planner shifts the history window to the expected handoff time. On arrival, the controller aligns the new reference with the current playback frame.</p>
+  <div class="closure" id="closure">
+    <div class="choices tabs" id="views">
+      <button aria-pressed="true" aria-controls="formulation">Closed-loop formulation</button>
+      <button aria-pressed="false" aria-controls="handoff">Reference handoff</button>
+    </div>
+    <div id="formulation">
+      <div class="guide">Select a module or equation to follow the feedback loop. The endpoint of the shifted hybrid history estimates the robot state at the expected reference handoff.</div>
+      <div class="flow-grid">
+        <svg id="loop-diagram" viewBox="0 -6 640 520" aria-label="Realized states feed history re-anchoring and goal re-expression. The motion planner generates references for the universal controller.">
+          <defs>
+            <marker id="flowarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#77818e"/></marker>
+          </defs>
+          <g class="edges" fill="none" stroke="#77818e" stroke-width="2" stroke-linejoin="round" marker-end="url(#flowarrow)">
+            <!-- The shifted window is re-anchored before its endpoint supplies the goal frame. -->
+            <path data-link="0" d="M371 304H165Q142 304 142 281V264"/>
+            <path data-link="0 1" d="M142 206V105"/>
+            <path data-link="0 1 2" d="M255 73H388"/>
+            <path data-link="2" d="M493 21V41"/>
+            <path data-link="1 3" d="M227 105V155Q227 167 239 167H303Q315 167 315 179V203"/>
+            <path data-link="2 3" d="M462 105V155Q462 167 450 167H439Q427 167 427 179V203"/>
+            <path data-link="3" d="M575 235H485"/>
+            <path data-link="3 4" d="M371 267V342"/>
+            <path data-link="4" d="M485 374H516"/>
+            <path data-link="4" d="M561 397V450Q561 476 535 476H461"/>
+            <path data-link="4" d="M371 453V406"/>
+            <path data-link="1" d="M281 476H37Q12 476 12 451V98Q12 73 37 73H45"/>
+            <path data-link="2" stroke-dasharray="6 5" d="M458 487H603Q628 487 628 462V88Q628 73 613 73H598"/>
+          </g>
+          <g class="annotations" text-anchor="middle" fill="#4d5866" font-size="17">
+            <text x="493" y="15">World goal + arrival time</text>
+            <g aria-label="State at the expected reference handoff">
+              <text x="313" y="61">State at</text>
+              <use class="replan-time" href="#effective-time" transform="translate(349 61) scale(.02 -.02)" color="#4d5866"/>
+            </g>
+            <text x="301" y="143">Hybrid history</text>
+            <text x="538" y="143">Egocentric goal</text>
+            <text x="532" y="220">Text</text>
+            <text x="250" y="293">Reference motion</text>
+            <text x="457" y="435">Proprioception</text>
+            <rect x="516" y="351" width="90" height="46" rx="23"/>
+            <text x="561" y="380">Robot</text>
+            <rect x="281" y="453" width="180" height="46" rx="23"/>
+            <text x="371" y="482">Realized states</text>
+          </g>
+          <circle cx="371" cy="304" r="4" fill="#77818e"/>
+          <g id="nodes"></g>
+          <g id="delay-definition" role="button" tabindex="0" aria-label="Effective replanning time at 2 Hz. Current time plus estimated planner inference delay."></g>
+        </svg>
+        <div id="equations" aria-label="Interactive formulation"></div>
+      </div>
+      <div class="explanation" aria-live="polite" id="meaning"></div>
+    </div>
+    <div id="handoff" hidden>
+      <div class="guide">Set the estimated delay above or below the actual delay. Crosses mark expired frames. The solid curve shows the joint angle sent to the tracker.</div>
+      <div class="timing-inputs">
+        <label>Estimated delay <input type="range" min="1" max="12" value="6" id="estimated"><output for="estimated"></output></label>
+        <label>Actual delay <input type="range" min="1" max="12" value="9" id="actual"><output for="actual"></output></label>
+      </div>
+      <div class="lane-key"><span>Old reference</span><span>New reference</span><span>Controller input</span></div>
+      <svg id="timing" viewBox="0 0 980 338" role="img" aria-label="Reference frames and one joint angle during planner inference, alignment and cross-fade"></svg>
+      <div class="timeline-controls"><button id="run">Play</button><button id="step">Step</button>
+        <input type="range" id="frame" min="0" max="24" value="0" aria-label="Playback frame">
+        <output id="clock"></output>
+      </div>
+      <div class="explanation" id="phase"></div>
+      <details><summary>Controller implementation</summary>
+        <div>For an overlap of N samples (up to 9), the new reference weight is <i>w</i> = 6<i>u</i>⁵ − 15<i>u</i>⁴ + 10<i>u</i>³, where <i>u</i> = <i>i</i> / (N − 1). A full window spans 8 frame intervals. A single shared sample takes the new value. Joint positions use weighted interpolation and root orientation uses SLERP. SONIC does not consume global root position, so this channel switches without blending.</div>
+      </details>
+      <small>Illustrative joint trajectories at 50 Hz, shown in slow motion. Delay prediction sets the planning window. Alignment and cross-fading are controller implementation details.</small>
+    </div>
+  </div>
 
 </section>
 <section id="demos"><div class="wrap">
   <h2>Goal Reaching</h2>
   <p>A single planner supports root position, root orientation, root velocity, joint configuration, and end-effector position goals. Geometric and semantic conditions can be specified independently or jointly.</p>
+  <figure class="coverage">
+    <img loading="lazy" src="static/images/geometric_coverage.svg" width="482" height="233" alt="Egocentric root trajectories for walking, jogging and other motions, and the data-derived workspace of the hands and feet.">
+    <figcaption>Geometric coverage <span>Root trajectories and end-effector positions in the training data.</span></figcaption>
+  </figure>
   <div class="choices tabs" id="modes"></div>
   <div class="explorer">
     <div id="goals"></div>
     <video controls muted playsinline loop id="trial"></video>
     <div id="settings"></div>
+  </div>
+  <h3>Static goal achievement</h3>
+  <p>We evaluate 11 goal configurations over 330 trials, with 30 trials per configuration and states and targets sampled from 100STYLE. The values below are mean errors for three individual goals.</p>
+  <div class="metrics">
+    <div>Root position<b>0.079 m</b></div>
+    <div>Root orientation<b>0.092 rad</b></div>
+    <div>Root velocity<b>0.361 m/s</b></div>
   </div>
 </div></section>
 <section id="recovery"><div class="wrap">
@@ -146,15 +231,21 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
   </div>
 </div></section>
 <section class="wrap" id="results">
-  <h2>Static goal achievement</h2>
-  <p>We evaluate 11 goal configurations over 330 trials, with 30 trials per configuration and states and targets sampled from 100STYLE. The values below are mean errors for three individual goals.</p>
+  <h2>Evaluation</h2>
+  <h3>Online goal reaching</h3>
+  <p>With hybrid history and delay compensation, HIPC reduces mean endpoint position error from 9.7 cm to 6.7 cm compared with temporal ensembling. Both strategies recorded zero falls in this online evaluation.</p>
   <div class="metrics">
-    <div>Root position<b>0.079 m</b></div>
-    <div>Root orientation<b>0.092 rad</b></div>
-    <div>Root velocity<b>0.361 m/s</b></div>
+    <div>Endpoint error<b>6.7 cm</b><small>± 0.5 cm across three seeds</small></div>
+    <div>Fall rate<b>0%</b><small>Online goal-reaching trials</small></div>
+    <div>Relative error reduction<b>30.9%</b><small>vs. temporal ensembling</small></div>
   </div>
   <h3>Planner comparison</h3>
   <p>We compare HIPC with Kimodo, ARDY, TextOp, and OMG. All methods share the same SONIC tracker and 2 Hz closed-loop replanning protocol.</p>
+  <div class="bench">
+    <div class="choices" id="metric" aria-label="Execution metric"></div>
+    <div id="score" aria-live="polite"></div>
+    <small>MotionDecode · Offline evaluation over three rollout seeds. Lower is better. A dash means the planner has no reported position error.</small>
+  </div>
   <video id="baseline" controls muted playsinline loop></video>
   <div id="cases" class="choices"></div>
 </section>
@@ -175,6 +266,13 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
   <div hidden id="maze">
     <p>The occupancy-map-based A* planner uses obstacle inflation and generates global waypoints once at the beginning of each task.</p>
     <video controls playsinline muted loop data-file="navigation/astar_maze" aria-label="Maze navigation"></video>
+  </div>
+  <div class="bench">
+    <h3>Navigation success</h3>
+    <p>Each navigation method uses the same 50 tasks across all settings. The success threshold is <strong>0.5 m for A*</strong> and <strong>2 m for OmniNav</strong>.</p>
+    <div class="nav-key"><span>Open loop</span><span>HIPC</span></div>
+    <div id="success"></div>
+    <small>In perturbed trials, a 100 N force is applied to the torso for 0.1 s in a random direction at a random time between 3 and 7 s.</small>
   </div>
 </div></section>
 </main>
