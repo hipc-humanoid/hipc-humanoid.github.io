@@ -34,6 +34,8 @@ header.solid .brand:not(:hover),h2:after{color:var(--rust)}
 #cover-title .name{display:block;width:fit-content;font-size:clamp(86px,12vw,170px);margin:0 0 6px -.035em}
 .colon{color:var(--ink)}
 #cover-title .colon{position:absolute;opacity:0}
+/* Extend the text gradient below descenders without moving the next line. */
+#cover-title .subject{padding-bottom:.18em;margin-bottom:-.18em}
 #cover-title .subtitle{margin:0}
 /* Keep each part legible as it crosses the lower edge of the video. */
 #cover-title :is(.subject,.subtitle){
