@@ -4,18 +4,19 @@ const id = key => document.getElementById(key)
 const buttons = root => [...root.querySelectorAll('button')]
 const press = (el, yes) => el.setAttribute('aria-pressed', String(yes))
 const modules = [
-  ['Delay compensation','At 2 Hz, the planner adds the estimated inference delay in frames to the current frame index to obtain the effective replanning time. It shifts the hybrid history window and re-expresses the goal at this expected reference handoff time.',40,206,204,'#7354a6','Delay-aware history shift'],
-  ['History re-anchoring','Applying the current tracking deviation to the generated history preserves its kinematic structure. This mitigates distribution shift under realized-state feedback and supports recovery from physical perturbations.',45,41,210,'#ad4319','Perturbation recovery'],
-  ['Goal re-expression','HIPC re-expresses the world goal in the root frame of the estimated robot state at the expected reference handoff. This lets the planner correct accumulated spatial drift.',388,41,210,'#14755a','Spatial drift correction'],
-  ['Motion planner','At 2 Hz, the planner generates a whole-body motion reference conditioned on the hybrid history, the egocentric goal, the remaining time and optional language guidance.',257,203,228,'#2e60af','2 Hz'],
-  ['Universal controller','At 50 Hz, the tracking policy uses proprioceptive history and local motion references. The resulting robot state updates both the history and the goal conditions for the next plan.',257,342,228,'#89570b','50 Hz']
+  ['Delay Compensation','At 2 Hz, the planner adds the estimated inference delay in frames to the current frame index to obtain the effective replanning time. It shifts the hybrid history window and re-expresses the goal at this expected reference handoff time.',40,207,198,'#7354a6','Delay-Aware History Shift'],
+  ['History Re-anchoring','Applying the current tracking deviation to the generated history preserves its kinematic structure. This mitigates distribution shift under realized-state feedback and supports recovery from physical perturbations.',40,45,198,'#ad4319','Perturbation Recovery'],
+  ['Goal Re-expression','HIPC corrects spatial drift by re-expressing the world goal in the predicted root frame at the expected reference handoff. A VLN waypoint already in this frame can go directly to the planner.',402,45,198,'#14755a','Spatial Drift Correction'],
+  ['Motion Planner','At 2 Hz, the planner generates a whole-body motion reference conditioned on the hybrid history, the egocentric goal, the remaining time and optional language guidance.',246,193,256,'#2e60af','2 Hz'],
+  ['Universal Controller','At 50 Hz, the tracking policy uses proprioceptive history and local motion references. The resulting robot state updates both the history and the goal conditions for the next plan.',246,357,256,'#89570b','50 Hz']
 ]
 const equations = id('equations')
 id('nodes').innerHTML=modules.map(([name,,x,y,w,c,sub],i)=>{
-  return `<g transform="translate(${x} ${y})" class="node" style="--accent:${c}" role="button" tabindex="0" aria-label="${name}">
-    <rect width="${w}" height="${i===0?58:64}" rx="12"/>
-    <text x="${w/2}" y="25">${name}</text>
-    <text class="sub" x="${w/2}" y="47">${sub}</text>
+  const main = i===3 || i===4
+  return `<g transform="translate(${x} ${y})" class="node${main?' main-block':''}" style="--accent:${c}" role="button" tabindex="0" aria-label="${name}">
+    <rect width="${w}" height="${main?84:56}" rx="12"/>
+    <text x="${w/2}" y="${main?36:23}">${name}</text>
+    <text class="sub" x="${w/2}" y="${main?62:44}">${sub}</text>
   </g>`
 }).join('')
 const nodes=[...id('nodes').children]
@@ -23,35 +24,67 @@ const nodes=[...id('nodes').children]
 const rows=[id('delay-definition'), ...buttons(equations)]
 const formulation=id('formulation')
 formulation.style.setProperty('--delay-accent',modules[0][5])
-let chosen=1
-function highlight(i){
-  formulation.classList.toggle('show-replan-time',i===0)
+const signals = {
+  hybrid: ['Hybrid State History','The re-anchored history conditions the motion planner. Its endpoint estimates the robot state at the expected reference handoff.'],
+  ego: ['Egocentric Goal','Goal re-expression gives the geometric part of the planner’s condition set. The remaining time and optional language guidance are separate inputs.'],
+  reference: ['Reference Motion','The planner generates a motion reference for the controller. Generated states also supply the history for the next replan.'],
+  realized: ['Realized States','The robot’s realized states provide feedback for history re-anchoring, goal re-expression and control.'],
+  predicted: ['Predicted State','The endpoint of the shifted hybrid history defines the root frame for goal re-expression.'],
+  world: ['World Goal + Arrival Time','The world goal and desired arrival time specify what the robot should reach and when.'],
+  language: ['Language','Optional language guidance specifies how the robot should move.'],
+  proprio: ['Proprioception','The controller uses proprioceptive history and local motion references to track the planned motion.'],
+  robot: ['Humanoid','The physical state transition maps the current robot state and the control action to the next realized state.']
+}
+const labels = [...id('loop-diagram').querySelectorAll('[data-signal]')]
+const terms = [...equations.querySelectorAll('[data-symbol]')]
+let chosen=1, active
+function highlight(key){
+  if(active===key)return
+  active=key
+  const [title,description]=signals[key]||modules[key]
+  formulation.classList.toggle('show-replan-time',key===0)
   for(const [j,node] of nodes.entries()){
-    press(node,i===j)
-    press(rows[j],i===j)
+    press(node,key===j)
+    press(rows[j],key===j)
+  }
+  for(const label of labels)press(label,label.dataset.signal===key)
+  for(const term of terms){
+    term.classList.toggle('linked',term.dataset.symbol.split(' ').includes(key))
   }
   for(const path of document.querySelectorAll('#loop-diagram [data-link]')){
-    const active=path.dataset.link.split(' ').includes(String(i))
-    path.style.stroke=active?modules[i][5]:''
-    path.style.strokeWidth=active?'2.8':''
+    const connected=path.dataset.link.split(' ').includes(String(key))
+    path.style.stroke=connected?modules[key][5]:''
+    path.style.strokeWidth=connected?'2.8':''
   }
-  id('meaning').innerHTML='<strong>'+modules[i][0]+'</strong> '+modules[i][1]
+  id('meaning').innerHTML='<strong>'+title+'</strong> '+description
 }
-modules.forEach(([, , , , ,color],i)=>{
-  rows[i].style.setProperty('--accent',color)
-  for(const el of [rows[i],nodes[i]]){
-    el.onclick=()=>{chosen=i;highlight(i)}
-    el.onpointerenter=e=>{if(e.pointerType==='mouse')highlight(i)}
-    el.onpointerleave=()=>highlight(chosen)
-    el.onfocus=()=>highlight(i)
-    el.onblur=()=>highlight(chosen)
-    if(el instanceof SVGElement) el.onkeydown=e=>{
-      if(['Enter',' '].includes(e.key)){e.preventDefault();el.onclick()}
-    }
+function bindHighlight(el,key){
+  // A formula row selects its operator. A nested variable selects that symbol.
+  const target=e=>{
+    const term=e.target.closest('.term, [data-symbol]')
+    return term?.dataset.symbol?.split(' ')[0]??key
   }
+  el.onclick=e=>{chosen=target(e);highlight(chosen)}
+  el.onpointerover=e=>{if(e.pointerType==='mouse')highlight(target(e))}
+  el.onpointerleave=()=>highlight(chosen)
+  el.onfocus=()=>highlight(key)
+  el.onblur=()=>highlight(chosen)
+  if(el instanceof SVGElement)el.onkeydown=e=>{
+    if(['Enter',' '].includes(e.key)){e.preventDefault();chosen=key;highlight(key)}
+  }
+}
+modules.forEach((module,i)=>{
+  rows[i].style.setProperty('--accent',module[5])
+  bindHighlight(rows[i],i)
+  bindHighlight(nodes[i],i)
 })
+for(const el of labels){
+  el.setAttribute('role','button')
+  el.setAttribute('tabindex','0')
+  el.setAttribute('aria-label',signals[el.dataset.signal][0])
+  bindHighlight(el,el.dataset.signal)
+}
 highlight(chosen)
-
 // In this illustration one frame is 20 ms. Both chunks cover the displayed overlap.
 const actual=id('actual'), estimated=id('estimated'), frame=id('frame')
 const oldColor='#3868b4', fresh='#df5619', ink='#202632'
@@ -136,14 +169,17 @@ new IntersectionObserver(([e])=>{inView=e.isIntersecting;schedule()}).observe(sv
 new ResizeObserver(()=>{if(svg.clientWidth)draw()}).observe(svg)
 let first=true
 buttons(id('views')).forEach((b,i,all)=>b.onclick=()=>{
-  all.forEach(v=>press(v,v===b))
-  id('formulation').hidden=!!i
-  id('handoff').hidden=!i
-  if(i){
+  for(const v of all){
+    press(v,v===b)
+    id(v.getAttribute('aria-controls')).hidden=v!==b
+  }
+  if(!id('handoff').hidden){
     if(first)play=!matchMedia('(prefers-reduced-motion: reduce)').matches
     first=false;draw();schedule()
   }
 })
+
+if(location.hash==='#goal-frame')id('views').querySelector('[aria-controls="goal-frame"]').click()
 
 // Mean values from the MotionDecode execution table. Missing entries are not zeros.
 const names=['Kimodo','ARDY','TextOp','OMG','HIPC']

@@ -59,6 +59,25 @@ p{font-size:clamp(17px,1.55vw,21px);margin:22px 0 36px;color:#606065}
 main :is(section:not(#top),article) p{text-align:justify;text-align-last:start;text-wrap:pretty}
 video,img{width:100%;display:block;border-radius:16px}
 video{background:#151515;aspect-ratio:16/9;object-fit:contain}
+.video-stage{position:relative;isolation:isolate;border-radius:16px;background:#f4f5f7}
+.video-stage[data-state="ready"]{background:transparent}
+.video-stage:not([data-state="ready"],[data-state="waiting"]) video{opacity:0;pointer-events:none}
+.video-status,.video-action{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.video-status{color:#4c545f;font:500 14px system-ui;pointer-events:none}
+.video-status:not([hidden]){display:flex;gap:10px;align-items:center}
+.video-stage:is([data-state="loading"],[data-state="waiting"]) .video-status:before,
+#motion.busy:before{content:"";display:inline-block;vertical-align:middle;width:1.2em;height:1.2em;border:2px solid #9098a64d;border-top-color:var(--primary);border-radius:50%}
+#motion.busy:before{margin-right:8px}
+@media(prefers-reduced-motion:no-preference){
+ .video-stage .video-status:before,#motion.busy:before{animation:video-spin .8s linear infinite}
+}
+@keyframes video-spin{to{transform:rotate(360deg)}}
+.video-stage[data-state="waiting"] .video-status{background:#12161ad9;color:white;border-radius:24px;padding:9px 16px}
+.video-stage[data-state="error"] .video-status{margin-top:-22px}
+.video-stage[data-state="error"] .video-action{margin-top:15px;padding:5px 14px}
+.video-action{color:var(--ink);background:white}
+#recovery .video-stage{background:#22252a}
+#recovery .video-status{color:#fff}
 .pair{display:grid;grid-template-columns:var(--columns,1fr 1fr);gap:22px;margin-top:28px}
 /* Match the clips' native ratios and give both recovery frames equal height. */
 #method video{aspect-ratio:auto 956/618}
@@ -78,7 +97,8 @@ figcaption span{font-weight:400;color:#696970;font-size:15px;margin-left:10px}
 .tabs button[aria-pressed=true],.tabs button:hover{background:transparent;border-color:transparent;box-shadow:0 3px var(--rust)}
 .explorer{display:grid;grid-template-columns:31% 1fr;column-gap:3%;grid-template-rows:auto 1fr;padding:28px;background:white;border-radius:24px}
 /* Reserve each recording's frame before the video metadata arrives. */
-#trial{grid-column:2;grid-row:1/3;align-self:start;aspect-ratio:auto 980/620}
+.explorer>.video-stage{grid-column:2;grid-row:1/3;align-self:start}
+#trial{aspect-ratio:auto 980/620}
 #trial[data-file^="goal/position/"]{aspect-ratio:auto 980/628}
 #trial[data-file="goal/end_effector/static"]{aspect-ratio:auto 956/618}
 #trial[data-file="goal/goal_attraction"]{aspect-ratio:auto 990/696}
@@ -97,7 +117,7 @@ figcaption span{font-weight:400;color:#696970;font-size:15px;margin-left:10px}
 b{display:block;font-size:clamp(28px,4vw,52px);letter-spacing:-.05em}
 #baseline{aspect-ratio:auto 1130/328;background:#fff}
 #cases,#scenes{justify-content:center}
-#maze video{max-width:780px;margin:auto}
+#maze .video-stage{max-width:780px;margin:auto}
 #overview{border-bottom:1px solid #ddd}
 #abstract{margin:50px auto 0}
 #abstract h2{font-size:clamp(34px,4vw,46px)}

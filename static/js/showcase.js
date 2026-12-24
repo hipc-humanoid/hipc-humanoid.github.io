@@ -19,16 +19,74 @@ function options(container, labels, choose, initial = 0) {
   select(initial)
 }
 
+// A stage reserves the video's own aspect ratio, including during source changes.
+const hero = document.querySelector('#top video')
+const stages = new Map()
+function attachStatus(video) {
+  const stage = document.createElement('div')
+  stage.className = 'video-stage'
+  const message = document.createElement('div')
+  message.className = 'video-status'
+  message.setAttribute('role','status')
+  const action = document.createElement('button')
+  action.className = 'video-action'
+  video.before(stage)
+  stage.append(video,message,action)
+
+  function show(state) {
+    stage.dataset.state = state
+    const retry = state === 'error'
+    const prompt = state === 'prompt'
+    action.hidden = !retry && !prompt
+    action.textContent = retry ? 'Retry video' : pair.includes(video) ? 'Play both' : 'Play video'
+    message.textContent = state === 'loading' ? 'Loading video…' : state === 'waiting' ? 'Buffering…' : retry ? 'Video unavailable' : ''
+    message.hidden = !message.textContent
+  }
+  const reset = () => show(reduced || (pair.includes(video) && !running) ? 'prompt' : 'loading')
+  function ready() {
+    if (!video.error && video.readyState >= 2) show('ready')
+  }
+  video.addEventListener('loadeddata', ready)
+  video.addEventListener('canplay', ready)
+  video.addEventListener('playing', ready)
+  video.addEventListener('waiting', () => {
+    if (!video.paused && !video.error && stage.dataset.state === 'ready') show('waiting')
+  })
+  video.addEventListener('pause', () => {
+    if (video.error) return
+    if (video.readyState >= 2) ready()
+    else if (video.paused && visible.has(video)) show('prompt')
+  })
+  video.addEventListener('error', () => show('error'))
+  action.onclick = () => {
+    show('loading')
+    if (video.error) video.load()
+    if (pair.includes(video)) {
+      running = true
+      sync()
+    } else play(video)
+  }
+  stages.set(video,{reset,show})
+}
+document.querySelectorAll('video').forEach(video => {
+  if (video !== hero) attachStatus(video)
+})
+
 function play(video) {
-  video.play().catch(() => {})
+  const status = stages.get(video)
+  if (video.error) return
+  if (video.readyState < 2) status.show('loading')
+  video.play().catch(error => {
+    if (error.name !== 'AbortError' && !video.error) status.show('prompt')
+  })
 }
 function load(video, file, label) {
   video.setAttribute('aria-label', label)
+  stages.get(video).reset()
   video.dataset.file = file
-  video.preload = 'none'
+  video.preload = visible.has(video) ? 'auto' : 'none'
   video.src = url(file)
   if (visible.has(video)) {
-    video.load()
     if (!reduced && !pair.includes(video)) play(video)
   }
 }
@@ -140,19 +198,19 @@ const trials = [
   ],
   [
     "goal/joint/half_squat",
-    "Half Squat"
+    "Half squat"
   ],
   [
     "goal/joint/upper_body_stretch",
-    "Upper Body Stretch"
+    "Upper body stretch"
   ],
   [
     "goal/end_effector/static",
-    "Static Goal"
+    "Static goal"
   ],
   [
     "goal/end_effector/dynamic",
-    "Dynamic Goal"
+    "Dynamic goal"
   ],
   [
     "text/run",
@@ -180,11 +238,11 @@ const trials = [
   ],
   [
     "goal/goal_attraction",
-    "Goal Attraction"
+    "Goal attraction"
   ],
   [
     "goal/goal_switching",
-    "Dynamic Goal Switching"
+    "Dynamic goal switching"
   ]
 ]
 const modes = {
@@ -239,7 +297,6 @@ options($('scenes'), scenes.map((_,i) => 'Scene '+(i+1)), i => {
   load($('execution'), 'video_vln/r'+scenes[i], 'Scene '+(i+1))
 })
 
-const hero = document.querySelector('#top video')
 const motion = $('motion')
 let paused = reduced
 
@@ -252,24 +309,35 @@ hero.addEventListener('playing', () => {
     if (hero.requestVideoFrameCallback) hero.requestVideoFrameCallback(revealHero)
     else revealHero()
   }
+  motion.classList.remove('busy')
   motion.textContent = 'Pause video'
 })
+hero.addEventListener('waiting', () => {
+  if (!hero.paused && !hero.error) {
+    motion.classList.add('busy')
+    motion.textContent = 'Loading video…'
+  }
+})
 function showRetry() {
+  motion.classList.remove('busy')
   hero.classList.remove('ready')
   motion.textContent = 'Retry video'
 }
 hero.addEventListener('error', showRetry)
 function updateHero() {
+  motion.classList.remove('busy')
   if (hero.error) return showRetry()
   if (paused || !visible.has(hero)) {
     hero.pause()
     motion.textContent = 'Play video'
     return
   }
+  motion.classList.add('busy')
   motion.textContent = 'Loading video…'
   hero.play().catch(error => {
     if (error.name === 'AbortError' || hero.error) return
     paused = true
+    motion.classList.remove('busy')
     motion.textContent = 'Play video'
   })
 }
@@ -288,10 +356,13 @@ const observer = new IntersectionObserver(entries => {
     if (isIntersecting) visible.add(v)
     else visible.delete(v)
     if (v === hero) updateHero()
-    else if (pair.includes(v)) sync()
+    else if (pair.includes(v)) {
+      if (isIntersecting && !running) v.preload = 'auto'
+      sync()
+    }
     else if (!isIntersecting) v.pause()
     else if (!reduced) play(v)
-    else v.preload = 'metadata'
+    else v.preload = 'auto'
   }
 })
 document.querySelectorAll('video').forEach(v => {
