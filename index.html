@@ -25,6 +25,7 @@
 
   <link rel="stylesheet" href="static/css/showcase.css">
   <link rel="stylesheet" href="static/css/research.css">
+  <script defer src="static/js/ui.js"></script>
   <script defer src="static/js/showcase.js"></script>
   <script defer src="static/js/formulae.js"></script>
   <script defer src="static/js/goal-frame.js"></script>
@@ -132,11 +133,18 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
   <div class="closure" id="closure">
     <div class="choices tabs" id="views">
       <button aria-pressed="true" aria-controls="formulation">Iterative Planning and Control</button>
-      <button aria-pressed="false" aria-controls="goal-frame">Goal <span>Re-expression</span></button>
       <button aria-pressed="false" aria-controls="handoff">Reference Handoff</button>
     </div>
     <div id="formulation">
-      <div class="guide">Hover over or select a block or symbol to trace it across the diagram and equations.</div>
+      <div class="guide flow-guide">
+        <span>Orange pulses show the flow at illustrative speeds. Hover over or select a block or symbol to inspect it.</span>
+        <div class="flow-controls">
+          <label for="flow-speed">Speed</label>
+          <input id="flow-speed" type="range" min="-10" max="10" step="1" value="0" aria-valuetext="1×">
+          <output id="flow-rate" for="flow-speed">1×</output>
+          <button id="flow-toggle" aria-controls="loop-diagram equations">Play flow</button>
+        </div>
+      </div>
       <div class="flow-grid">
         <svg id="loop-diagram" viewBox="0 -6 640 556" aria-label="Realized states feed history re-anchoring and goal re-expression. The motion planner generates references for the universal controller.">
           <defs>
@@ -144,30 +152,34 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           </defs>
           <g class="edges" fill="none" stroke="#77818e" stroke-width="2" stroke-linejoin="round" marker-end="url(#flowarrow)">
             <!-- The shifted window is re-anchored before its endpoint supplies the goal frame. -->
-            <path data-link="0" d="M294 317H161Q139 317 139 295V263"/>
-            <path data-link="0 1" d="M139 207V101"/>
-            <path data-link="0 1 2" d="M238 73H402"/>
-            <path data-link="2" d="M501 21V45"/>
-            <path data-link="1 3" d="M208 101V130"/>
-            <path data-link="1 3" d="M310 164V193"/>
-            <path data-link="2 3" d="M501 101V130"/>
-            <path data-link="2 3" d="M438 164V193"/>
-            <path data-link="3" d="M604 235H502"/>
-            <path data-link="3 4" d="M374 277V300"/>
-            <path data-link="3 4" d="M374 334V357"/>
-            <path data-link="4" d="M502 399H521"/>
-            <path data-link="4" d="M570 422V470Q570 492 548 492H454"/>
-            <path data-link="4" d="M374 475V441"/>
-            <path data-link="1 2" marker-end="none" d="M374 509V534"/>
-            <path data-link="1" d="M374 534H36Q12 534 12 510V93Q12 73 32 73H40"/>
-            <path data-link="2" d="M374 534H604Q628 534 628 510V93Q628 73 608 73H600"/>
+            <path data-flow="planner-delay" data-link="0 3" stroke-dasharray="5 4" d="M278 277V283Q278 296 265 296H213Q200 296 200 283V263"/>
+            <path data-flow="reference-delay" data-link="0" d="M294 317H161Q139 317 139 295V263"/>
+            <path data-flow="delay-history" data-link="0 1" d="M139 207V101"/>
+            <path data-flow="predicted-goal" data-link="0 1 2" d="M238 73H402"/>
+            <path data-flow="world-goal" data-link="2" d="M501 21V45"/>
+            <path data-flow="history-output" data-link="1 3" d="M208 101V130"/>
+            <path data-flow="history-planner" data-link="1 3" d="M310 164V193"/>
+            <path data-flow="goal-output" data-link="2 3" d="M501 101V130"/>
+            <path data-flow="goal-planner" data-link="2 3" d="M438 164V193"/>
+            <path data-flow="language-planner" data-link="3" d="M604 235H502"/>
+            <path data-flow="planner-reference" data-link="3 4" d="M374 277V300"/>
+            <path data-flow="reference-controller" data-link="3 4" d="M374 334V357"/>
+            <path data-flow="controller-humanoid" data-link="4" d="M502 399H521"/>
+            <path data-flow="humanoid-states" data-link="4" d="M570 422V470Q570 492 548 492H454"/>
+            <path data-flow="states-controller" data-link="4" d="M374 475V441"/>
+            <path data-flow="states-history" data-link="1" d="M374 509V534H36Q12 534 12 510V93Q12 73 32 73H40"/>
+            <path data-flow="states-goal" data-link="2" d="M374 509V534H604Q628 534 628 510V93Q628 73 608 73H600"/>
           </g>
           <circle cx="374" cy="534" r="4" fill="#77818e"/>
+          <g id="flow-pulses" pointer-events="none" aria-hidden="true"></g>
           <g class="annotations" text-anchor="middle" fill="#4d5866" font-size="17">
             <text data-signal="world" x="501" y="15">World Goal + Arrival Time</text>
             <g data-signal="predicted">
               <text x="315" y="61" font-size="16" textLength="122" lengthAdjust="spacingAndGlyphs">Predicted State at</text>
-              <use class="replan-time" href="#effective-time" transform="translate(380 61) scale(.02 -.02)" color="#4d5866"/>
+              <use class="replan-time" href="#effective-time" transform="translate(380 61) scale(.02 -.02)" color="#4d5866" fill="currentColor"/>
+            </g>
+            <g data-signal="delay">
+              <use href="#delay-estimate" transform="translate(227 288) scale(.022 -.022)" fill="currentColor"/>
             </g>
             <text data-signal="language" x="553" y="220">Language</text>
             <text data-signal="proprio" x="298" y="464">Proprioception</text>
@@ -201,42 +213,6 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
       </div>
       <div class="explanation" aria-live="polite" id="meaning"></div>
     </div>
-    <div id="goal-frame" hidden>
-      <div class="guide">The axes move with the humanoid. At each replan, the right camera shifts and turns to show the fixed goal in the new root frame.</div>
-      <div class="goal-scenes">
-        <figure>
-          <figcaption>World Frame</figcaption>
-          <canvas id="world-scene" role="img" aria-label="A humanoid walks toward a fixed world goal. The green marker and axes show the predicted root pose at handoff."></canvas>
-          <div>World goal <output id="world-value"></output></div>
-        </figure>
-        <figure>
-          <figcaption id="relative-caption">Egocentric Frame</figcaption>
-          <canvas id="ego-scene" role="img" aria-label="The camera stays still as the humanoid walks, then aligns with its predicted root frame at each replan. The x, y and z axes are red, green and blue."></canvas>
-          <div><span id="local-label">Egocentric goal</span> <output id="ego-value"></output></div>
-        </figure>
-      </div>
-      <div class="walk-timeline">
-        <button id="walk-play">Play</button>
-        <input type="range" id="walk-time" min="0" max="1000" value="0" aria-label="Goal re-expression timeline">
-        <output id="walk-clock" for="walk-time"></output>
-      </div>
-      <div class="goal-comment"><strong id="goal-phase"></strong><span id="transform-note"></span></div>
-      <div class="goal-controls">
-        <label for="goal-height">Goal height</label>
-        <input id="goal-height" type="range" min="0.4" max="0.9" value="0.4" step="0.05">
-        <output id="height-value" for="goal-height"></output>
-        <div class="axis-key" aria-label="Coordinate axes"><span>x</span><span>y</span><span>z</span></div>
-      </div>
-      <details class="goal-math">
-        <summary>Coordinate transform at handoff</summary>
-      <div class="root-readout">Predicted root at t̃ <output id="root-value"></output> <span>Yaw / pitch / roll <output id="heading-value"></output></span></div>
-      <div class="goal-steps" aria-label="Coordinate transformation">
-        <button id="translate-goal" aria-pressed="false">1 · Translate <math><msup><mi>p</mi><mo>⋆</mo></msup><mo>−</mo><msub><mi>p</mi><mover><mi>t</mi><mo>~</mo></mover></msub></math></button>
-        <button id="rotate-goal" aria-pressed="true">2 · Rotate <math><msubsup><mi>R</mi><mover><mi>t</mi><mo>~</mo></mover><mo>⊤</mo></msubsup><mo>(</mo><msup><mi>p</mi><mo>⋆</mo></msup><mo>−</mo><msub><mi>p</mi><mover><mi>t</mi><mo>~</mo></mover></msub><mo>)</mo></math></button>
-      </div>
-      </details>
-      <small>Drag either view to orbit. This slow-motion example uses a 2 Hz planner and an estimated inference delay of 0.12 s.</small>
-    </div>
     <div id="handoff" hidden>
       <div class="guide">Set the estimated delay above or below the actual delay. Crosses mark expired frames. The solid curve shows the joint angle sent to the tracker.</div>
       <div class="timing-inputs">
@@ -261,10 +237,51 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
 <section id="demos"><div class="wrap">
   <h2>Goal Reaching</h2>
   <p>A single planner supports root position, root orientation, root velocity, joint configuration, and end-effector position goals. Geometric and semantic conditions can be specified independently or jointly.</p>
-  <figure class="coverage">
-    <img loading="lazy" src="static/images/geometric_coverage.svg" width="482" height="233" alt="Egocentric root trajectories for walking, jogging and other motions, and the data-derived workspace of the hands and feet.">
-    <figcaption>Geometric coverage <span>Root trajectories and end-effector positions in the training data.</span></figcaption>
-  </figure>
+  <div class="goal-lab">
+    <div class="coverage">
+      <div>
+        <h3>Geometric Coverage</h3>
+        <p>The plots show root trajectories and end-effector positions in the egocentric frame. To improve directional coverage, we sample motion clips with rare target directions more often during training.</p>
+      </div>
+      <img loading="lazy" src="static/images/geometric_coverage.svg" width="482" height="233" alt="Egocentric root trajectories for walking, jogging and other motions, and the data-derived workspace of the hands and feet.">
+    </div>
+    <div id="goal-frame">
+      <h3>Goal Re-expression</h3>
+      <p>At each replan, HIPC re-expresses the fixed world goal in the predicted root frame at the expected reference handoff. As the humanoid turns and bends, the goal’s egocentric coordinates change.</p>
+      <div class="goal-scenes">
+        <figure>
+          <figcaption>World Frame <span>Root pitch <output id="root-pitch"></output></span></figcaption>
+          <canvas id="world-scene" role="img" aria-label="A humanoid walks toward a fixed world goal. The green marker and axes show the predicted root pose at handoff."></canvas>
+          <div>World goal <output id="world-value"></output></div>
+        </figure>
+        <figure>
+          <figcaption><b id="relative-caption">Egocentric Frame</b> <span>Frame pitch <output id="frame-pitch"></output></span></figcaption>
+          <canvas id="ego-scene" role="img" aria-label="The camera stays still as the humanoid walks and bends, then aligns with its predicted root frame at each replan. The x, y and z axes are red, green and blue."></canvas>
+          <div><span id="local-label">Egocentric goal</span> <output id="ego-value"></output></div>
+        </figure>
+      </div>
+      <div class="walk-timeline">
+        <button id="walk-play">Play</button>
+        <input type="range" id="walk-time" min="0" max="1500" value="0" aria-label="Goal re-expression timeline">
+        <output id="walk-clock" for="walk-time"></output>
+      </div>
+      <div class="goal-comment"><strong id="goal-phase"></strong><span id="transform-note"></span></div>
+      <div class="goal-tools">
+        <div class="goal-steps" role="group" aria-label="Coordinate transformation">
+          <button id="translate-goal" aria-pressed="false">1 · Translate <math><msup><mi>p</mi><mo>⋆</mo></msup><mo>−</mo><msub><mi>p</mi><mover><mi>t</mi><mo>~</mo></mover></msub></math></button>
+          <button id="rotate-goal" aria-pressed="false">2 · Rotate <math><msubsup><mi>R</mi><mover><mi>t</mi><mo>~</mo></mover><mo>⊤</mo></msubsup><mo>(</mo><msup><mi>p</mi><mo>⋆</mo></msup><mo>−</mo><msub><mi>p</mi><mover><mi>t</mi><mo>~</mo></mover></msub><mo>)</mo></math></button>
+        </div>
+        <div class="goal-controls">
+          <label for="goal-height">Goal height</label>
+          <input id="goal-height" type="range" min="0.4" max="0.9" value="0.4" step="0.05">
+          <output id="height-value" for="goal-height"></output>
+          <div class="axis-key" aria-label="Coordinate axes"><span>x</span><span>y</span><span>z</span></div>
+        </div>
+      </div>
+      <div class="root-readout">Predicted root at t̃ <output id="root-value"></output> <span>Yaw / pitch / roll <output id="heading-value"></output></span></div>
+      <small>Drag the World Frame horizontally to orbit. Double-click to reset. The egocentric camera realigns at each replan.<br>Illustrative poses at 2 Hz with a 0.12 s estimated inference delay, shown in slow motion.</small>
+    </div>
+  </div>
   <div class="choices tabs" id="modes"></div>
   <div class="explorer">
     <div id="goals"></div>
@@ -290,25 +307,37 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
 <section class="wrap" id="results">
   <h2>Evaluation</h2>
   <h3>Online Goal Reaching</h3>
-  <p>With hybrid history and delay compensation, HIPC reduces mean endpoint position error from 9.7 cm to 6.7 cm compared with temporal ensembling. Both strategies recorded zero falls in this online evaluation.</p>
-  <div class="metrics">
-    <div>Endpoint error<b>6.7 cm</b><small>± 0.5 cm across three seeds</small></div>
-    <div>Fall rate<b>0%</b><small>Online goal-reaching trials</small></div>
-    <div>Relative error reduction<b>30.9%</b><small>vs. temporal ensembling</small></div>
-  </div>
+  <p>Replacing realized state history and direct switching with hybrid state history and delay compensation reduces mean endpoint position error by 119.7 cm and fall rate by 85.7 percentage points.</p>
+  <figure class="online-comparison">
+    <div>
+      <h4>Realized State History <span>+ Direct Switching</span></h4>
+      <dl>
+        <div><dt>Endpoint error</dt><dd>126.4 <small>cm</small> <span>± 9.7 cm</span></dd></div>
+        <div><dt>Fall rate</dt><dd>85.7<small>%</small> <span>± 5.1 pp</span></dd></div>
+      </dl>
+    </div>
+    <div>
+      <h4>Hybrid State History <span>+ Delay Compensation</span></h4>
+      <dl>
+        <div><dt>Endpoint error</dt><dd>6.7 <small>cm</small> <span>± 0.5 cm</span></dd></div>
+        <div><dt>Fall rate</dt><dd>0<small>%</small> <span>± 0 pp</span></dd></div>
+      </dl>
+    </div>
+    <figcaption>Both configurations use the same HIPC checkpoint and SONIC tracker. Online evaluation includes actual inference delay. Values show the mean ± standard deviation over three seeds (pp = percentage points).</figcaption>
+  </figure>
   <h3>Planner Comparison</h3>
-  <p>We compare HIPC with Kimodo, ARDY, TextOp, and OMG. All methods share the same SONIC tracker and 2 Hz closed-loop replanning protocol.</p>
+  <p>We compare HIPC with Kimodo, ARDY, TextOp, and OMG on the same 100 locomotion sequences selected from MotionDecode, covering 20 locomotion categories and 24 distinct text descriptions. Each case starts with a 16-frame motion history and uses the ground-truth root position in the horizontal plane 2 seconds later as the fixed goal.</p>
   <div class="bench">
     <div class="choices" id="metric" aria-label="Execution metric"></div>
     <div id="score" aria-live="polite"></div>
-    <small>MotionDecode · Offline evaluation over three rollout seeds. Lower is better. A dash means the planner has no reported position error.</small>
+    <small>Offline evaluation with SONIC at 50 Hz and closed-loop replanning at 2 Hz. Each method runs 100 cases with three seeds per case, for 300 episodes of 10 seconds each. Lower is better. A dash indicates an unreported endpoint error.</small>
   </div>
   <video id="baseline" controls muted playsinline loop></video>
   <div id="cases" class="choices"></div>
 </section>
 <section id="navigation"><div class="wrap">
-  <h2>Dynamic Goal Tracking</h2>
-  <p>We evaluate HIPC with two upstream navigation modules. Both global waypoints from A* and local waypoints from OmniNav are converted into HIPC’s egocentric goal conditions.</p>
+  <h2>Navigation with HIPC</h2>
+  <p>HIPC tracks dynamically updated goals from upstream navigation planners. We evaluate HIPC with two navigation modules, an occupancy-map-based A* planner and the vision-and-language navigation model OmniNav.</p>
   <div class="choices tabs" id="routes"></div>
   <div id="indoor">
     <h3>Navigation Pipeline</h3>

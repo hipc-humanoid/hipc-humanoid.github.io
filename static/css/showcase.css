@@ -12,7 +12,7 @@ header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;j
 header.solid{background:#fffe;color:var(--ink);backdrop-filter:blur(16px);box-shadow:0 1px #0001}
 header a:hover{color:var(--primary)}
 .brand{font-size:23px;letter-spacing:-1px;font-weight:850}
-.brand:after,h2:after{content:'.';color:inherit}
+h2:after{content:'.';color:inherit}
 nav,.links,.choices{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 nav{gap:clamp(12px,2vw,28px)}
 nav a{white-space:nowrap}
@@ -118,6 +118,7 @@ b{display:block;font-size:clamp(28px,4vw,52px);letter-spacing:-.05em}
 #baseline{aspect-ratio:auto 1130/328;background:#fff}
 #cases,#scenes{justify-content:center}
 #maze .video-stage{max-width:780px;margin:auto}
+#maze video{aspect-ratio:auto 990/696;object-fit:cover;background:transparent}
 #overview{border-bottom:1px solid #ddd}
 #abstract{margin:50px auto 0}
 #abstract h2{font-size:clamp(34px,4vw,46px)}

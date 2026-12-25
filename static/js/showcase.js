@@ -1,23 +1,9 @@
-const $ = id => document.getElementById(id)
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+;(() => {
+const {id: $, reducedMotion, options, press, clamp} = HIPC
+const reduced = reducedMotion.matches
 const url = file => 'static/video/' + file + '.mp4'
 const pair = [$('open'), $('closed')]
 const visible = new Set()
-
-function options(container, labels, choose, initial = 0) {
-  const buttons = labels.map((label, i) => {
-    const button = document.createElement('button')
-    button.textContent = label
-    button.onclick = () => select(i)
-    return button
-  })
-  function select(i) {
-    buttons.forEach((b,j) => b.setAttribute('aria-pressed', i === j))
-    choose(i)
-  }
-  container.replaceChildren(...buttons)
-  select(initial)
-}
 
 // A stage reserves the video's own aspect ratio, including during source changes.
 const hero = document.querySelector('#top video')
@@ -46,9 +32,7 @@ function attachStatus(video) {
   function ready() {
     if (!video.error && video.readyState >= 2) show('ready')
   }
-  video.addEventListener('loadeddata', ready)
-  video.addEventListener('canplay', ready)
-  video.addEventListener('playing', ready)
+  for (const event of ['loadeddata','canplay','playing']) video.addEventListener(event, ready)
   video.addEventListener('waiting', () => {
     if (!video.paused && !video.error && stage.dataset.state === 'ready') show('waiting')
   })
@@ -115,171 +99,114 @@ options($('environment'), ['Simulation','Real world'], i => {
   sync()
 })
 
-const trials = [
-  [
-    "goal/position/distance_1",
-    "Goal Distance: 1 m"
-  ],
-  [
-    "goal/position/distance_2",
-    "Goal Distance: 2 m"
-  ],
-  [
-    "goal/position/distance_3",
-    "Goal Distance: 3 m"
-  ],
-  [
-    "goal/position/height_0_4",
-    "Goal Height: 0.4 m"
-  ],
-  [
-    "goal/position/height_0_6",
-    "Goal Height: 0.6 m"
-  ],
-  [
-    "goal/position/height_0_8",
-    "Goal Height: 0.8 m"
-  ],
-  [
-    "goal/orientation/yaw_90",
-    "Yaw: 90°"
-  ],
-  [
-    "goal/orientation/yaw_180",
-    "Yaw: 180°"
-  ],
-  [
-    "goal/orientation/pitch_45",
-    "Pitch: 45°"
-  ],
-  [
-    "goal/orientation/pitch_m45",
-    "Pitch: -45°"
-  ],
-  [
-    "goal/orientation/roll_30",
-    "Roll: 30°"
-  ],
-  [
-    "goal/orientation/roll_m30",
-    "Roll: -30°"
-  ],
-  [
-    "goal/orientation/roll_30_pitch_40",
-    "Roll: 30°, Pitch: 40°"
-  ],
-  [
-    "goal/orientation/pitch_45_yaw_m90",
-    "Pitch: 45°, Yaw: -90°"
-  ],
-  [
-    "goal/velocity/forward_0_6",
-    "Forward: 0.6 m/s"
-  ],
-  [
-    "goal/velocity/forward_1_0",
-    "Forward: 1.0 m/s"
-  ],
-  [
-    "goal/velocity/forward_2_5",
-    "Forward: 2.5 m/s"
-  ],
-  [
-    "goal/velocity/backward_1_0",
-    "Backward: 1.0 m/s"
-  ],
-  [
-    "goal/velocity/left_1_0",
-    "Left: 1.0 m/s"
-  ],
-  [
-    "goal/velocity/right_1_0",
-    "Right: 1.0 m/s"
-  ],
-  [
-    "goal/joint/half_squat",
-    "Half squat"
-  ],
-  [
-    "goal/joint/upper_body_stretch",
-    "Upper body stretch"
-  ],
-  [
-    "goal/end_effector/static",
-    "Static goal"
-  ],
-  [
-    "goal/end_effector/dynamic",
-    "Dynamic goal"
-  ],
-  [
-    "text/run",
-    "Running"
-  ],
-  [
-    "text/march",
-    "Marching"
-  ],
-  [
-    "goal/composition/pos_orient",
-    "Position + Orientation"
-  ],
-  [
-    "goal/composition/pos_vel",
-    "Position + Velocity"
-  ],
-  [
-    "goal/composition/orient_vel",
-    "Orientation + Velocity"
-  ],
-  [
-    "goal/composition/pos_orient_joint",
-    "Position + Orientation + Joint"
-  ],
-  [
-    "goal/goal_attraction",
-    "Goal attraction"
-  ],
-  [
-    "goal/goal_switching",
-    "Dynamic goal switching"
-  ]
-]
 const modes = {
-  'Individual goals': {'Root position':[0,6], 'Root orientation':[6,14], 'Root velocity':[14,20], 'Joint configuration':[20,22], 'End-effector position':[22,24]},
-  'Composed goals': {'Geometric goals':[26,30], 'Semantic instructions':[24,26]},
-  'Switching goals': {'Goal updates':[30,32]}
+  'Individual goals': {
+    'Root position': {
+      clips: [
+        ["goal/position/distance_1", "Goal Distance: 1 m"],
+        ["goal/position/distance_2", "Goal Distance: 2 m"],
+        ["goal/position/distance_3", "Goal Distance: 3 m"],
+        ["goal/position/height_0_4", "Goal Height: 0.4 m"],
+        ["goal/position/height_0_6", "Goal Height: 0.6 m"],
+        ["goal/position/height_0_8", "Goal Height: 0.8 m"]
+      ]
+    },
+    'Root orientation': {
+      clips: [
+        ["goal/orientation/yaw_90", "Yaw: 90°"],
+        ["goal/orientation/yaw_180", "Yaw: 180°"],
+        ["goal/orientation/pitch_45", "Pitch: 45°"],
+        ["goal/orientation/pitch_m45", "Pitch: -45°"],
+        ["goal/orientation/roll_30", "Roll: 30°"],
+        ["goal/orientation/roll_m30", "Roll: -30°"],
+        ["goal/orientation/roll_30_pitch_40", "Roll: 30°, Pitch: 40°"],
+        ["goal/orientation/pitch_45_yaw_m90", "Pitch: 45°, Yaw: -90°"]
+      ]
+    },
+    'Root velocity': {
+      clips: [
+        ["goal/velocity/forward_0_6", "Forward: 0.6 m/s"],
+        ["goal/velocity/forward_1_0", "Forward: 1.0 m/s"],
+        ["goal/velocity/forward_2_5", "Forward: 2.5 m/s"],
+        ["goal/velocity/backward_1_0", "Backward: 1.0 m/s"],
+        ["goal/velocity/left_1_0", "Left: 1.0 m/s"],
+        ["goal/velocity/right_1_0", "Right: 1.0 m/s"]
+      ]
+    },
+    'Joint configuration': {
+      clips: [
+        ["goal/joint/half_squat", "Half squat"],
+        ["goal/joint/upper_body_stretch", "Upper body stretch"]
+      ]
+    },
+    'End-effector position': {
+      clips: [
+        ["goal/end_effector/static", "Static goal"],
+        ["goal/end_effector/dynamic", "Dynamic goal"]
+      ]
+    }
+  },
+  'Composed goals': {
+    'Geometric goals': {
+      initial: 'goal/composition/pos_orient_joint',
+      clips: [
+        ["goal/composition/pos_orient", "Position + Orientation"],
+        ["goal/composition/pos_vel", "Position + Velocity"],
+        ["goal/composition/orient_vel", "Orientation + Velocity"],
+        ["goal/composition/pos_orient_joint", "Position + Orientation + Joint"]
+      ]
+    },
+    'Semantic instructions': {
+      clips: [
+        ["text/run", "Running"],
+        ["text/march", "Marching"]
+      ]
+    }
+  },
+  'Switching goals': {
+    'Goal updates': {
+      initial: 'goal/goal_switching',
+      clips: [
+        ["goal/goal_attraction", "Goal attraction"],
+        ["goal/goal_switching", "Dynamic goal switching"]
+      ]
+    }
+  }
 }
-options($('modes'), Object.keys(modes), m => {
-  const groups = Object.values(modes)[m]
-  options($('goals'), Object.keys(groups), g => {
-    const clips = trials.slice(...Object.values(groups)[g])
-    const settings = $('settings')
-    settings.replaceChildren()
-    const rows = new Map()
-    clips.forEach(([file,caption], i) => {
-      const parts = caption.replace(/^Goal /,'').split(': ')
-      const group = parts.length === 2 ? parts.shift() : ''
-      if (!rows.has(group)) {
-        const row = document.createElement('div')
-        row.className = 'choices'
-        if (group) row.append(group)
-        settings.append(row)
-        rows.set(group,row)
-      }
-      const b = document.createElement('button')
-      b.textContent = group ? parts[0] : caption
-      b.setAttribute('aria-pressed',false)
-      b.onclick = () => {
-        settings.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed',x === b))
-        load($('trial'), file, caption)
-      }
-      rows.get(group).append(b)
-    })
-    const buttons = settings.querySelectorAll('button')
-    buttons[m === 2 || (m === 1 && !g) ? buttons.length-1 : 0].click()
+
+function showTrials({clips,initial}) {
+  const settings = $('settings')
+  settings.replaceChildren()
+  const rows = new Map()
+  clips.forEach(([file,caption]) => {
+    const parts = caption.replace(/^Goal /,'').split(': ')
+    const group = parts.length === 2 ? parts.shift() : ''
+    if (!rows.has(group)) {
+      const row = document.createElement('div')
+      row.className = 'choices'
+      if (group) row.append(group)
+      settings.append(row)
+      rows.set(group,row)
+    }
+    const b = document.createElement('button')
+    b.textContent = group ? parts[0] : caption
+    b.onclick = () => {
+      buttons.forEach(x => press(x,x === b))
+      load($('trial'), file, caption)
+    }
+    rows.get(group).append(b)
   })
-}, 1)
+  const buttons = settings.querySelectorAll('button')
+  const selected = clips.findIndex(([file]) => file === initial)
+  buttons[Math.max(0,selected)].click()
+}
+
+const modeNames = Object.keys(modes)
+options($('modes'), modeNames, i => {
+  const groups = modes[modeNames[i]]
+  const names = Object.keys(groups)
+  options($('goals'), names, j => showTrials(groups[names[j]]))
+}, modeNames.indexOf('Composed goals'))
 
 options($('recover'), ['Simulation','Real world'], i =>
   load($('rise'), i ? 'real/robot_fall' : 'recovery/getup', 'Fall recovery'))
@@ -376,7 +303,6 @@ coverTitle.replaceChildren(...Array.from(paperTitle.childNodes, node => node.clo
 const titleParts = [...coverTitle.children]
 const colon = coverTitle.querySelector('.colon')
 const actions = document.querySelectorAll('#top .links, #top .soon')
-const clamp = n => Math.max(0, Math.min(1,n))
 let moves, travel, compact, boundary
 function measureTitle() {
   compact = matchMedia('(max-width:800px)').matches
@@ -394,11 +320,10 @@ function measureTitle() {
   positionTitle()
 }
 function positionTitle() {
-  if (!moves) return
+  if (reduced || !moves) return
   const t = clamp(scrollY / travel)
   const p = t*t*(3-2*t)
   const still = t === 1
-  if (reduced) return
   coverTitle.style.visibility = still ? 'hidden' : 'visible'
   paperTitle.style.opacity = compact ? clamp((p-.66)/.34) : Number(still)
   if (still) {
@@ -433,13 +358,18 @@ function positionTitle() {
 const titleObserver = new ResizeObserver(measureTitle)
 ;[$('top'),coverTitle,paperTitle].forEach(el => titleObserver.observe(el))
 measureTitle()
+const header = document.querySelector('header')
+const links = [...document.querySelectorAll('nav a')]
+const sections = links.map(link => document.querySelector(link.hash))
 function scrollState() {
-  positionTitle()
-  document.querySelector('header').classList.toggle('solid',scrollY > 50)
-  const links = [...document.querySelectorAll('nav a')]
   const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2
-  const current = atBottom ? links.at(-1) : links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top < innerHeight*.4).pop()
-  links.forEach(a => a.classList.toggle('current',a === current))
+  let index = links.length - 1
+  if (!atBottom) {
+    while (index >= 0 && sections[index].getBoundingClientRect().top >= innerHeight*.4) index--
+  }
+  positionTitle()
+  header.classList.toggle('solid',scrollY > 50)
+  links.forEach((link,i) => link.classList.toggle('current',i === index))
 }
 addEventListener('scroll',scrollState,{passive:true})
 scrollState()
@@ -454,3 +384,4 @@ $('copy').onclick = async () => {
   }
   setTimeout(() => $('copy').textContent = 'Copy citation',2400)
 }
+})()
