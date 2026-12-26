@@ -129,7 +129,7 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
     <figure><video id="closed" muted playsinline aria-label="HIPC replanning with realized-state feedback"></video><figcaption><strong>HIPC</strong> <span>Replanning with realized-state feedback</span></figcaption></figure>
   </div>
   <div class="choices"><button id="toggle">Play both</button><button id="restart">↺ Restart both</button></div>
-  <p>HIPC replans asynchronously at 2 Hz, while the universal controller tracks the latest reference at 50 Hz. The planner shifts the history window to the expected handoff time. On arrival, the controller aligns the new reference with the current playback frame.</p>
+  <p>HIPC replans at 2 Hz while the universal controller continues tracking the latest reference at 50 Hz. At each replan, HIPC uses realized-state feedback to re-anchor the shifted history and re-express the goal in the predicted root frame at the expected handoff. When the new reference arrives, the controller aligns it with the current playback frame.</p>
   <div class="closure" id="closure">
     <div class="choices tabs" id="views">
       <button aria-pressed="true" aria-controls="formulation">Iterative Planning and Control</button>
@@ -137,7 +137,7 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
     </div>
     <div id="formulation">
       <div class="guide flow-guide">
-        <span>Orange pulses show the flow at illustrative speeds. Hover over or select a block or symbol to inspect it.</span>
+        <span>Orange pulses show the flow at illustrative speeds. Hover to inspect a block or symbol. On touchscreens, tap to pin and tap again to release.</span>
         <div class="flow-controls">
           <label for="flow-speed">Speed</label>
           <input id="flow-speed" type="range" min="-10" max="10" step="1" value="0" aria-valuetext="1×">
@@ -211,7 +211,7 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
         </svg>
         <div id="equations" aria-label="Interactive formulation"></div>
       </div>
-      <div class="explanation" aria-live="polite" id="meaning"></div>
+      <div class="explanation" id="meaning"></div>
     </div>
     <div id="handoff" hidden>
       <div class="guide">Set the estimated delay above or below the actual delay. Crosses mark expired frames. The solid curve shows the joint angle sent to the tracker.</div>

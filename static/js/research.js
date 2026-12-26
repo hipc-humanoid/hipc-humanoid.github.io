@@ -43,14 +43,24 @@ const signals = {
 }
 const labels = [...id('loop-diagram').querySelectorAll('[data-signal]')]
 const terms = [...equations.querySelectorAll('[data-symbol]')]
-let chosen=null, active
+// A manual inspection overrides the caption, never the running timeline.
+const captions = [
+  'Add the estimated inference delay to the current frame to locate the expected reference handoff.',
+  'Apply the current tracking deviation to each generated state in the shifted window to form the hybrid history.',
+  'Express the world goal in the predicted root frame at handoff and update the remaining time to the goal.',
+  'Generate the next reference motion from the hybrid history, egocentric goal, remaining time and optional language guidance.',
+  'Track the reference using proprioceptive feedback. Each control action produces the next realized state.'
+]
+let chosen=null, active, stage
+function caption(){
+  const [title,description]=active==null
+    ?[modules[stage][0],captions[stage]]
+    :signals[active]||modules[active]
+  id('meaning').innerHTML='<strong>'+title+'</strong> '+description
+}
 function highlight(key){
   if(active===key)return
   active=key
-  const [title,description]=signals[key]||modules[key]||[
-    'Realized-State Feedback',
-    'The controller keeps tracking the current reference while the planner uses realized states to re-anchor the history and re-express the goal for the next plan.'
-  ]
   formulation.classList.toggle('show-replan-time',key===0)
   formulation.classList.toggle('show-delay-estimate',key==='delay')
   for(const [j,node] of nodes.entries()){
@@ -67,7 +77,7 @@ function highlight(key){
     path.style.stroke=connected?modules[key][5]:''
     path.style.strokeWidth=connected?'2.8':''
   }
-  id('meaning').innerHTML='<strong>'+title+'</strong> '+description
+  caption()
 }
 function bindHighlight(el,key){
   // A formula row selects its operator. A nested variable selects that symbol.
@@ -75,13 +85,29 @@ function bindHighlight(el,key){
     const term=e.target.closest('.term, [data-symbol]')
     return term?.dataset.symbol?.split(' ')[0]??key
   }
-  el.onclick=e=>{chosen=target(e);highlight(chosen)}
-  el.onpointerover=e=>{if(e.pointerType==='mouse')highlight(target(e))}
-  el.onpointerleave=()=>highlight(chosen)
-  el.onfocus=()=>highlight(key)
-  el.onblur=()=>highlight(chosen)
+  function toggle(selection){
+    chosen=chosen===selection?null:selection
+    highlight(chosen)
+  }
+  // Pointer type follows the input device, including on hybrid laptops.
+  let pointer
+  el.onpointerdown=e=>{pointer=e.pointerType}
+  el.onpointerover=e=>{
+    if(e.pointerType==='mouse')highlight(target(e))
+  }
+  el.onpointerleave=e=>{if(e.pointerType==='mouse')highlight(chosen)}
+  el.onfocus=()=>{if(el.matches(':focus-visible'))highlight(key)}
+  el.onblur=()=>{if(active===key)highlight(chosen)}
+  el.onclick=e=>{
+    if(e.detail===0)toggle(key)
+    else if((e.pointerType||pointer)==='mouse')highlight(target(e))
+    else toggle(target(e))
+  }
   if(el instanceof SVGElement)el.onkeydown=e=>{
-    if(['Enter',' '].includes(e.key)){e.preventDefault();chosen=key;highlight(key)}
+    if(['Enter',' '].includes(e.key)){
+      e.preventDefault()
+      if(!e.repeat)toggle(key)
+    }
   }
 }
 modules.forEach((module,i)=>{
@@ -96,8 +122,6 @@ for(const el of labels){
   el.setAttribute('aria-label',signals[el.dataset.signal][0])
   bindHighlight(el,el.dataset.signal)
 }
-highlight(chosen)
-
 // Measure the static SVG once, then animate only the pulse overlays.
 function createRoutes(layer){
   const routes=new Map()
@@ -189,19 +213,18 @@ function setupFlow(){
     [sendGoal,goal,['states-goal','predicted-goal','world-goal']],
     [sendEgo,duration,['goal-output']]
   ]
-  let previousStage
   function paint(time){
     const t=time%duration
     const during=(start,end)=>t>=start&&t<end
-    // Light the destination on arrival, then let the next pulse depart.
-    const stage=t<planner?null:t<reference?3:t<controller?null:t<replan?4:
-      t<delay?null:t<history?0:t<goal?1:2
-    if(stage!==previousStage){
-      for(const group of [nodes,rows]){
-        if(previousStage!=null)light(group[previousStage],false)
-        if(stage!=null)light(group[stage],true)
-      }
-      previousStage=stage
+    // Each equation owns its inputs, computation and output, without gaps.
+    const next=t<reference?3:t<replan?4:t<sendHistory?0:t<sendGoal?1:2
+    if(stage!==next){
+      stage=next
+      nodes.forEach((node,i)=>{
+        light(node,i===stage)
+        light(rows[i],i===stage)
+      })
+      if(active==null)caption()
     }
     for(const [start,end,edges] of transfers){
       for(const name of edges)pulse(name,t,start,end)
@@ -217,14 +240,15 @@ function setupFlow(){
     light(signal.world,goalFeedback)
 
     // Four foreground cycles, then a quieter control loop during replanning.
+    const foreground=during(controller,replan)
     const c=time<controller?-1:(time-controller)%controlPeriod
     for(const {name,leave,arrive} of controlSteps){
-      pulse(name,c,leave,arrive,stage===4?1:.45)
+      pulse(name,c,leave,arrive,foreground?1:.45)
     }
     nodes[4].classList.toggle('holding',c>=0&&c<policy.leave)
-    light(signal.robot,stage===4&&c>=policy.arrive&&c<humanoid.leave)
-    light(signal.proprio,stage===4&&c>=states.leave)
-    light(signal.realized,(stage===4&&c>=humanoid.arrive&&c<states.leave)||during(sendHistory,history)||goalFeedback)
+    light(signal.robot,foreground&&c>=policy.arrive&&c<humanoid.leave)
+    light(signal.proprio,foreground&&c>=states.leave)
+    light(signal.realized,(foreground&&c>=humanoid.arrive&&c<states.leave)||during(sendHistory,history)||goalFeedback)
   }
   const speed=id('flow-speed'), rateLabel=id('flow-rate')
   let rate=1
@@ -238,6 +262,7 @@ function setupFlow(){
   speed.oninput=updateRate
   updateRate()
   let time=0
+  paint(time)
   const playback=animation(formulation.querySelector('.flow-grid'),dt=>{
     time+=dt*rate
     paint(time)
@@ -252,6 +277,7 @@ function setupFlow(){
   setRunning(!reducedMotion.matches)
 }
 setupFlow()
+highlight(null)
 // In this illustration one frame is 20 ms. Both chunks cover the displayed overlap.
 const actual=id('actual'), estimated=id('estimated'), frame=id('frame')
 const oldColor='#3868b4', fresh='#df5619', ink='#202632'
