@@ -71,42 +71,67 @@
 #strategies{gap:8px}
 .gap-strategy label{gap:6px;font-weight:600;cursor:pointer}
 #blend{width:18px;height:18px}
-.timing-inputs{margin-top:18px;padding:0 18px;background:var(--gray);border-radius:12px}
-.timing-inputs>div{display:grid;grid-template-columns:150px repeat(2,minmax(0,1fr));gap:32px;align-items:center;padding:10px 0 6px}
-.timing-inputs>div+div{border-top:1px solid #dedfe3}
-.timing-inputs span{font-size:15px;font-weight:650;letter-spacing:-.02em}
-.timing-inputs label{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:14px;font-weight:600;column-gap:4px}
-.timing-inputs input{grid-column:1/-1;margin:0;width:100%;height:28px}
+#handoff h3{margin-bottom:8px}
+#handoff p{margin-bottom:14px}
+.gap-strategy button,.timeline-controls button{padding:8px 14px}
+.timing-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:12px;padding:8px 16px;background:var(--gray);border-radius:12px}
+.timing-inputs label{display:grid;grid-template-columns:auto 1fr 4em;align-items:center;font-size:14px;font-weight:600;column-gap:10px}
+.timing-inputs input{margin:0;min-width:0;width:100%;height:28px}
 .closure input,#goal-frame input{accent-color:var(--primary);cursor:pointer}
 .closure output{font-variant-numeric:tabular-nums}
 .timing-inputs output{text-align:right;color:var(--rust)}
-.timing-inputs label:has(:disabled){opacity:.55}
 .timeline-controls{gap:12px}
 #frame{min-width:60px;flex:1}
 #run{background:var(--ink);color:white;min-width:85px}
 #clock{min-width:72px;text-align:right}
-#timing{font:500 15px system-ui}
+#delay-rails{--knob:32px;position:relative;margin:2px 0 0;font-size:14px;font-weight:600}
+#delay-rails>span{position:absolute;top:50%;transform:translateY(-50%);color:#626b76;font-weight:500}
+#delay-rails label{--tone:#087d69;display:flex;align-items:center;justify-content:flex-end;position:relative;height:32px;padding-right:calc(100% - var(--origin) + 22px);color:var(--tone)}
+#delay-rails label:last-child{--tone:#3868b4}
+#delay-rails label:before{content:"";position:absolute;left:var(--origin);width:var(--span);height:6px;border-radius:6px;background:linear-gradient(to right,var(--tone) var(--fill),#e3e8ed var(--fill))}
+#delay-rails i{position:absolute;left:var(--tip);transform:translateX(-50%);width:var(--knob);border-radius:20px;text-align:center;background:var(--tone);color:white;font:600 18px/22px system-ui;box-shadow:0 0 0 2px white;pointer-events:none}
+#delay-rails output{position:absolute;left:calc(var(--tip) + var(--knob)/2 + 4px);background:white;padding:0 3px;pointer-events:none}
+#delay-rails input{position:absolute;z-index:1;left:calc(var(--start) - var(--knob)/2);width:calc(var(--length) + var(--knob));height:100%;margin:0;opacity:0;appearance:none;cursor:ew-resize;touch-action:pan-y}
+#delay-rails input::-webkit-slider-thumb{appearance:none;width:var(--knob);height:32px}
+#delay-rails input::-moz-range-thumb{width:var(--knob);height:32px;border:0}
+#delay-rails label:has(:focus-visible) i,#delay-rails label:hover i{outline:2px solid var(--tone);outline-offset:2px}
+#delay-rails label:has(:disabled){opacity:.45}
+#delay-rails input:disabled{cursor:default}
+@media(max-width:760px){
+ #delay-rails{font-size:12px;--knob:26px}
+ #delay-rails>span{position:static;display:block;transform:none;text-align:center;font-size:11px}
+ #delay-rails label{padding-right:calc(100% - var(--origin) + 16px);height:38px}
+ #delay-rails output{font-size:11px;padding:0 1px}
+}
+#timing{font:500 15px system-ui;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #timing path{stroke-linejoin:round;stroke-linecap:round}
-#stages{display:flex;margin-top:16px;gap:5px}
-#stages button{flex:1;position:relative;padding:9px 2px 6px;font-size:13px;border:0;border-radius:0;color:#606b78}
+#stages{display:flex;margin-top:12px;gap:5px}
+#stages button{flex:1;position:relative;padding:7px 1px 4px;font-size:13px;border:0;border-radius:0;color:#606b78}
 #stages button:before{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:3px;background:#e4e6eb}
 #stages button[aria-current],#stages button:hover{color:var(--rust)}
 #stages button[aria-current]:before,#stages button:hover:before{background:var(--primary)}
 #timing text{paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}
-.lane-key{margin:20px 0 8px;gap:6px 22px;font-size:14px}
+.lane-key{margin:10px 0 4px;gap:6px 22px;font-size:14px}
 .lane-key span:before,.nav-key span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#3868b4}
 .lane-key span:before{width:22px;height:0;border-radius:0;vertical-align:middle;background:none;border-top:3px dashed #3868b4}
 .lane-key span:nth-child(2):before{border-color:#dc591c}
 .lane-key span:nth-child(3):before{border-top:3px solid #202632}
 #history-key:before{border-top:3px solid #087d69}
 .lane-key span:last-child:before{height:8px;border:none;border-radius:8px;background:linear-gradient(90deg,#3868b4,#dc591c)}
-#phase{margin:6px 0 12px;min-height:calc(2lh + 32px)}
+#phase{margin:4px 0 8px;padding:12px 16px;min-height:calc(2lh + 24px)}
 .closure details{font-size:15px;margin:14px 0 0;padding-top:12px;border-top:1px solid #e4e6eb}
 .closure summary{font-weight:600;cursor:pointer}
 .closure details div{margin-top:10px}
 #latency img{display:block;width:100%;max-width:900px;height:auto;margin:20px auto}
 @media(max-width:940px){
- .timing-inputs>div{grid-template-columns:124px repeat(2,minmax(0,1fr));gap:18px}
+ .gap-strategy button{padding:7px 10px;font-size:13px}
+ .gap-strategy label{font-size:13px}
+ .lane-key{font-size:13px;gap:4px 12px}
+ .lane-key span:before{width:16px;margin-right:4px}
+ .timing-inputs{gap:20px}
+ .timing-inputs label{grid-template-columns:1fr auto;column-gap:4px}
+ .timing-inputs input{grid-column:1/-1;grid-row:2}
+ #stages:has(>:nth-child(9)){grid-template-columns:repeat(3,minmax(0,1fr))}
  #stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
  #phase{min-height:calc(3lh + 32px)}
 }
@@ -115,12 +140,10 @@
  #frame{grid-column:1/4;width:100%;margin:0;grid-row:2}
  #clock{grid-area:2/4}
  #next-stage{grid-column:3/5;justify-self:end;font-size:12px}
- .timing-inputs{padding:0 12px;margin-top:14px}
- .timing-inputs>div{grid-template-columns:1fr 1fr;gap:4px 16px}
- .timing-inputs span{grid-column:1/-1;font-size:14px}
+ .timing-inputs{padding:8px 10px 4px;gap:12px;margin-top:8px}
+ .gap-strategy{gap:6px}
  #stages button{font-size:12px;padding:7px 0 4px}
  .timing-inputs label{font-size:12px;align-items:end}
- .gap-strategy,.gap-strategy label{font-size:13px}
  #strategies{display:grid;grid-template-columns:1fr 1fr;width:100%}
  #strategies button{padding:7px 10px;line-height:1.25;font-size:13px;text-wrap:balance;border-radius:14px;height:100%}
  .lane-key{font-size:12px;gap:4px 10px;margin-top:12px}
@@ -129,8 +152,9 @@
  #phase strong{display:block}
 }
 @media(max-width:530px){
- .timing-inputs label{display:flex;flex-direction:column;align-items:start;justify-content:end}
- .timing-inputs output{font-size:13px}
+ .timing-inputs label{grid-template-columns:1fr;align-content:end}
+ .timing-inputs output{grid-row:2;text-align:left}
+ .timing-inputs input{grid-row:3}
  #next-stage,#stages button{font-size:11px}
 }
 .closure small,.bench small,#goal-frame small{color:#565e68;font-size:14px;display:block}

@@ -284,24 +284,21 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
 
   <div class="closure" id="handoff">
     <h3>Planning–Control Gaps and Reference Handoff</h3>
-    <p>Tracking errors and external perturbations can push realized states away from the planned reference and the training distribution. While the planner runs, the humanoid keeps moving. Switching to a misaligned reference can introduce a discontinuity at the boundary and cause physical jitter.</p>
+    <p>Tracking errors and external perturbations can push realized states outside the training distribution. Inference delay can misalign consecutive references, causing discontinuities and physical jitter.</p>
     <div class="gap-strategy">
       <div id="strategies" role="group" aria-label="Planning and handoff strategy"></div>
       <label><input type="checkbox" id="blend" checked> Cross-fade</label>
     </div>
-    <div class="timing-inputs">
-      <div role="group" aria-labelledby="execution-label">
-        <span id="execution-label">Execution</span>
-        <label>Tracking gap <output for="gap"></output><input type="range" min="0" max="100" value="60" id="gap"></label>
-        <label>External perturbation <output for="perturb"></output><input type="range" min="0" max="100" value="70" id="perturb"></label>
-      </div>
-      <div role="group" aria-labelledby="delay-label">
-        <span id="delay-label">Reference timing</span>
-        <label>Estimated delay <output for="estimated"></output><input type="range" min="0" max="12" value="6" id="estimated"></label>
-        <label>Actual delay <output for="actual"></output><input type="range" min="1" max="12" value="9" id="actual"></label>
-      </div>
+    <div class="timing-inputs" role="group" aria-label="Execution">
+      <label>Tracking gap <input type="range" min="0" max="100" value="60" id="gap"><output for="gap"></output></label>
+      <label>External perturbation <input type="range" min="0" max="100" value="70" id="perturb"><output for="perturb"></output></label>
     </div>
     <div class="lane-key"><span>Old reference</span><span>New reference</span><span>Execution</span><span id="history-key">Hybrid history</span><span>Controller input</span></div>
+    <div id="delay-rails" role="group" aria-label="Drag to adjust reference timing">
+      <span>Drag ↔ or a timing line</span>
+      <label>Estimated delay <input type="range" id="estimate-handle" min="0" max="12" value="6" step="1" aria-label="Estimated delay on timeline"><i aria-hidden="true">↔</i><output for="estimate-handle"></output></label>
+      <label>Actual delay <input type="range" id="actual-handle" min="1" max="12" value="9" step="1" aria-label="Actual delay on timeline"><i aria-hidden="true">↔</i><output for="actual-handle"></output></label>
+    </div>
     <svg id="timing" viewBox="0 0 1000 400" role="img" aria-label="Root orientation about one axis before and after replanning, with aligned reference samples below"></svg>
     <div class="timeline-controls"><button id="run">Play</button><button id="step">Frame +1</button><button id="next-stage">Next stage</button>
       <input type="range" id="frame" min="-24" max="26" value="-24" aria-label="Playback frame relative to the start of planning">
@@ -309,7 +306,7 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
     </div>
     <div id="stages" role="group" aria-label="Replay a stage"></div>
     <div class="explanation" id="phase"><strong></strong> <span></span></div>
-    <small>Illustrative root rotation about one axis at 50 Hz, shown in slow motion. Select a stage to replay it. Crosses mark expired frames. The black curve shows execution. The blue-to-orange samples show the controller input.</small>
+    <small>Illustrative root rotation at 50 Hz, shown in slow motion. Crosses mark expired frames. Select a stage to replay it.</small>
     <details><summary>Controller Implementation</summary>
       <div>After aligning the chunks, the controller blends up to 9 overlapping samples. At 50 Hz the first and last samples are 8 intervals (160 ms) apart. For <i>N</i> samples, the new weight is <i>w</i> = 6<i>u</i>⁵ − 15<i>u</i>⁴ + 10<i>u</i>³ with <i>u</i> = <i>i</i> / (<i>N</i> − 1) and <i>i</i> from 0 to <i>N</i> − 1. A single shared sample takes the new value.</div>
       <div>Joint positions use weighted interpolation and root orientation uses SLERP. For rotations about one fixed axis along the shorter arc, this reduces to interpolating the angle. SONIC does not consume global root position, so this channel switches without blending. Cross-fading smooths the controller input. Delay compensation changes the history and goal conditions before planning.</div>

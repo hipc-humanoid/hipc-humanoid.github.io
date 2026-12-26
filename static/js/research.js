@@ -2,7 +2,7 @@
 ;(() => {
 const {id, press, options, reducedMotion, animation} = HIPC
 const modules = [
-  ['Delay Compensation','At 2 Hz, the planner adds the estimated inference delay in frames to the current frame index to obtain the effective replanning time. It shifts the hybrid history window and re-expresses the goal at this expected reference handoff time.',40,207,198,'#7354a6','Delay-Aware History Shift'],
+  ['Delay Compensation','At 2 Hz, the planner adds the estimated inference delay in frames to the current frame index to obtain the effective replanning time. It selects a window of generated states ending at the expected handoff. The current tracking deviation then re-anchors that window.',40,207,198,'#7354a6','Delay-Aware History Shift'],
   ['History Re-anchoring','Applying the current tracking deviation to the generated history preserves its kinematic structure. This mitigates distribution shift under realized-state feedback and supports recovery from physical perturbations.',40,45,198,'#ad4319','Perturbation Recovery'],
   ['Goal Re-expression','HIPC corrects spatial drift by re-expressing the world goal in the predicted root frame at the expected reference handoff. A VLN waypoint already in this frame can go directly to the planner.',402,45,198,'#14755a','Spatial Drift Correction'],
   ['Motion Planner','At 2 Hz, the planner generates a whole-body motion reference conditioned on the hybrid history, the egocentric goal, the remaining time and optional language guidance.',246,193,256,'#2e60af','2 Hz'],
