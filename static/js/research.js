@@ -1,6 +1,6 @@
 // The five SVGs are pre-rendered from the paper's LaTeX. No remote fonts required.
 ;(() => {
-const {id, press, options, clamp, reducedMotion, animation} = HIPC
+const {id, press, options, reducedMotion, animation} = HIPC
 const modules = [
   ['Delay Compensation','At 2 Hz, the planner adds the estimated inference delay in frames to the current frame index to obtain the effective replanning time. It shifts the hybrid history window and re-expresses the goal at this expected reference handoff time.',40,207,198,'#7354a6','Delay-Aware History Shift'],
   ['History Re-anchoring','Applying the current tracking deviation to the generated history preserves its kinematic structure. This mitigates distribution shift under realized-state feedback and supports recovery from physical perturbations.',40,45,198,'#ad4319','Perturbation Recovery'],
@@ -278,112 +278,6 @@ function setupFlow(){
 }
 setupFlow()
 highlight(null)
-// In this illustration one frame is 20 ms. Both chunks cover the displayed overlap.
-const actual=id('actual'), estimated=id('estimated'), frame=id('frame')
-const oldColor='#3868b4', fresh='#df5619', ink='#202632'
-const smoother=u=>u**3*(10+u*(-15+6*u))
-function handoff(due,now,oldLength,newLength) {
-  const start=Math.max(due,now)
-  const count=Math.max(0,Math.min(9,oldLength-start,newLength+due-start))
-  return {start,count,skip:start-due,keep:start-now,
-    weight:f=>f<start?0:count<=1?1:smoother(clamp((f-start)/(count-1)))}
-}
-const old=f=>242+31*Math.cos(.17*f)
-const incoming=(f,due)=>old(due)-28-19*Math.sin((f-due)*.26)
-const svg=id('timing')
-const label=(x,y,str,fill=ink,anchor='start')=>`<text x="${x}" y="${y}" fill="${fill}" text-anchor="${anchor}">${str}</text>`
-const line=(x,y,X,Y,c,attr='')=>`<path d="M${x} ${y} L${X} ${Y}" stroke="${c}" fill="none" ${attr}/>`
-let progress=0, chart
-const playback=animation(svg,dt=>{
-  progress=Math.min(24,progress+dt/440)
-  if(progress>=24)playback.playing=false
-  draw()
-},80)
-function buildChart(){
-  const now=+actual.value,due=+estimated.value
-  const {start,count,skip,keep,weight}=handoff(due,now,64,64)
-  const last=start+count-1
-  const small=svg.clientWidth<650
-  const W=small?530:980, x=f=> (small?65:124)+f*(W-(small?90:160))/24
-  svg.setAttribute('viewBox','0 0 '+W+' 338')
-  const joint=f=>old(f)*(1-weight(f))+incoming(f,due)*weight(f)
-  const curve=(a,b,fn,c,style)=>'<polyline points="'+Array.from({length:b-a+1},(_,i)=>x(a+i)+','+fn(a+i)).join(' ')+'" fill="none" stroke="'+c+'" stroke-linejoin="round" '+style+'/>'
-  let s=`<rect x="${x(0)}" y="37" width="${x(now)-x(0)}" height="260" rx="4" fill="#eef2f9"/>
-    <rect x="${x(start)}" y="37" width="${x(last)-x(start)}" height="260" rx="4" fill="#ffede2"/>`
-  s+=label(x(now),23,'Arrival',oldColor,'middle')+label(x(due),122,'New start',fresh,'middle')
-  s+=label(8,61,'Old',oldColor)+label(8,93,'New',fresh)+label(8,149,small?'Input':'Aligned input')
-  const dot=(f,y,color,r=5)=>`<circle cx="${x(f)}" cy="${y}" r="${r}" fill="${color}"/>`
-  for(let f=0;f<=24;f++){
-    s+=dot(f,56,oldColor,f<=last?5:2)
-    if(f>=due){
-      if(f<now){
-        const a=x(f)
-        s+=line(a-4,84,a+4,92,'#b37558','stroke-width="2"')+line(a-4,92,a+4,84,'#b37558','stroke-width="2"')
-      } else s+=dot(f,88,fresh)
-    }
-    const w=weight(f)
-    s+=dot(f,144,'rgb('+[56+167*w,104-18*w,180-155*w].join(',')+')',6)
-    if(f%4===0)s+=label(x(f),321,f*20+(f===24?' ms':''),'#666e78','middle')
-  }
-  s+=label((x(start)+x(last))/2,180,'Cross-fade','#93451f','middle')
-  s+=curve(0,24,old,oldColor,'stroke-width="2" stroke-dasharray="6 5"')
-  s+=curve(due,24,f=>incoming(f,due),fresh,'stroke-width="2" stroke-dasharray="6 5"')
-  s+=curve(0,24,joint,ink,'stroke-width="3"')
-  for(let i=start;i<=last;i++)s+=dot(i,joint(i),ink,3.5)
-  svg.innerHTML=s+line(0,35,0,298,ink,'opacity=".5" stroke-width="1.5"')+dot(0,0,ink,6)
-  const marker=svg.lastElementChild, cursor=marker.previousElementSibling
-  actual.nextElementSibling.value=now*20+' ms'
-  estimated.nextElementSibling.value=due*20+' ms'
-  const rule=keep?'Keep '+keep+' old frame'+(keep===1?'':'s')+' until the new reference starts.':
-    skip?'Discard '+skip+' expired frame'+(skip===1?'':'s')+' from the new reference.':'The new reference starts at arrival. No frames are trimmed or retained.'
-  const planning='The history window advances by '+due*20+' ms. The controller tracks the old reference until the new chunk arrives at '+now*20+' ms.'
-  const blend=' Blend from '+start*20+' to '+last*20+' ms. New weight at frame '
-  let previousFrame, previousPhase
-  return t=>{
-    const f=Math.floor(t), y=joint(f)+(t-f)*(joint(f+1)-joint(f))
-    cursor.setAttribute('transform','translate('+x(t)+' 0)')
-    marker.setAttribute('cx',x(t))
-    marker.setAttribute('cy',y)
-    const phase=t<now?'Planning':t<start?'Retain old reference':t<=last?'Cross-fade':'New reference'
-    if(f!==previousFrame||phase!==previousPhase){
-      id('phase').innerHTML='<strong>'+phase+'</strong> '+(t<now?planning:rule)+blend+f+': '+(weight(f)*100).toFixed(1)+'%.'
-      previousFrame=f
-      previousPhase=phase
-    }
-  }
-}
-function draw(){
-  if(!chart)chart=buildChart()
-  chart(progress)
-  frame.value=progress
-  id('clock').value=Math.round(progress*20)+' ms'
-  id('run').textContent=playback.playing?'Pause':progress>=24?'Replay':'Play'
-}
-function seek(t){playback.playing=false;progress=t;draw()}
-frame.oninput=()=>seek(+frame.value)
-id('step').onclick=()=>seek(progress>=24?0:Math.floor(progress)+1)
-id('run').onclick=()=>{
-  if(progress>=24)progress=0
-  playback.playing=!playback.playing
-  draw()
-}
-for(const el of [actual,estimated])el.oninput=()=>{chart=null;seek(+actual.value)}
-new ResizeObserver(()=>{
-  if(svg.clientWidth){chart=null;draw()}
-}).observe(svg)
-let first=true
-const views=id('views').querySelectorAll('button')
-for(const b of views)b.onclick=()=>{
-  for(const v of views){
-    press(v,v===b)
-    id(v.getAttribute('aria-controls')).hidden=v!==b
-  }
-  if(!id('handoff').hidden){
-    if(first)playback.playing=!reducedMotion.matches
-    first=false
-    draw()
-  }
-}
 
 // Mean values from the MotionDecode execution table. Missing entries are not zeros.
 const names=['Kimodo','ARDY','TextOp','OMG','HIPC']

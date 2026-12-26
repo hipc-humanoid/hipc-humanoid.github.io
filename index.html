@@ -3,9 +3,78 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="description"
-    content="HIPC: HUMANOID ITERATIVE PLANNING AND CONTROL VIA GOAL-CONDITIONED MOTION CLOSURE">
-  <meta name="keywords" content="Motion Generation, Humanoid Control">
+  <meta name="description" content="HIPC integrates goal-conditioned motion generation and whole-body control for real-time, closed-loop humanoid motion planning and precise goal reaching.">
+  <meta name="keywords" content="HIPC, Humanoid Robotics, Humanoid Motion Planning, Humanoid Control, Whole-Body Control, Humanoid Motion Generation, Goal-Conditioned Motion Generation, Generative Motion Planning, Closed-Loop Motion Planning, Humanoid Motion Tracking, Real-Time Replanning, Goal Reaching, Fall Recovery, Humanoid Navigation, Unitree G1">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1">
+  <link rel="canonical" href="https://hipc-humanoid.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HIPC">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://hipc-humanoid.github.io/">
+  <meta property="og:title" content="HIPC: Real-Time Humanoid Motion Planning and Whole-Body Control">
+  <meta property="og:description" content="HIPC combines generative motion planning with closed-loop tracking to enable precise goal reaching, robustness to physical disturbances, and fall recovery.">
+  <meta property="og:image" content="https://hipc-humanoid.github.io/static/video/teaser/top-poster.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Two simulated humanoids walking among falling red cubes.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HIPC: Real-Time Humanoid Motion Planning and Whole-Body Control">
+  <meta name="twitter:description" content="HIPC combines generative motion planning with closed-loop tracking to enable precise goal reaching, robustness to physical disturbances, and fall recovery.">
+  <meta name="twitter:image" content="https://hipc-humanoid.github.io/static/video/teaser/top-poster.jpg">
+  <meta name="twitter:image:alt" content="Two simulated humanoids walking among falling red cubes.">
+
+  <meta name="citation_title" content="HIPC: Humanoid Iterative Planning and Control via Goal-Conditioned Motion Closure">
+  <meta name="citation_author" content="Yi Han">
+  <meta name="citation_author" content="Xingyu Chen">
+  <meta name="citation_author" content="Zixuan Lang">
+  <meta name="citation_author" content="Qianyang Wu">
+  <meta name="citation_author" content="Yuhang Lin">
+  <meta name="citation_author" content="Ji Ma">
+  <meta name="citation_author" content="Liang Li">
+  <meta name="citation_author" content="Dongting Li">
+  <meta name="citation_author" content="Xinpeng Liu">
+  <meta name="citation_author" content="Ruoli Dai">
+  <meta name="citation_author" content="Hesheng Wang">
+  <meta name="citation_author" content="Renjing Xu">
+  <meta name="citation_author" content="Lei Han">
+  <meta name="citation_publication_date" content="2026/10/30">
+  <meta name="citation_pdf_url" content="https://hipc-humanoid.github.io/static/hipc.pdf">
+  <meta name="citation_abstract_html_url" content="https://hipc-humanoid.github.io/">
+  <meta name="citation_language" content="en">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "name": "HIPC: Humanoid Iterative Planning and Control via Goal-Conditioned Motion Closure",
+    "alternateName": "HIPC",
+    "description": "HIPC is a real-time, closed-loop framework for humanoid motion planning and whole-body control. It integrates goal-conditioned generative motion planning with motion tracking through deviation-decayed recovery, history re-anchoring, and delay-compensated asynchronous replanning. The framework supports geometric goals and semantic instructions, enabling precise goal reaching, robust execution under physical disturbances, and recovery from falls. Experiments include simulation and real-world deployment on the Unitree G1 humanoid robot.",
+    "author": [
+      {"@type": "Person", "name": "Yi Han", "affiliation": [{"@type": "Organization", "name": "SJTU"}]},
+      {"@type": "Person", "name": "Xingyu Chen", "affiliation": [{"@type": "Organization", "name": "HKUST(GZ)"}, {"@type": "Organization", "name": "Noitom Robotics"}]},
+      {"@type": "Person", "name": "Zixuan Lang", "affiliation": [{"@type": "Organization", "name": "Noitom Robotics"}]},
+      {"@type": "Person", "name": "Qianyang Wu", "affiliation": [{"@type": "Organization", "name": "ShanghaiTech"}]},
+      {"@type": "Person", "name": "Yuhang Lin", "affiliation": [{"@type": "Organization", "name": "ZJU"}]},
+      {"@type": "Person", "name": "Ji Ma", "affiliation": [{"@type": "Organization", "name": "HKU"}]},
+      {"@type": "Person", "name": "Liang Li", "affiliation": [{"@type": "Organization", "name": "THU"}]},
+      {"@type": "Person", "name": "Dongting Li", "affiliation": [{"@type": "Organization", "name": "THU"}]},
+      {"@type": "Person", "name": "Xinpeng Liu", "affiliation": [{"@type": "Organization", "name": "SJTU"}]},
+      {"@type": "Person", "name": "Ruoli Dai", "affiliation": [{"@type": "Organization", "name": "Noitom Robotics"}]},
+      {"@type": "Person", "name": "Hesheng Wang", "affiliation": [{"@type": "Organization", "name": "SJTU"}]},
+      {"@type": "Person", "name": "Renjing Xu", "affiliation": [{"@type": "Organization", "name": "HKUST(GZ)"}]},
+      {"@type": "Person", "name": "Lei Han", "affiliation": [{"@type": "Organization", "name": "Noitom Robotics"}]}
+    ],
+    "keywords": "HIPC, Humanoid Robotics, Humanoid Motion Planning, Humanoid Control, Whole-Body Control, Humanoid Motion Generation, Goal-Conditioned Motion Generation, Generative Motion Planning, Closed-Loop Motion Planning, Humanoid Motion Tracking, Real-Time Replanning, Goal Reaching, Fall Recovery, Humanoid Navigation, Unitree G1",
+    "about": ["Humanoid Robotics", "Motion Planning", "Whole-Body Control", "Motion Generation"],
+    "url": "https://hipc-humanoid.github.io/",
+    "image": "https://hipc-humanoid.github.io/static/video/teaser/top-poster.jpg",
+    "sameAs": "https://arxiv.org/abs/2610.41334",
+    "identifier": "arXiv:2610.41334",
+    "inLanguage": "en",
+    "datePublished": "2026-10-30"
+  }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>
     HIPC: Humanoid Iterative Planning and Control via Goal-Conditioned Motion Closure
@@ -30,6 +99,7 @@
   <script defer src="static/js/formulae.js"></script>
   <script defer src="static/js/goal-frame.js"></script>
   <script defer src="static/js/research.js"></script>
+  <script defer src="static/js/handoff.js"></script>
 </head>
 <body>
 <header>
@@ -47,9 +117,16 @@
   </div>
   <button id="motion" hidden>Play video</button>
 </section>
-<h1 class="wrap" id="paper-title"><span class="name">HIPC<span class="colon">:</span></span> <span class="subject"><span>H</span>umanoid <span>I</span>terative <span>P</span>lanning and <span>C</span>ontrol</span>
+<h1 class="wrap" id="paper-title"><span class="name">HIPC<span class="colon">:</span></span> <span class="subject">Humanoid Iterative Planning and Control</span>
   <span class="subtitle">via Goal-Conditioned Motion Closure</span>
 </h1>
+<script>
+  // Keep whole words in the source and style the initials before the cover clones the title.
+  {
+    const subject = document.querySelector('#paper-title .subject')
+    subject.innerHTML = subject.textContent.replace(/\b[A-Z]/g, '<span>$&</span>')
+  }
+</script>
 <div class="credits wrap">
 <div class="is-size-5 publication-authors">
             <span class="author-block">
@@ -122,19 +199,9 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
 </div>
 <section id="method" class="wrap">
   <h2>Motion Closure</h2>
-  <p>Tracking errors can accumulate into spatial drift. To close the loop between planning and control, HIPC applies the current tracking deviation to each frame of the generated history. The resulting hybrid history is anchored at the latest realized state and preserves the kinematic structure of the generated motion.</p>
-  <div id="environment" class="choices"></div>
-  <div class="pair">
-    <figure><video id="open" muted playsinline aria-label="Open-loop execution"></video><figcaption>Open-loop planning <span>Generated history</span></figcaption></figure>
-    <figure><video id="closed" muted playsinline aria-label="HIPC replanning with realized-state feedback"></video><figcaption><strong>HIPC</strong> <span>Replanning with realized-state feedback</span></figcaption></figure>
-  </div>
-  <div class="choices"><button id="toggle">Play both</button><button id="restart">↺ Restart both</button></div>
   <p>HIPC replans at 2 Hz while the universal controller continues tracking the latest reference at 50 Hz. At each replan, HIPC uses realized-state feedback to re-anchor the shifted history and re-express the goal in the predicted root frame at the expected handoff. When the new reference arrives, the controller aligns it with the current playback frame.</p>
   <div class="closure" id="closure">
-    <div class="choices tabs" id="views">
-      <button aria-pressed="true" aria-controls="formulation">Iterative Planning and Control</button>
-      <button aria-pressed="false" aria-controls="handoff">Reference Handoff</button>
-    </div>
+    <h3>Iterative Planning and Control</h3>
     <div id="formulation">
       <div class="guide flow-guide">
         <span>Orange pulses show the flow at illustrative speeds. Hover to inspect a block or symbol. On touchscreens, tap to pin and tap again to release.</span>
@@ -213,26 +280,75 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
       </div>
       <div class="explanation" id="meaning"></div>
     </div>
-    <div id="handoff" hidden>
-      <div class="guide">Set the estimated delay above or below the actual delay. Crosses mark expired frames. The solid curve shows the joint angle sent to the tracker.</div>
-      <div class="timing-inputs">
-        <label>Estimated delay <input type="range" min="1" max="12" value="6" id="estimated"><output for="estimated"></output></label>
-        <label>Actual delay <input type="range" min="1" max="12" value="9" id="actual"><output for="actual"></output></label>
-      </div>
-      <div class="lane-key"><span>Old reference</span><span>New reference</span><span>Controller input</span></div>
-      <svg id="timing" viewBox="0 0 980 338" role="img" aria-label="Reference frames and one joint angle during planner inference, alignment and cross-fade"></svg>
-      <div class="timeline-controls"><button id="run">Play</button><button id="step">Step</button>
-        <input type="range" id="frame" min="0" max="24" value="0" aria-label="Playback frame">
-        <output id="clock"></output>
-      </div>
-      <div class="explanation" id="phase"></div>
-      <details><summary>Controller implementation</summary>
-        <div>For an overlap of N samples (up to 9), the new reference weight is <i>w</i> = 6<i>u</i>⁵ − 15<i>u</i>⁴ + 10<i>u</i>³, where <i>u</i> = <i>i</i> / (N − 1). A full window spans 8 frame intervals. A single shared sample takes the new value. Joint positions use weighted interpolation and root orientation uses SLERP. SONIC does not consume global root position, so this channel switches without blending.</div>
-      </details>
-      <small>Illustrative joint trajectories at 50 Hz, shown in slow motion. Delay prediction sets the planning window. Alignment and cross-fading are controller implementation details.</small>
-    </div>
   </div>
 
+  <div class="closure" id="handoff">
+    <h3>Planning–Control Gaps and Reference Handoff</h3>
+    <p>Tracking errors and external perturbations can push realized states away from the planned reference and the training distribution. While the planner runs, the humanoid keeps moving. Switching to a misaligned reference can introduce a discontinuity at the boundary and cause physical jitter.</p>
+    <div class="gap-strategy">
+      <div id="strategies" role="group" aria-label="Planning and handoff strategy"></div>
+      <label><input type="checkbox" id="blend" checked> Cross-fade</label>
+    </div>
+    <div class="timing-inputs">
+      <div role="group" aria-labelledby="execution-label">
+        <span id="execution-label">Execution</span>
+        <label>Tracking gap <output for="gap"></output><input type="range" min="0" max="100" value="60" id="gap"></label>
+        <label>External perturbation <output for="perturb"></output><input type="range" min="0" max="100" value="70" id="perturb"></label>
+      </div>
+      <div role="group" aria-labelledby="delay-label">
+        <span id="delay-label">Reference timing</span>
+        <label>Estimated delay <output for="estimated"></output><input type="range" min="0" max="12" value="6" id="estimated"></label>
+        <label>Actual delay <output for="actual"></output><input type="range" min="1" max="12" value="9" id="actual"></label>
+      </div>
+    </div>
+    <div class="lane-key"><span>Old reference</span><span>New reference</span><span>Execution</span><span id="history-key">Hybrid history</span><span>Controller input</span></div>
+    <svg id="timing" viewBox="0 0 1000 400" role="img" aria-label="Root orientation about one axis before and after replanning, with aligned reference samples below"></svg>
+    <div class="timeline-controls"><button id="run">Play</button><button id="step">Frame +1</button><button id="next-stage">Next stage</button>
+      <input type="range" id="frame" min="-24" max="26" value="-24" aria-label="Playback frame relative to the start of planning">
+      <output id="clock" for="frame"></output>
+    </div>
+    <div id="stages" role="group" aria-label="Replay a stage"></div>
+    <div class="explanation" id="phase"><strong></strong> <span></span></div>
+    <small>Illustrative root rotation about one axis at 50 Hz, shown in slow motion. Select a stage to replay it. Crosses mark expired frames. The black curve shows execution. The blue-to-orange samples show the controller input.</small>
+    <details><summary>Controller Implementation</summary>
+      <div>After aligning the chunks, the controller blends up to 9 overlapping samples. At 50 Hz the first and last samples are 8 intervals (160 ms) apart. For <i>N</i> samples, the new weight is <i>w</i> = 6<i>u</i>⁵ − 15<i>u</i>⁴ + 10<i>u</i>³ with <i>u</i> = <i>i</i> / (<i>N</i> − 1) and <i>i</i> from 0 to <i>N</i> − 1. A single shared sample takes the new value.</div>
+      <div>Joint positions use weighted interpolation and root orientation uses SLERP. For rotations about one fixed axis along the shorter arc, this reduces to interpolating the angle. SONIC does not consume global root position, so this channel switches without blending. Cross-fading smooths the controller input. Delay compensation changes the history and goal conditions before planning.</div>
+    </details>
+    <details id="latency"><summary>Inference Latency Analysis</summary>
+      <div>Over 100 consecutive planning steps, all measured planning latencies stayed below the 500 ms budget for 2 Hz replanning. Timing starts before preprocessing and ends after reference publication. It excludes network transmission and controller execution.</div>
+      <a href="static/images/latency_compensation.svg" aria-label="Open the full-size latency plots"><img src="static/images/latency_compensation.svg" width="720" height="266" loading="lazy" alt="Measured planning latency and pre-plan EMA, followed by the distribution of actual minus predicted latency. MAE 25.6 ms, RMSE 32.7 ms, 95th-percentile absolute error 68.1 ms."></a>
+      <div>Before each plan, HIPC uses an exponential moving average of previous planning latencies (α = 0.5). It keeps the estimate in milliseconds and rounds only when shifting the history window. At 50 Hz, 120 ms corresponds to 6 motion frames. The controller aligns the incoming reference to the frame playing when the controller receives it.</div>
+    </details>
+  </div>
+
+  <h3>Online Goal Reaching</h3>
+  <p>Replacing realized state history and direct switching with hybrid state history and delay compensation reduces mean endpoint position error by 119.7 cm and fall rate by 85.7 percentage points.</p>
+  <figure class="online-comparison">
+    <div>
+      <h4>Realized State History <span>+ Direct Switching</span></h4>
+      <dl>
+        <div><dt>Endpoint error</dt><dd>126.4 <small>cm</small> <span>± 9.7 cm</span></dd></div>
+        <div><dt>Fall rate</dt><dd>85.7<small>%</small> <span>± 5.1 pp</span></dd></div>
+      </dl>
+    </div>
+    <div>
+      <h4>Hybrid State History <span>+ Delay Compensation</span></h4>
+      <dl>
+        <div><dt>Endpoint error</dt><dd>6.7 <small>cm</small> <span>± 0.5 cm</span></dd></div>
+        <div><dt>Fall rate</dt><dd>0<small>%</small> <span>± 0 pp</span></dd></div>
+      </dl>
+    </div>
+    <figcaption>Both configurations use the same HIPC checkpoint and SONIC tracker. Online evaluation includes actual inference delay. Values show the mean ± standard deviation over three seeds (pp = percentage points).</figcaption>
+  </figure>
+
+  <h3>Open-Loop and Closed-Loop Planning</h3>
+  <p>Tracking errors can accumulate into spatial drift when the planner uses only generated history. HIPC re-anchors the generated history to the latest realized state and re-expresses the goal at each replan.</p>
+  <div id="environment" class="choices"></div>
+  <div class="pair">
+    <figure><video id="open" muted playsinline aria-label="Open-loop execution"></video><figcaption>Open-loop planning <span>Generated history</span></figcaption></figure>
+    <figure><video id="closed" muted playsinline aria-label="HIPC replanning with realized-state feedback"></video><figcaption><strong>HIPC</strong> <span>Replanning with realized-state feedback</span></figcaption></figure>
+  </div>
+  <div class="choices"><button id="toggle">Play both</button><button id="restart">↺ Restart both</button></div>
 </section>
 <section id="demos"><div class="wrap">
   <h2>Goal Reaching</h2>
@@ -306,25 +422,6 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
 </div></section>
 <section class="wrap" id="results">
   <h2>Evaluation</h2>
-  <h3>Online Goal Reaching</h3>
-  <p>Replacing realized state history and direct switching with hybrid state history and delay compensation reduces mean endpoint position error by 119.7 cm and fall rate by 85.7 percentage points.</p>
-  <figure class="online-comparison">
-    <div>
-      <h4>Realized State History <span>+ Direct Switching</span></h4>
-      <dl>
-        <div><dt>Endpoint error</dt><dd>126.4 <small>cm</small> <span>± 9.7 cm</span></dd></div>
-        <div><dt>Fall rate</dt><dd>85.7<small>%</small> <span>± 5.1 pp</span></dd></div>
-      </dl>
-    </div>
-    <div>
-      <h4>Hybrid State History <span>+ Delay Compensation</span></h4>
-      <dl>
-        <div><dt>Endpoint error</dt><dd>6.7 <small>cm</small> <span>± 0.5 cm</span></dd></div>
-        <div><dt>Fall rate</dt><dd>0<small>%</small> <span>± 0 pp</span></dd></div>
-      </dl>
-    </div>
-    <figcaption>Both configurations use the same HIPC checkpoint and SONIC tracker. Online evaluation includes actual inference delay. Values show the mean ± standard deviation over three seeds (pp = percentage points).</figcaption>
-  </figure>
   <h3>Planner Comparison</h3>
   <p>We compare HIPC with Kimodo, ARDY, TextOp, and OMG on the same 100 locomotion sequences selected from MotionDecode, covering 20 locomotion categories and 24 distinct text descriptions. Each case starts with a 16-frame motion history and uses the ground-truth root position in the horizontal plane 2 seconds later as the fixed goal.</p>
   <div class="bench">
