@@ -209,7 +209,7 @@ function setupFlow(){
     light(signal.hybrid,during(hybrid,sendGoal)||t<planner)
     light(signal.ego,t<planner)
     light(signal.language,t<planner)
-    light(signal.reference,during(reference,controller)||during(replan,history))
+    light(signal.reference,during(sendPlan,history))
 
     light(signal.delay,during(sendDelay,sendHistory))
     const goalFeedback=during(sendGoal,goal)
