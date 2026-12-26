@@ -217,11 +217,22 @@ options($('routes'), ['Vision-and-language navigation','A* navigation'], i => {
   $('indoor').hidden = i === 1
   $('maze').hidden = i === 0
 })
-// Scene images 5 and 6 correspond to recordings r6 and r5.
-const scenes = [1,2,3,4,6,5]
-options($('scenes'), scenes.map((_,i) => 'Scene '+(i+1)), i => {
-  $('scene').src = 'static/images/teaser_vln/'+(i+1)+'.webp'
-  load($('execution'), 'video_vln/r'+scenes[i], 'Scene '+(i+1))
+// Keep the original image, recording and instruction together. Scenes 5 and 6
+// use recordings r6 and r5 respectively.
+const scenes = [
+  {image:1, video:1, instruction:'Go straight, step out of the door, and stop immediately.'},
+  {image:2, video:2, instruction:'Walk to the right and forward, then enter the first door on the right and stop.'},
+  {image:3, video:3, instruction:'Go straight and walk into the open door on the right.'},
+  {image:4, video:4, instruction:'Go straight, passing through the narrow gap between the blue chair and the blue low sofa. Then stop.'},
+  {image:5, video:6, instruction:'Go straight, passing the bed, and stop.'},
+  {image:6, video:5, instruction:'Go straight and stop in front of the dark blue sofa.'}
+]
+options($('scenes'), scenes.map(s => 'Scene '+s.image), i => {
+  const {image,video,instruction}=scenes[i]
+  $('scene').src = 'static/images/teaser_vln/'+image+'.webp'
+  $('scene').alt = 'Humanoid motion sequence in scene '+image
+  $('route-instruction').textContent = '“'+instruction+'”'
+  load($('execution'), 'video_vln/r'+video, 'Scene '+image)
 })
 
 const motion = $('motion')

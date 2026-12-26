@@ -92,14 +92,14 @@
     gtag('config', 'G-QZ38WT2YPD');
   </script>
 
-  <link rel="stylesheet" href="static/css/showcase.css">
-  <link rel="stylesheet" href="static/css/research.css">
+  <link rel="stylesheet" href="static/css/showcase.css?v=9ff94776d">
+  <link rel="stylesheet" href="static/css/research.css?v=2d7d28c0a">
   <script defer src="static/js/ui.js"></script>
-  <script defer src="static/js/showcase.js"></script>
+  <script defer src="static/js/showcase.js?v=678802a8b"></script>
   <script defer src="static/js/formulae.js"></script>
   <script defer src="static/js/goal-frame.js"></script>
-  <script defer src="static/js/research.js"></script>
-  <script defer src="static/js/handoff.js"></script>
+  <script defer src="static/js/research.js?v=7cf232dbc"></script>
+  <script defer src="static/js/handoff.js?v=4e4826960"></script>
 </head>
 <body>
 <header>
@@ -274,7 +274,7 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
             </g>
           </g>
           <g id="nodes"></g>
-          <g id="delay-definition" role="button" tabindex="0" aria-label="Effective replanning time at 2 Hz. Current time plus estimated planner inference delay."></g>
+          <g id="delay-definition" transform="translate(139 245) scale(.88) translate(-79.5 -152)" role="button" tabindex="0" aria-label="Effective replanning time at 2 Hz. Current time plus estimated planner inference delay."></g>
         </svg>
         <div id="equations" aria-label="Interactive formulation"></div>
       </div>
@@ -285,15 +285,12 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
   <div class="closure" id="handoff">
     <h3>Planning–Control Gaps and Reference Handoff</h3>
     <p>Tracking errors and external perturbations can push realized states outside the training distribution. Inference delay can misalign consecutive references, causing discontinuities and physical jitter.</p>
-    <div class="gap-strategy">
-      <div id="strategies" role="group" aria-label="Planning and handoff strategy"></div>
-      <label><input type="checkbox" id="blend" checked> Cross-fade</label>
-    </div>
+    <div id="strategies" role="group" aria-label="Planner history"></div>
     <div class="timing-inputs" role="group" aria-label="Execution">
       <label>Tracking gap <input type="range" min="0" max="100" value="60" id="gap"><output for="gap"></output></label>
       <label>External perturbation <input type="range" min="0" max="100" value="70" id="perturb"><output for="perturb"></output></label>
     </div>
-    <div class="lane-key"><span>Old reference</span><span>New reference</span><span>Execution</span><span id="history-key">Hybrid history</span><span>Controller input</span></div>
+    <div class="lane-key"><span>Old reference</span><span>New reference</span><span>Execution</span><span id="history-key">Hybrid history</span><span>Active reference</span></div>
     <div id="delay-rails" role="group" aria-label="Drag to adjust reference timing">
       <span>Drag ↔ or a timing line</span>
       <label>Estimated delay <input type="range" id="estimate-handle" min="0" max="12" value="6" step="1" aria-label="Estimated delay on timeline"><i aria-hidden="true">↔</i><output for="estimate-handle"></output></label>
@@ -306,10 +303,10 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
     </div>
     <div id="stages" role="group" aria-label="Replay a stage"></div>
     <div class="explanation" id="phase"><strong></strong> <span></span></div>
-    <small>Illustrative root rotation at 50 Hz, shown in slow motion. Crosses mark expired frames. Select a stage to replay it.</small>
+    <small>Illustrative root rotation at 50 Hz. Both modes use a nine-sample cross-fade. Crosses mark expired frames. Select a stage to replay it.</small>
     <details><summary>Controller Implementation</summary>
       <div>After aligning the chunks, the controller blends up to 9 overlapping samples. At 50 Hz the first and last samples are 8 intervals (160 ms) apart. For <i>N</i> samples, the new weight is <i>w</i> = 6<i>u</i>⁵ − 15<i>u</i>⁴ + 10<i>u</i>³ with <i>u</i> = <i>i</i> / (<i>N</i> − 1) and <i>i</i> from 0 to <i>N</i> − 1. A single shared sample takes the new value.</div>
-      <div>Joint positions use weighted interpolation and root orientation uses SLERP. For rotations about one fixed axis along the shorter arc, this reduces to interpolating the angle. SONIC does not consume global root position, so this channel switches without blending. Cross-fading smooths the controller input. Delay compensation changes the history and goal conditions before planning.</div>
+      <div>Joint positions use weighted interpolation and root orientation uses SLERP. For rotations about one fixed axis along the shorter arc, this reduces to interpolating the angle. SONIC does not consume global root position, so this channel switches without blending. The active reference is the motion that the controller tracks after alignment and cross-fading. Delay compensation changes the history and goal conditions before planning.</div>
     </details>
     <details id="latency"><summary>Inference Latency Analysis</summary>
       <div>Over 100 consecutive planning steps, all measured planning latencies stayed below the 500 ms budget for 2 Hz replanning. Timing starts before preprocessing and ends after reference publication. It excludes network transmission and controller execution.</div>
@@ -431,24 +428,27 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
 </section>
 <section id="navigation"><div class="wrap">
   <h2>Navigation with HIPC</h2>
-  <p>HIPC tracks dynamically updated goals from upstream navigation planners. We evaluate HIPC with two navigation modules, an occupancy-map-based A* planner and the vision-and-language navigation model OmniNav.</p>
+  <p>HIPC converts waypoints from an upstream navigation planner into egocentric goals for whole-body motion planning and control.</p>
   <div class="choices tabs" id="routes"></div>
   <div id="indoor">
     <h3>Navigation Pipeline</h3>
-    <p>We evaluate vision-and-language navigation in six Replica indoor scenes imported into Isaac Sim. OmniNav replans at 0.5 Hz to provide updated local waypoints.</p>
+    <p>OmniNav uses visual observations and a language instruction to predict local waypoints. HIPC tracks these waypoints as the humanoid moves through the scene.</p>
     <img loading="lazy" src="static/images/teaser_vln/vln.svg" alt="Vision-and-language navigation pipeline">
+    <div class="choices" id="scenes" role="group" aria-label="Navigation scenes"></div>
+    <div class="instruction"><strong>Language instruction</strong> <span id="route-instruction" aria-live="polite"></span></div>
     <div class="pair">
-      <figure><img id="scene" alt="Input view"><figcaption>Input view</figcaption></figure>
+      <figure><img id="scene" alt=""><figcaption>Motion sequence</figcaption></figure>
       <figure><video id="execution" controls muted playsinline loop></video><figcaption>HIPC execution</figcaption></figure>
     </div>
-    <div class="choices" id="scenes"></div>
   </div>
   <div hidden id="maze">
-    <p>The occupancy-map-based A* planner uses obstacle inflation and generates global waypoints once at the beginning of each task.</p>
-    <video controls playsinline muted loop data-file="navigation/astar_maze" aria-label="Maze navigation"></video>
+    <h3>Maze Navigation Demo</h3>
+    <p id="maze-guide">A* and the HIPC motion planner replan in sync using realized-state feedback. A* plans a path to the global goal (the <span class="maze-goal">red sphere</span>) and provides HIPC with a local subgoal (the <span class="maze-subgoal">blue sphere</span>) along the path.</p>
+    <video controls playsinline muted loop data-file="navigation/astar_maze" aria-label="Maze navigation" aria-describedby="maze-guide"></video>
   </div>
   <div class="bench">
-    <h3>Navigation Success</h3>
+    <h3>Navigation Success on Replica</h3>
+    <p>We evaluate A* and OmniNav in six Replica indoor scenes imported into Isaac Sim. Here, A* generates global waypoints once at the start of each task using an occupancy map with obstacle inflation. OmniNav replans at 0.5 Hz to provide updated local waypoints.</p>
     <p>Each navigation method uses the same 50 tasks across all settings. The success threshold is <strong>0.5 m for A*</strong> and <strong>2 m for OmniNav</strong>.</p>
     <div class="nav-key"><span>Open loop</span><span>HIPC</span></div>
     <div id="success"></div>

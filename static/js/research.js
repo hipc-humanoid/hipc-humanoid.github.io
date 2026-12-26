@@ -2,7 +2,7 @@
 ;(() => {
 const {id, press, options, reducedMotion, animation} = HIPC
 const modules = [
-  ['Delay Compensation','At 2 Hz, the planner adds the estimated inference delay in frames to the current frame index to obtain the effective replanning time. It selects a window of generated states ending at the expected handoff. The current tracking deviation then re-anchors that window.',40,207,198,'#7354a6','Delay-Aware History Shift'],
+  ['Delay Compensation','At 2 Hz, the planner adds the estimated inference delay in frames to the current frame index to obtain the effective replanning time. It selects a window of generated states ending at the expected handoff. The current tracking deviation then re-anchors that window.',40,207,198,'#7354a6'],
   ['History Re-anchoring','Applying the current tracking deviation to the generated history preserves its kinematic structure. This mitigates distribution shift under realized-state feedback and supports recovery from physical perturbations.',40,45,198,'#ad4319','Perturbation Recovery'],
   ['Goal Re-expression','HIPC corrects spatial drift by re-expressing the world goal in the predicted root frame at the expected reference handoff. A VLN waypoint already in this frame can go directly to the planner.',402,45,198,'#14755a','Spatial Drift Correction'],
   ['Motion Planner','At 2 Hz, the planner generates a whole-body motion reference conditioned on the hybrid history, the egocentric goal, the remaining time and optional language guidance.',246,193,256,'#2e60af','2 Hz'],
@@ -19,8 +19,8 @@ id('nodes').innerHTML=modules.map(([name,,x,y,w,c,sub],i)=>{
   const main = i===3 || i===4
   return `<g transform="translate(${x} ${y})" class="node${main?' main-block':''}" style="--accent:${c}" role="button" tabindex="0" aria-label="${name}">
     <rect width="${w}" height="${main?84:56}" rx="12"/>
-    <text x="${w/2}" y="${main?36:23}">${name}</text>
-    <text class="sub" x="${w/2}" y="${main?62:44}">${sub}</text>
+    <text x="${w/2}" y="${main?36:sub?23:20}">${name}</text>
+    ${sub?`<text class="sub" x="${w/2}" y="${main?62:44}">${sub}</text>`:''}
   </g>`
 }).join('')
 const nodes=[...id('nodes').children]
@@ -45,7 +45,7 @@ const labels = [...id('loop-diagram').querySelectorAll('[data-signal]')]
 const terms = [...equations.querySelectorAll('[data-symbol]')]
 // A manual inspection overrides the caption, never the running timeline.
 const captions = [
-  'Add the estimated inference delay to the current frame to locate the expected reference handoff.',
+  'The delay-aware history shift moves the generated history window forward by the estimated inference delay. The window ends at the expected reference handoff.',
   'Apply the current tracking deviation to each generated state in the shifted window to form the hybrid history.',
   'Express the world goal in the predicted root frame at handoff and update the remaining time to the goal.',
   'Generate the next reference motion from the hybrid history, egocentric goal, remaining time and optional language guidance.',
