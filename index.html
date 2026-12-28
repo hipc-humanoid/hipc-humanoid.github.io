@@ -314,6 +314,8 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
             <path data-flow="states-controller" data-link="4" d="M374 475V441"/>
             <path data-flow="states-history" data-link="1" d="M374 509V534H36Q12 534 12 510V93Q12 73 32 73H40"/>
             <path data-flow="states-goal" data-link="2" d="M374 509V534H604Q628 534 628 510V93Q628 73 608 73H600"/>
+            <!-- Paint the shared stem above both complete animation paths. -->
+            <path data-link="1 2" d="M374 509V534" marker-end="none"/>
           </g>
           <circle cx="374" cy="534" r="4" fill="#77818e"/>
           <g id="flow-pulses" pointer-events="none" aria-hidden="true"></g>
