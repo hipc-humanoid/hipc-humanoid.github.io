@@ -160,6 +160,7 @@
 .goal-lab h3{margin:0;line-height:1.2;font-size:clamp(23px,2.2vw,30px)}
 #demos .goal-lab p{margin:10px 0 0;font-size:clamp(16px,1.4vw,18px)}
 .coverage{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:6%;padding-bottom:24px;border-bottom:1px solid #e5e8ed}
+.coverage h3 small{display:inline-block;vertical-align:middle;font-size:clamp(11px,.9vw,13px);font-weight:600;letter-spacing:normal;white-space:nowrap;color:#686872}
 .coverage img{height:auto}
 #demos #goal-frame p{margin-bottom:20px}
 @media(max-width:800px){

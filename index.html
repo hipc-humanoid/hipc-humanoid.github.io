@@ -92,8 +92,8 @@
     gtag('config', 'G-QZ38WT2YPD');
   </script>
 
-  <link rel="stylesheet" href="static/css/showcase.css?v=88ea02ed5">
-  <link rel="stylesheet" href="static/css/research.css?v=70c493dbc">
+  <link rel="stylesheet" href="static/css/showcase.css?v=15f5f12fd">
+  <link rel="stylesheet" href="static/css/research.css?v=380135443">
   <script defer src="static/js/ui.js"></script>
   <script defer src="static/js/showcase.js?v=b7c66df38"></script>
   <script defer src="static/js/formulae.js"></script>
@@ -199,7 +199,67 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
 </div>
 <section id="demos"><div class="wrap">
   <h2>Goal Reaching</h2>
-  <p>A single planner supports root position, root orientation, root velocity, joint configuration, and end-effector position goals. Geometric and semantic conditions can be specified independently or jointly.</p>
+  <p>A single planner supports geometric goals and semantic instructions <strong>independently or jointly</strong>.</p>
+  <ul class="goal-types" aria-label="Supported goal conditions">
+    <li>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <ellipse cx="24" cy="37" rx="17" ry="6" stroke="#ea5650"/>
+        <ellipse cx="24" cy="37" rx="7" ry="2.5" fill="#ea5650" stroke="none"/>
+        <path d="M24 18V36" stroke="#ea5650" stroke-dasharray="2 4"/>
+        <path d="M33 13c0 6-9 14-9 14s-9-8-9-14a9 9 0 1 1 18 0Z" fill="#fff1ef" stroke="#ce403b"/>
+        <circle cx="24" cy="13" r="3" stroke="#ce403b"/>
+      </svg>
+      <span>Root<br>Position</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M38 26C48 28 46 33 37 35" stroke="#347ae2" stroke-width="2.8"/>
+        <rect x="18" y="4" width="13" height="10" rx="4" fill="#e0edff"/>
+        <path d="M26 9h6M14 25l3-7h12l5 6M20 18l1 10h6l1-10M21 28l-4 15M27 28l6 15" stroke-width="3"/>
+        <path d="M10 26C-5 30 5 38 30 36" stroke="var(--gray)" stroke-width="6"/>
+        <path d="M10 26C-5 30 5 38 30 36m-6-5 6 5-6 5" stroke="#347ae2" stroke-width="2.8"/>
+      </svg>
+      <span>Root<br>Orientation</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M4 21h10M8 15h13M6 36h13" stroke="#8693a1"/>
+        <circle cx="13" cy="29" r="4" fill="#e0f6e6"/>
+        <path d="m17 28 26-11m-11-4 11 4-5 11" stroke="#14874b" stroke-width="3"/>
+      </svg>
+      <span>Root<br>Velocity</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M12 32 19 15.2A18.2 18.2 0 0 1 30.2 32Z" fill="#ffeed3" stroke="#ee8a16" stroke-width="3"/>
+        <path d="M22 8 12 32H41" stroke-width="6"/>
+        <circle cx="12" cy="32" r="5" fill="white"/>
+        <circle cx="12" cy="32" r="1.8" fill="#ee8a16" stroke="none"/>
+      </svg>
+      <span>Joint<br>Configuration</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <title>Hand and foot positions</title>
+        <circle cx="24" cy="8" r="5" fill="#f0e8ff"/>
+        <path d="M5 24 17 17H31L43 10M20 17l1 11h6l1-11M21 28l-7 13M27 28l8 13" stroke-width="3.2"/>
+        <g fill="#8d55ce" stroke="#8d55ce">
+          <circle cx="5" cy="24" r="3.2"/>
+          <circle cx="43" cy="10" r="3.2"/>
+          <circle cx="14" cy="41" r="3.2"/>
+          <circle cx="35" cy="41" r="3.2"/>
+        </g>
+      </svg>
+      <span>End-Effector<br>Position</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M12 7h24q7 0 7 7v13q0 7-7 7H22L11 42v-8q-6 0-6-7V14q0-7 7-7Z" fill="#ffebe0" stroke="#d75b21"/>
+        <path d="M14 17h20M14 24h13"/>
+      </svg>
+      <span>Semantic<br>Instructions</span>
+    </li>
+  </ul>
   <figure class="goal-attraction">
     <figcaption>
       <h3>Goal Attraction</h3>
@@ -216,8 +276,9 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
   <div class="goal-lab">
     <div class="coverage">
       <div>
-        <h3>Geometric Coverage</h3>
-        <p>The plots show root trajectories and end-effector positions in the egocentric frame. To improve directional coverage, we sample motion clips with rare target directions more often during training.</p>
+        <h3>Geometric Coverage <small>&mdash; Training Data</small></h3>
+        <p><strong>Root trajectories</strong><br>Directional coverage across different motions</p>
+        <p><strong>End-effector positions</strong><br>3D distributions of hand and foot positions relative to the root</p>
       </div>
       <img loading="lazy" src="static/images/geometric_coverage.svg" width="482" height="233" alt="Egocentric root trajectories for walking, jogging and other motions, and the data-derived workspace of the hands and feet.">
     </div>
