@@ -101,7 +101,16 @@ figcaption span{font-weight:400;color:#696970;font-size:15px;margin-left:10px}
 #trial{aspect-ratio:auto 980/620}
 #trial[data-file^="goal/position/"]{aspect-ratio:auto 980/628}
 #trial[data-file="goal/end_effector/static"]{aspect-ratio:auto 956/618}
-#trial[data-file="goal/goal_attraction"]{aspect-ratio:auto 990/696}
+.goal-attraction{display:grid;grid-template-columns:35% 1fr;align-items:center;gap:4%;padding:20px 28px;background:white;border-radius:24px;margin:26px 0}
+.goal-attraction video{aspect-ratio:auto 990/696}
+.goal-attraction figcaption{font-weight:400;margin:0}
+.goal-attraction h3,#goals h3{margin:0;text-wrap:balance;line-height:1.2;font-size:clamp(23px,2.2vw,30px)}
+#demos .goal-attraction p,#settings:not(:has(.choices)){font-size:clamp(16px,1.4vw,18px);text-align:left;margin:12px 0 0}
+#settings:not(:has(.choices)){border:0}
+@media(max-width:800px){
+  .goal-attraction{display:block;padding:16px}
+  .goal-attraction figcaption,#settings:not(:has(.choices)){margin-bottom:16px}
+}
 #settings{margin-top:12px;border-top:1px solid #ddd}
 #goals button{display:block;text-align:left;width:100%;border:0;border-radius:10px;padding:11px;font-size:16px;margin-bottom:5px}
 #goals button:before{content:'○';margin-right:10px}

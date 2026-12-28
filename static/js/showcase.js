@@ -164,13 +164,9 @@ const modes = {
     }
   },
   'Switching goals': {
-    'Goal updates': {
-      initial: 'goal/goal_switching',
-      clips: [
-        ["goal/goal_attraction", "Goal attraction"],
-        ["goal/goal_switching", "Dynamic goal switching"]
-      ]
-    }
+    file: 'goal/goal_switching',
+    caption: 'Dynamic Goal Switching',
+    description: 'As the goal changes, HIPC uses realized-state feedback to replan toward the new target.'
   }
 }
 
@@ -204,6 +200,14 @@ function showTrials({clips,initial}) {
 const modeNames = Object.keys(modes)
 options($('modes'), modeNames, i => {
   const groups = modes[modeNames[i]]
+  if (groups.file) {
+    const title = document.createElement('h3')
+    title.textContent = groups.caption
+    $('goals').replaceChildren(title)
+    $('settings').textContent = groups.description
+    load($('trial'), groups.file, groups.caption)
+    return
+  }
   const names = Object.keys(groups)
   options($('goals'), names, j => showTrials(groups[names[j]]))
 }, modeNames.indexOf('Composed goals'))

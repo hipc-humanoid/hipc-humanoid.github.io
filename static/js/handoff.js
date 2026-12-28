@@ -135,7 +135,7 @@ function buildChart(plan,motion){
     s+=curve(-16,0,history,'#62b69d','id="prior-history" stroke-dasharray="6 6"')
     s+=group('initial-history',anchoredWindow(0))
     s+=group('shifted-history',anchoredWindow(due))
-    s+=group('current-deviation',arrow(0,old(0),history(0),green)+dot(0,old(0),blue,4)+dot(0,execution(0),ink,4)+
+    s+=group('current-deviation',arrow(0,old(0),history(0),green)+dot(0,old(0),blue,4)+
       (delta>15?text(x(0)+7,old(0)+delta/2+5,'δₜ',green,'start'):''))
   }
   const historyColor=hybrid?green:gray
@@ -180,6 +180,11 @@ function buildChart(plan,motion){
   for(let f=first;f<=end;f+=small?8:4)s+=text(x(f),398,20*f,gray)
   s+=text(W-1,398,'ms',gray,'end')
   s+='<g id="time-marker">'+path('M0 32V378',ink,1.4,'opacity=".4"')+dot(first,0,ink,5)+'</g>'
+  // Keep the observed state at planning time distinct from the moving cursor.
+  const anchorY=execution(0)
+  s+=group('state-anchor','<title>Realized state at planning start (0 ms)</title>'+
+    dot(0,anchorY,'#fff',10)+dot(0,anchorY,'#fe7134',9)+
+    dot(0,anchorY,'#fff',6)+dot(0,anchorY,ink,4))
   // Keep pointer capture on the SVG when the paths are rebuilt during a drag.
   svg.innerHTML=s+group('actual-line',dragLine(now,coincident?160:0,375,actual.id))+
     (hybrid?group('estimate-line',dragLine(due,0,coincident?160:308,estimated.id)):'')
@@ -230,6 +235,7 @@ function buildChart(plan,motion){
     show('frame-lanes',computing||planned)
     show('new-motion',received&&reveal>0)
     show('new-frames',received&&reveal>0)
+    show('state-anchor',t>=0)
     show('handoff-layer',switched)
     show('blend-band',switched)
 
@@ -312,7 +318,7 @@ function walkthrough({due,now,start,last,count,weight,rule}){
     'With the perturbation turned off, the history contains no disturbance-induced oscillations.')
   if(hybrid){
     add('initial','Anchor at t',0,0,3000,'History Re-anchoring',
-      'At 0 ms, compute the deviation δₜ between the realized and generated states. Applying it to every state in the current window anchors the green history to the robot.')
+      'The orange ring marks the realized state at 0 ms. Apply its deviation δₜ from the generated state to every state in the window to anchor the hybrid history.')
     add('shift','Shift',0,0,2700,'Delay-Aware History Shift',due?
       'Move the window along the blue generated reference by '+ms(due)+' ('+due+(due===1?' frame':' frames')+'). Its right edge marks the expected handoff. The dashed green curve marks the original hybrid history.':
       'With zero estimated delay, the generated window still ends at 0 ms. The current state is also the predicted handoff state.')
@@ -321,7 +327,7 @@ function walkthrough({due,now,start,last,count,weight,rule}){
       'Applying the same δₜ to the unchanged window gives the same hybrid history. Increase the estimated delay to see the window extend into the future.')
   }else{
     add('anchor','History',0,0,2300,'Realized State History',
-      'The planner takes the recent execution directly as history, including any oscillations. The new reference starts at the state observed at 0 ms.')
+      'The planner takes the recent execution directly as history, including any oscillations. The new reference starts at the realized state marked by the orange ring at 0 ms.')
   }
   add('plan','Plan',0,now,Math.max(3900,now*360),'Asynchronous Planning',f=>f<now?
     'The controller keeps tracking the old reference. '+(hybrid?'The planner re-expresses the goal in the predicted root frame and generates a new reference from the hybrid history.':'The planner generates a new reference from the realized history.'):

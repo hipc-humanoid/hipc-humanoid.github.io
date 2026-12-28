@@ -92,19 +92,19 @@
     gtag('config', 'G-QZ38WT2YPD');
   </script>
 
-  <link rel="stylesheet" href="static/css/showcase.css?v=9ff94776d">
+  <link rel="stylesheet" href="static/css/showcase.css?v=eccb32939">
   <link rel="stylesheet" href="static/css/research.css?v=2d7d28c0a">
   <script defer src="static/js/ui.js"></script>
-  <script defer src="static/js/showcase.js?v=678802a8b"></script>
+  <script defer src="static/js/showcase.js?v=4d8e388a6"></script>
   <script defer src="static/js/formulae.js"></script>
   <script defer src="static/js/goal-frame.js"></script>
   <script defer src="static/js/research.js?v=7cf232dbc"></script>
-  <script defer src="static/js/handoff.js?v=4e4826960"></script>
+  <script defer src="static/js/handoff.js?v=72796cc57"></script>
 </head>
 <body>
 <header>
   <a class="brand" href="#top">HIPC</a>
-  <nav><a href="#method">Motion Closure</a><a href="#demos">Goal Reaching</a><a href="#recovery">Robustness &amp; Recovery</a><a href="#results">Evaluation</a><a href="#navigation">Navigation</a><a href="#bibtex">Citation</a></nav>
+  <nav><a href="#demos">Goal Reaching</a><a href="#method">Motion Closure</a><a href="#recovery">Robustness &amp; Recovery</a><a href="#results">Evaluation</a><a href="#navigation">Navigation</a><a href="#bibtex">Citation</a></nav>
   <a href="static/hipc.pdf">Paper ↗</a>
 </header>
 <main>
@@ -197,11 +197,89 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
           </p>
   </article>
 </div>
+<section id="demos"><div class="wrap">
+  <h2>Goal Reaching</h2>
+  <p>A single planner supports root position, root orientation, root velocity, joint configuration, and end-effector position goals. Geometric and semantic conditions can be specified independently or jointly.</p>
+  <figure class="goal-attraction">
+    <figcaption>
+      <h3>Goal Attraction</h3>
+      <p>Each color traces one trajectory. Despite different starting positions and headings, all trajectories shown here converge to the same goal position.</p>
+    </figcaption>
+    <video controls muted playsinline loop data-file="goal/goal_attraction" aria-label="Humanoids converge to the same goal from different starting positions and headings"></video>
+  </figure>
+  <div class="choices tabs" id="modes"></div>
+  <div class="explorer">
+    <div id="goals"></div>
+    <video controls muted playsinline loop id="trial"></video>
+    <div id="settings"></div>
+  </div>
+  <div class="goal-lab">
+    <div class="coverage">
+      <div>
+        <h3>Geometric Coverage</h3>
+        <p>The plots show root trajectories and end-effector positions in the egocentric frame. To improve directional coverage, we sample motion clips with rare target directions more often during training.</p>
+      </div>
+      <img loading="lazy" src="static/images/geometric_coverage.svg" width="482" height="233" alt="Egocentric root trajectories for walking, jogging and other motions, and the data-derived workspace of the hands and feet.">
+    </div>
+    <div id="goal-frame">
+      <h3>Goal Re-expression</h3>
+      <p>At each replan, HIPC re-expresses the fixed world goal in the predicted root frame at the expected reference handoff. As the humanoid turns and bends, the goal’s egocentric coordinates change.</p>
+      <div class="goal-scenes">
+        <figure>
+          <figcaption>World Frame <span>Root pitch <output id="root-pitch"></output></span></figcaption>
+          <canvas id="world-scene" role="img" aria-label="A humanoid walks toward a fixed world goal. The green marker and axes show the predicted root pose at handoff."></canvas>
+          <div>World goal <output id="world-value"></output></div>
+        </figure>
+        <figure>
+          <figcaption><b id="relative-caption">Egocentric Frame</b> <span>Frame pitch <output id="frame-pitch"></output></span></figcaption>
+          <canvas id="ego-scene" role="img" aria-label="The camera stays still as the humanoid walks and bends, then aligns with its predicted root frame at each replan. The x, y and z axes are red, green and blue."></canvas>
+          <div><span id="local-label">Egocentric goal</span> <output id="ego-value"></output></div>
+        </figure>
+      </div>
+      <div class="walk-timeline">
+        <button id="walk-play">Play</button>
+        <input type="range" id="walk-time" min="0" max="1500" value="0" aria-label="Goal re-expression timeline">
+        <output id="walk-clock" for="walk-time"></output>
+      </div>
+      <div class="goal-comment"><strong id="goal-phase"></strong><span id="transform-note"></span></div>
+      <div class="goal-tools">
+        <div class="goal-steps" role="group" aria-label="Coordinate transformation">
+          <button id="translate-goal" aria-pressed="false">1 · Translate <math><msup><mi>p</mi><mo>⋆</mo></msup><mo>−</mo><msub><mi>p</mi><mover><mi>t</mi><mo>~</mo></mover></msub></math></button>
+          <button id="rotate-goal" aria-pressed="false">2 · Rotate <math><msubsup><mi>R</mi><mover><mi>t</mi><mo>~</mo></mover><mo>⊤</mo></msubsup><mo>(</mo><msup><mi>p</mi><mo>⋆</mo></msup><mo>−</mo><msub><mi>p</mi><mover><mi>t</mi><mo>~</mo></mover></msub><mo>)</mo></math></button>
+        </div>
+        <div class="goal-controls">
+          <label for="goal-height">Goal height</label>
+          <input id="goal-height" type="range" min="0.4" max="0.9" value="0.4" step="0.05">
+          <output id="height-value" for="goal-height"></output>
+          <div class="axis-key" aria-label="Coordinate axes"><span>x</span><span>y</span><span>z</span></div>
+        </div>
+      </div>
+      <div class="root-readout">Predicted root at t̃ <output id="root-value"></output> <span>Yaw / pitch / roll <output id="heading-value"></output></span></div>
+      <small>Drag the World Frame horizontally to orbit. Double-click to reset. The egocentric camera realigns at each replan.<br>Illustrative poses at 2 Hz with a 0.12 s estimated inference delay, shown in slow motion.</small>
+    </div>
+  </div>
+  <h3>Static Goal Achievement</h3>
+  <p>We evaluate 11 goal configurations over 330 trials, with 30 trials per configuration and states and targets sampled from 100STYLE. The values below are mean errors for three individual goals.</p>
+  <div class="metrics">
+    <div>Root position<b>0.079 m</b></div>
+    <div>Root orientation<b>0.092 rad</b></div>
+    <div>Root velocity<b>0.361 m/s</b></div>
+  </div>
+</div></section>
 <section id="method" class="wrap">
   <h2>Motion Closure</h2>
-  <p>HIPC replans at 2 Hz while the universal controller continues tracking the latest reference at 50 Hz. At each replan, HIPC uses realized-state feedback to re-anchor the shifted history and re-express the goal in the predicted root frame at the expected handoff. When the new reference arrives, the controller aligns it with the current playback frame.</p>
+  <h3>Open-Loop and Closed-Loop Planning</h3>
+  <p>Tracking errors can accumulate into spatial drift when the planner uses only generated history. HIPC re-anchors the generated history to the latest realized state and re-expresses the goal at each replan.</p>
+  <div id="environment" class="choices"></div>
+  <div class="pair">
+    <figure><video id="open" muted playsinline aria-label="Open-loop execution"></video><figcaption>Open-loop planning <span>Generated history</span></figcaption></figure>
+    <figure><video id="closed" muted playsinline aria-label="HIPC replanning with realized-state feedback"></video><figcaption><strong>HIPC</strong> <span>Replanning with realized-state feedback</span></figcaption></figure>
+  </div>
+  <div class="choices"><button id="toggle">Play both</button><button id="restart">↺ Restart both</button></div>
+
   <div class="closure" id="closure">
     <h3>Iterative Planning and Control</h3>
+    <p>HIPC replans at 2 Hz while the universal controller continues tracking the latest reference at 50 Hz. At each replan, HIPC uses realized-state feedback to re-anchor the shifted history and re-express the goal in the predicted root frame at the expected handoff. When the new reference arrives, the controller aligns it with the current playback frame.</p>
     <div id="formulation">
       <div class="guide flow-guide">
         <span>Orange pulses show the flow at illustrative speeds. Hover to inspect a block or symbol. On touchscreens, tap to pin and tap again to release.</span>
@@ -334,78 +412,7 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
     </div>
     <figcaption>Both configurations use the same HIPC checkpoint and SONIC tracker. Online evaluation includes actual inference delay. Values show the mean ± standard deviation over three seeds (pp = percentage points).</figcaption>
   </figure>
-
-  <h3>Open-Loop and Closed-Loop Planning</h3>
-  <p>Tracking errors can accumulate into spatial drift when the planner uses only generated history. HIPC re-anchors the generated history to the latest realized state and re-expresses the goal at each replan.</p>
-  <div id="environment" class="choices"></div>
-  <div class="pair">
-    <figure><video id="open" muted playsinline aria-label="Open-loop execution"></video><figcaption>Open-loop planning <span>Generated history</span></figcaption></figure>
-    <figure><video id="closed" muted playsinline aria-label="HIPC replanning with realized-state feedback"></video><figcaption><strong>HIPC</strong> <span>Replanning with realized-state feedback</span></figcaption></figure>
-  </div>
-  <div class="choices"><button id="toggle">Play both</button><button id="restart">↺ Restart both</button></div>
 </section>
-<section id="demos"><div class="wrap">
-  <h2>Goal Reaching</h2>
-  <p>A single planner supports root position, root orientation, root velocity, joint configuration, and end-effector position goals. Geometric and semantic conditions can be specified independently or jointly.</p>
-  <div class="goal-lab">
-    <div class="coverage">
-      <div>
-        <h3>Geometric Coverage</h3>
-        <p>The plots show root trajectories and end-effector positions in the egocentric frame. To improve directional coverage, we sample motion clips with rare target directions more often during training.</p>
-      </div>
-      <img loading="lazy" src="static/images/geometric_coverage.svg" width="482" height="233" alt="Egocentric root trajectories for walking, jogging and other motions, and the data-derived workspace of the hands and feet.">
-    </div>
-    <div id="goal-frame">
-      <h3>Goal Re-expression</h3>
-      <p>At each replan, HIPC re-expresses the fixed world goal in the predicted root frame at the expected reference handoff. As the humanoid turns and bends, the goal’s egocentric coordinates change.</p>
-      <div class="goal-scenes">
-        <figure>
-          <figcaption>World Frame <span>Root pitch <output id="root-pitch"></output></span></figcaption>
-          <canvas id="world-scene" role="img" aria-label="A humanoid walks toward a fixed world goal. The green marker and axes show the predicted root pose at handoff."></canvas>
-          <div>World goal <output id="world-value"></output></div>
-        </figure>
-        <figure>
-          <figcaption><b id="relative-caption">Egocentric Frame</b> <span>Frame pitch <output id="frame-pitch"></output></span></figcaption>
-          <canvas id="ego-scene" role="img" aria-label="The camera stays still as the humanoid walks and bends, then aligns with its predicted root frame at each replan. The x, y and z axes are red, green and blue."></canvas>
-          <div><span id="local-label">Egocentric goal</span> <output id="ego-value"></output></div>
-        </figure>
-      </div>
-      <div class="walk-timeline">
-        <button id="walk-play">Play</button>
-        <input type="range" id="walk-time" min="0" max="1500" value="0" aria-label="Goal re-expression timeline">
-        <output id="walk-clock" for="walk-time"></output>
-      </div>
-      <div class="goal-comment"><strong id="goal-phase"></strong><span id="transform-note"></span></div>
-      <div class="goal-tools">
-        <div class="goal-steps" role="group" aria-label="Coordinate transformation">
-          <button id="translate-goal" aria-pressed="false">1 · Translate <math><msup><mi>p</mi><mo>⋆</mo></msup><mo>−</mo><msub><mi>p</mi><mover><mi>t</mi><mo>~</mo></mover></msub></math></button>
-          <button id="rotate-goal" aria-pressed="false">2 · Rotate <math><msubsup><mi>R</mi><mover><mi>t</mi><mo>~</mo></mover><mo>⊤</mo></msubsup><mo>(</mo><msup><mi>p</mi><mo>⋆</mo></msup><mo>−</mo><msub><mi>p</mi><mover><mi>t</mi><mo>~</mo></mover></msub><mo>)</mo></math></button>
-        </div>
-        <div class="goal-controls">
-          <label for="goal-height">Goal height</label>
-          <input id="goal-height" type="range" min="0.4" max="0.9" value="0.4" step="0.05">
-          <output id="height-value" for="goal-height"></output>
-          <div class="axis-key" aria-label="Coordinate axes"><span>x</span><span>y</span><span>z</span></div>
-        </div>
-      </div>
-      <div class="root-readout">Predicted root at t̃ <output id="root-value"></output> <span>Yaw / pitch / roll <output id="heading-value"></output></span></div>
-      <small>Drag the World Frame horizontally to orbit. Double-click to reset. The egocentric camera realigns at each replan.<br>Illustrative poses at 2 Hz with a 0.12 s estimated inference delay, shown in slow motion.</small>
-    </div>
-  </div>
-  <div class="choices tabs" id="modes"></div>
-  <div class="explorer">
-    <div id="goals"></div>
-    <video controls muted playsinline loop id="trial"></video>
-    <div id="settings"></div>
-  </div>
-  <h3>Static Goal Achievement</h3>
-  <p>We evaluate 11 goal configurations over 330 trials, with 30 trials per configuration and states and targets sampled from 100STYLE. The values below are mean errors for three individual goals.</p>
-  <div class="metrics">
-    <div>Root position<b>0.079 m</b></div>
-    <div>Root orientation<b>0.092 rad</b></div>
-    <div>Root velocity<b>0.361 m/s</b></div>
-  </div>
-</div></section>
 <section id="recovery"><div class="wrap">
   <h2>Robustness and Recovery</h2>
   <p>Under external perturbations, HIPC replans from the hybrid history to correct deviations while preserving the goal. For fall recovery, we command an upright standing goal at the same position after the robot falls.</p>
