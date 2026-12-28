@@ -1,4 +1,4 @@
-// Single-axis root rotation in SVG coordinates. The response is schematic, following
+// Shared one-dimensional projection of motion states in SVG coordinates. The response is schematic, following
 // pnc_gap.py. Frame alignment and weights follow closed_loop/sim_client.py.
 ;(() => {
 const {id, animation, clamp, options, reducedMotion} = HIPC
@@ -22,7 +22,7 @@ function handoff(due,now){
   return {due,now,start,last,count,weight,rule}
 }
 
-function trajectories({due,now,weight}){
+function trajectories({due,start,weight}){
   const drift=+gap.value*.67, kick=+perturb.value*.47
   const old=f=>68+169*Math.exp(-(f-first)/9)
   // Smooth onset and decay avoid an instantaneous change in angular velocity.
@@ -35,47 +35,69 @@ function trajectories({due,now,weight}){
   // The same deviation is applied across the shifted window, including its future frames.
   const delta=realized(0)-old(0)
   const history=f=>old(f)+delta
-  // Extrapolate the endpoint tangent using only the selected history.
-  // The first sample and velocity agree before the controller blends anything.
-  const source=hybrid?history:realized
-  const from=source(due), h=.00001
-  const slope=(3*from-4*source(due-h)+source(due-2*h))/(2*h)
+  // A constant offset preserves the generated history's velocity. For a
+  // realized history, inherit the actual endpoint velocity instead.
+  const h=.00001
+  const deviation=f=>realized(f)-history(f)
+  const oscillatoryInput=!hybrid&&kick>0
+  const velocity=oscillatoryInput?(deviation(h)-deviation(-h))/(2*h):0
+  // A disturbed history can produce a few irregular turns in the plan.
+  // They depend on time within the motion, independently of receipt time.
+  const ripple=u=>oscillatoryInput?
+    -.40*kick*ramp(u,4)*Math.sin(.92*u)*(1-ramp(u-10,9)):0
   function incoming(f){
     const u=f-due
-    if(u<0)return from+slope*u
-    const tangent=slope*u*Math.exp(-u/1.8)
-    const turn=(.15*delta+(hybrid?0:kick*.55))*Math.sin(Math.PI*ramp(u,11))
-    return mix(from+tangent+turn,50,ramp(u,end-due))
+    const nominal=mix(history(f),50,ramp(u,end-due))
+    if(!oscillatoryInput)return nominal
+    if(u<0)return nominal+velocity*u
+    return nominal+velocity*u*Math.exp(-u/1.1)+ripple(u)
   }
-  const active=f=>mix(old(f),incoming(f),weight(f))
-  // A persistent orientation error can accumulate spatial drift even when
-  // its magnitude stays constant. A handoff does not reset this error.
-  const settle=Math.min(6,now), recovered=.4*ramp(now,6)
+  const active=f=>f<=start?old(f):mix(old(f),incoming(f),weight(f))
+  // During inference the same physical system keeps tracking the old plan
+  // in both modes. Disturbance oscillations decay around the shifted history.
+  const tracking=f=>history(f)+deviation(f)*(1-ramp(f,7))
+  const mismatch=incoming(start)-tracking(start)
+  // A smooth reference can still be out of phase. In this example a local
+  // joint moves through a stroke as the new motion advances. The controller
+  // sees the first usable pose, not the one at the start of the chunk.
+  const age=start-due
+  const poseOffset=ramp(age,14)
+  // Schematic transient response to a local pose mismatch during the blend.
+  // A strong correction can overshoot, then settle. This response depends
+  // on local pose timing, never on the global tracking offset.
+  function correction(u){
+    if(u<=3)return ramp(u,3)
+    const t=u-3, decay=.28, omega=1.88
+    return Math.exp(-decay*t)*(Math.cos(omega*t)+decay/omega*Math.sin(omega*t))
+  }
   function execution(f){
     if(f<=0)return realized(f)
-    // Model tracking error relative to the active reference. Blending the
-    // execution itself a second time would suppress the handoff motion.
-    const oscillation=(realized(f)-history(f))*(1-ramp(f,Math.min(2.5,now)))
-    const residual=delta*(1-recovered*ramp(f,settle))
-    return active(f)+residual+oscillation
+    if(f<=start)return tracking(f)
+    // Tracking continues after the blend, leaving a small residual error.
+    const residual=mix(tracking(f)-old(f),drift*(.12+.30*Math.exp(-(f-start)/10)),weight(f))
+    // A sharp correction can cause a brief, damped oscillation.
+    const u=f-start
+    const shake=.6*correction(u-.25)+.4*correction(u-.85)
+    return active(f)+residual+32*poseOffset*shake
   }
-  return {old,history,delta,incoming,active,execution}
+  return {old,history,delta,incoming,active,execution,mismatch,poseOffset}
 }
 
 // Keep labels legible on phones without doubling the plot height on tablets.
 function chartWidth(){
   return svg.clientWidth<470?500:svg.clientWidth<720?720:1000
 }
+const plotLeft=36, plotWidth=width=>width-plotLeft-16
 function buildChart(plan,motion){
   const {due,now,start,last,weight}=plan
-  const {old,history,delta,incoming,active,execution}=motion
+  const {old,history,delta,incoming,active,execution,mismatch}=motion
   const W=chartWidth(), small=W<1000
-  const x=f=>16+(W-32)*(f-first)/(end-first)
+  const x=f=>plotLeft+plotWidth(W)*(f-first)/(end-first)
   const middle=(a,b)=>(x(a)+x(b))/2
-  svg.setAttribute('viewBox','0 0 '+W+' 406')
+  svg.setAttribute('viewBox','0 0 '+W+' 435')
   const text=(a,b,s,c=ink,anchor='middle')=>'<text x="'+a+'" y="'+b+'" fill="'+c+'" text-anchor="'+anchor+'">'+s+'</text>'
   const path=(d,c,width=1,attrs='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+width+'" fill="none" '+attrs+'/>'
-  const band=(a,b,c)=>'<rect x="'+x(a)+'" y="32" width="'+(x(b)-x(a))+'" height="344" rx="4" fill="'+c+'"/>'
+  const band=(a,b,c)=>'<rect x="'+x(a)+'" y="32" width="'+(x(b)-x(a))+'" height="346" rx="4" fill="'+c+'"/>'
   const dot=(f,y,c,r=small?3:4,opacity=1)=>'<circle cx="'+x(f)+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+opacity+'"/>'
   const line=(f,y,Y,c)=>path('M'+x(f)+' '+y+'V'+Y,c,1.2,'stroke-dasharray="4 4"')
   const bracket=(a,b,y,c)=>path('M'+x(a)+' '+(y-5)+'v10m0 -5H'+x(b)+'m0 -5v10',c,1.5)
@@ -100,15 +122,17 @@ function buildChart(plan,motion){
   const dashed='stroke-dasharray="8 6"', faded=dashed+' opacity=".22"'
   // Only the old reference and the goal are known before this planning step.
   const past=due-16, coincident=hybrid&&now===due
-  const clip=(name,start=first,stop=start)=>'<clipPath id="'+name+'"><rect x="'+x(start)+'" width="'+(x(stop)-x(start))+'" height="380"/></clipPath>'
+  const clip=(name,start=first,stop=start)=>'<clipPath id="'+name+'"><rect x="'+x(start)+'" width="'+(x(stop)-x(start))+'" height="381"/></clipPath>'
   const dragLine=(f,top,bottom,control)=>path('M'+x(f)+' '+top+'V'+bottom,'transparent',small?22:16,
     'data-delay="'+control+'" style="cursor:ew-resize;touch-action:pan-y"')
   const group=(name,body)=>'<g id="'+name+'">'+body+'</g>'
-  let s=group('planning-time',band(0,now,'#eef3fb')+line(0,0,375,gray)+text(x(0)-7,20,'Planning starts',gray,'end'))
-  s+=group('received-time',line(now,coincident?160:0,375,blue)+text(small?Math.min(x(now)+6,W-105):x(now)+7,20,small?'Ref. received':'Reference received',blue,'start'))
+  let s=group('planning-time',band(0,now,'#eef3fb')+line(0,0,378,gray)+text(x(0)-7,20,'Planning starts',gray,'end'))
+  s+=group('received-time',line(now,coincident?160:0,378,blue)+text(small?Math.min(x(now)+6,W-105):x(now)+7,20,small?'Ref. received':'Reference received',blue,'start'))
   if(hybrid)s+=group('estimated-time',line(due,0,history(due),green)+(coincident?group('shared-line',line(due,history(due),160,green)):''))
   s+=group('blend-band',band(start,last,'#ffede2'))
-  s+=path('M16 50H'+(W-16),'#b2bbc6',1,'stroke-dasharray="5 5"')+text(16,43,'Goal',gray,'start')
+  s+=path('M28 244V32m-4 7 4-7 4 7',gray,1.5)+
+    '<g transform="translate(14 139) rotate(-90)">'+text(0,0,'Motion State',gray)+'</g>'
+  s+=path('M'+x(first)+' 50H'+x(end),'#b2bbc6',1,'stroke-dasharray="5 5"')+text(plotLeft+3,43,'Goal',gray,'start')
   s+=curve(first,last,old,blue,dashed)+group('old-tail',curve(last,end,old,blue,dashed))
   s+=clip('played-clip')+curve(first,end,execution,ink,'clip-path="url(#played-clip)"')
   s+=group('tracking-layer',+gap.value?arrow(-11,old(-11),execution(-11),'#8653ad')+
@@ -170,23 +194,54 @@ function buildChart(plan,motion){
   }
   s+=group('frame-lanes',text(x(0)-14,320,'Old reference',blue,'end')+oldFrames+group('old-frame-tail',tailFrames)+
     group('new-frames',text(x(0)-14,346,'New reference',orange,'end')+'<g clip-path="url(#new-clip)">'+newFrames+'</g>')+
-    text(x(0)-14,372,'Active reference',ink,'end')+clip('input-clip')+'<g clip-path="url(#input-clip)">'+inputs+'</g>')
+    text(x(0)-14,372,'Active reference','var(--active-reference)','end')+clip('input-clip')+'<g clip-path="url(#input-clip)">'+inputs+'</g>')
   // Outline only the samples that alignment removes or retains.
   const prefix=Math.min(now,due), row=now>due?341:315
   const pad=(x(1)-x(0))/2
   s+='<rect id="aligned-prefix" x="'+(x(prefix)-pad)+'" y="'+(row-9)+'" height="18" rx="6" fill="none" stroke="'+(now>due?orange:blue)+'" stroke-width="1.6"/>'
   s+='<g id="blend-sample">'+path('M0 0V1',gray,1,'stroke-dasharray="3 3"')+
      dot(0,0,blue,4)+dot(0,0,orange,4)+dot(0,0,ink,6)+'</g>'
-  for(let f=first;f<=end;f+=small?8:4)s+=text(x(f),398,20*f,gray)
-  s+=text(W-1,398,'ms',gray,'end')
+  s+=path('M'+plotLeft+' 385H'+(W-7)+'m-7 -4 7 4-7 4',gray,1.4)
+  for(let f=first;f<=end;f+=small?8:4){
+    s+=path('M'+x(f)+' 385v5',gray)+text(x(f),405,20*f,gray)
+  }
+  s+=text(middle(first,end),427,'Time from planning start (ms)',gray)
   s+='<g id="time-marker">'+path('M0 32V378',ink,1.4,'opacity=".4"')+dot(first,0,ink,5)+'</g>'
   // Keep the observed state at planning time distinct from the moving cursor.
   const anchorY=execution(0)
   s+=group('state-anchor','<title>Realized state at planning start (0 ms)</title>'+
     dot(0,anchorY,'#fff',10)+dot(0,anchorY,'#fe7134',9)+
     dot(0,anchorY,'#fff',6)+dot(0,anchorY,ink,4))
+  // Compare the first usable sample (after skipping or waiting) with
+  // execution at that same frame, not with the original planning anchor.
+  const target=incoming(start), actualState=execution(start), red='#bb3028'
+  const gapX=x(start)
+  let gapMark=''
+  if(Math.abs(mismatch)>=5){
+    // A late chunk skips samples. If we waited instead, a residual
+    // mismatch can come from the state prediction itself.
+    const label=now>due?'Delay-induced gap':'Handoff gap'
+    const labelY=216
+    gapMark=path('M'+gapX+' '+target+'V'+actualState,red,2.5)+
+      path('M'+gapX+' '+(Math.max(target,actualState)+8)+'l-12 12V'+(labelY-14),red,1.2)+
+      text(gapX-6,labelY,label,red,'end')
+  }
+  s+=group('handoff-match',gapMark+dot(start,target,orange,6)+
+    dot(start,target,'white',4)+dot(start,actualState,ink,3.5))
+  // Label a visible swing in execution only once both sides are drawn.
+  let peak
+  for(let f=start+2;f<=last+1;f+=.25){
+    const y=execution(f)
+    if(y>Math.max(execution(f-1),execution(f+1))+5&&(!peak||y>execution(peak)))peak=f
+  }
+  if(peak){
+    const y=execution(peak), labelY=Math.max(174,y+42)
+    const labelX=Math.min(W-68,Math.max(x(start)+65,x(peak)))
+    s+=group('jitter-label',path('M'+x(peak)+' '+(y+7)+'L'+labelX+' '+(labelY-19),gray,1.3)+
+      text(labelX,labelY,'Physical jitter',ink))
+  }
   // Keep pointer capture on the SVG when the paths are rebuilt during a drag.
-  svg.innerHTML=s+group('actual-line',dragLine(now,coincident?160:0,375,actual.id))+
+  svg.innerHTML=s+group('actual-line',dragLine(now,coincident?160:0,378,actual.id))+
     (hybrid?group('estimate-line',dragLine(due,0,coincident?160:308,estimated.id)):'')
   const marker=id('time-marker'), initialHistory=id('initial-history'), shiftedHistory=id('shifted-history'), played=id('played-clip').firstElementChild
   marker.lastElementChild.setAttribute('cx',0)
@@ -236,6 +291,8 @@ function buildChart(plan,motion){
     show('new-motion',received&&reveal>0)
     show('new-frames',received&&reveal>0)
     show('state-anchor',t>=0)
+    show('handoff-match',t>=start&&reveal===1)
+    if(peak)show('jitter-label',t>=peak+1)
     show('handoff-layer',switched)
     show('blend-band',switched)
 
@@ -305,13 +362,21 @@ function buildChart(plan,motion){
 // Several explanations share a single physical frame. Their duration only
 // changes playback speed, never the 50 Hz sample indices.
 const planFraction=.6
-function walkthrough({due,now,start,last,count,weight,rule}){
+function walkthrough({due,now,start,last,count,weight,rule},{mismatch,poseOffset}){
+  const match=Math.abs(mismatch)<5
+    ?'The first usable sample of the new reference is close to the realized state.'
+    :now>due?'During inference, the new reference advanced away from the realized state. The red segment shows the gap at handoff.':
+      'The red segment shows the gap between the predicted and realized states at handoff.'
+  const largeCorrection=poseOffset>.18
+  const response=largeCorrection
+    ?'Correcting a large pose mismatch can cause physical jitter. As the oscillations subside, execution approaches the new reference.'
+    :'The controller corrects local pose errors. Global position drift can persist, so HIPC re-expresses the goal at each replan.'
   const steps=[]
   function add(key,label,from,to,duration,title,detail){
     steps.push({key,label,from,to,duration,title,detail})
   }
   add('track','Tracking',first,-9,3300,'Tracking Gap',+gap.value?
-    'The controller follows the blue reference. The purple arrow marks the gap between the reference and the realized orientation in black.':
+    'The purple arrow shows the difference between the reference (blue) and the realized state (black) at the same instant.':
     'With the tracking gap set to zero, execution coincides with the old reference before the perturbation.')
   add('perturb','Disturbance',-9,0,2900,'External Perturbation',+perturb.value?
     'The disturbance introduces oscillations into the realized history. Feeding these fluctuations back to the planner can shift its input away from the training distribution.':
@@ -327,20 +392,25 @@ function walkthrough({due,now,start,last,count,weight,rule}){
       'Applying the same δₜ to the unchanged window gives the same hybrid history. Increase the estimated delay to see the window extend into the future.')
   }else{
     add('anchor','History',0,0,2300,'Realized State History',
-      'The planner takes the recent execution directly as history, including any oscillations. The new reference starts at the realized state marked by the orange ring at 0 ms.')
+      +perturb.value?
+        'The realized history contains oscillations that can put it outside the planner’s training distribution. The new reference can inherit these oscillations.':
+        'The planner uses the realized history directly. The orange ring marks the starting state of the new reference at 0 ms.')
   }
   add('plan','Plan',0,now,Math.max(3900,now*360),'Asynchronous Planning',f=>f<now?
-    'The controller keeps tracking the old reference. '+(hybrid?'The planner re-expresses the goal in the predicted root frame and generates a new reference from the hybrid history.':'The planner generates a new reference from the realized history.'):
+    'The controller continues tracking the old reference during inference. '+(hybrid?'The planner generates a reference from the shifted hybrid history for the expected handoff.':'The planner starts the new reference from the state at 0 ms, before the controller can use it.'):
     'The controller receives the new reference at '+ms(now)+'. Its first sample corresponds to '+ms(due)+'.')
   add('align','Align',now,start,Math.max(2200,(start-now)*300),'Frame Alignment',rule+' '+
-    (due<now?'Crosses mark samples that have already elapsed.':due>now?'The controller waits for the first new sample.':'Both timelines already match.')+
-    ' The cross-fade begins at '+ms(start)+'.')
+    (due<now?'Crosses mark expired samples. ':due>now?'The controller waits until '+ms(start)+'. ':'')+
+    (due>now?'The cross-fade starts then.':match))
   add('blend','Blend',start,last,3900,'Cross-fade',f=>{
     const w=100*weight(f)
-    return 'Sample '+(f-start+1)+' of '+count+' combines '+(100-w).toFixed(1)+'% old and '+w.toFixed(1)+'% new. The outlined dot marks the active reference. The black curve shows how the humanoid tracks it.'
+    const explanation=f<start+3?match:largeCorrection?
+      'A rapid correction of the pose mismatch can lead to overshoot.':
+      'The controller gradually shifts from the old reference to the new one.'
+    return 'Sample '+(f-start+1)+' of '+count+' combines '+(100-w).toFixed(1)+'% old and '+w.toFixed(1)+'% new. '+explanation
   })
   add('execute','Execute',last,end,Math.max(2300,(end-last)*220),'Tracking the New Reference',
-    'Persistent tracking errors can accumulate into spatial drift. At each replan, HIPC uses realized-state feedback to re-anchor the history and re-express the goal.')
+    response)
   return steps
 }
 
@@ -415,7 +485,7 @@ function update(){
   const t=previous&&time()
   const plan=handoff(hybrid?+estimated.value:0,+actual.value)
   const motion=trajectories(plan)
-  const next=walkthrough(plan)
+  const next=walkthrough(plan,motion)
   // Keep stage buttons and keyboard focus intact when only timing changes.
   const modeChanged=stages?.length!==next.length
   if(modeChanged){
@@ -470,8 +540,9 @@ svg.onpointerdown=event=>{
 svg.onpointerup=svg.onpointermove=event=>{
   if(!drag||!svg.hasPointerCapture(event.pointerId))return
   const {control,origin,value}=drag
-  const plotWidth=svg.clientWidth*(1-32/svg.viewBox.baseVal.width)
-  const next=Math.round(value+(event.clientX-origin)*(end-first)/plotWidth)
+  const width=svg.viewBox.baseVal.width
+  const pixels=svg.clientWidth*plotWidth(width)/width
+  const next=Math.round(value+(event.clientX-origin)*(end-first)/pixels)
   const clamped=Math.max(+control.min,Math.min(+control.max,next))
   if(+control.value!==clamped){
     control.value=clamped

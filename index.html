@@ -92,14 +92,14 @@
     gtag('config', 'G-QZ38WT2YPD');
   </script>
 
-  <link rel="stylesheet" href="static/css/showcase.css?v=eccb32939">
-  <link rel="stylesheet" href="static/css/research.css?v=2d7d28c0a">
+  <link rel="stylesheet" href="static/css/showcase.css?v=88ea02ed5">
+  <link rel="stylesheet" href="static/css/research.css?v=70c493dbc">
   <script defer src="static/js/ui.js"></script>
-  <script defer src="static/js/showcase.js?v=4d8e388a6"></script>
+  <script defer src="static/js/showcase.js?v=b7c66df38"></script>
   <script defer src="static/js/formulae.js"></script>
   <script defer src="static/js/goal-frame.js"></script>
   <script defer src="static/js/research.js?v=7cf232dbc"></script>
-  <script defer src="static/js/handoff.js?v=72796cc57"></script>
+  <script defer src="static/js/handoff.js?v=266e13fca"></script>
 </head>
 <body>
 <header>
@@ -362,30 +362,26 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
 
   <div class="closure" id="handoff">
     <h3>Planning–Control Gaps and Reference Handoff</h3>
-    <p>Tracking errors and external perturbations can push realized states outside the training distribution. Inference delay can misalign consecutive references, causing discontinuities and physical jitter.</p>
+    <p>Perturbations can push the realized history outside the planner’s training distribution and distort the new reference. Inference delay can also leave a smooth reference out of phase with the robot. A large local pose error can then trigger a sharp correction and physical jitter.</p>
     <div id="strategies" role="group" aria-label="Planner history"></div>
     <div class="timing-inputs" role="group" aria-label="Execution">
       <label>Tracking gap <input type="range" min="0" max="100" value="60" id="gap"><output for="gap"></output></label>
       <label>External perturbation <input type="range" min="0" max="100" value="70" id="perturb"><output for="perturb"></output></label>
     </div>
-    <div class="lane-key"><span>Old reference</span><span>New reference</span><span>Execution</span><span id="history-key">Hybrid history</span><span>Active reference</span></div>
+    <div class="lane-key"><span>Old reference</span><span>New reference</span><span>Execution (realized state)</span><span id="history-key">Hybrid history</span><span>Active reference</span></div>
     <div id="delay-rails" role="group" aria-label="Drag to adjust reference timing">
       <span>Drag ↔ or a timing line</span>
-      <label>Estimated delay <input type="range" id="estimate-handle" min="0" max="12" value="6" step="1" aria-label="Estimated delay on timeline"><i aria-hidden="true">↔</i><output for="estimate-handle"></output></label>
-      <label>Actual delay <input type="range" id="actual-handle" min="1" max="12" value="9" step="1" aria-label="Actual delay on timeline"><i aria-hidden="true">↔</i><output for="actual-handle"></output></label>
+      <label>Estimated delay <input type="range" id="estimate-handle" min="0" max="12" value="4" step="1" aria-label="Estimated delay on timeline"><i aria-hidden="true">↔</i><output for="estimate-handle"></output></label>
+      <label>Actual delay <input type="range" id="actual-handle" min="1" max="12" value="5" step="1" aria-label="Actual delay on timeline"><i aria-hidden="true">↔</i><output for="actual-handle"></output></label>
     </div>
-    <svg id="timing" viewBox="0 0 1000 400" role="img" aria-label="Root orientation about one axis before and after replanning, with aligned reference samples below"></svg>
+    <svg id="timing" viewBox="0 0 1000 435" role="img" aria-label="Reference motion, hybrid history and realized states projected onto a common motion state axis over time, with aligned reference samples below"></svg>
     <div class="timeline-controls"><button id="run">Play</button><button id="step">Frame +1</button><button id="next-stage">Next stage</button>
       <input type="range" id="frame" min="-24" max="26" value="-24" aria-label="Playback frame relative to the start of planning">
       <output id="clock" for="frame"></output>
     </div>
     <div id="stages" role="group" aria-label="Replay a stage"></div>
     <div class="explanation" id="phase"><strong></strong> <span></span></div>
-    <small>Illustrative root rotation at 50 Hz. Both modes use a nine-sample cross-fade. Crosses mark expired frames. Select a stage to replay it.</small>
-    <details><summary>Controller Implementation</summary>
-      <div>After aligning the chunks, the controller blends up to 9 overlapping samples. At 50 Hz the first and last samples are 8 intervals (160 ms) apart. For <i>N</i> samples, the new weight is <i>w</i> = 6<i>u</i>⁵ − 15<i>u</i>⁴ + 10<i>u</i>³ with <i>u</i> = <i>i</i> / (<i>N</i> − 1) and <i>i</i> from 0 to <i>N</i> − 1. A single shared sample takes the new value.</div>
-      <div>Joint positions use weighted interpolation and root orientation uses SLERP. For rotations about one fixed axis along the shorter arc, this reduces to interpolating the angle. SONIC does not consume global root position, so this channel switches without blending. The active reference is the motion that the controller tracks after alignment and cross-fading. Delay compensation changes the history and goal conditions before planning.</div>
-    </details>
+    <small>The curves show a common one-dimensional projection of motion states at 50 Hz. Tracking errors and contact dynamics can contribute to spatial drift. Both modes use a nine-sample cross-fade. Crosses mark expired frames. Select a stage to replay it.</small>
     <details id="latency"><summary>Inference Latency Analysis</summary>
       <div>Over 100 consecutive planning steps, all measured planning latencies stayed below the 500 ms budget for 2 Hz replanning. Timing starts before preprocessing and ends after reference publication. It excludes network transmission and controller execution.</div>
       <a href="static/images/latency_compensation.svg" aria-label="Open the full-size latency plots"><img src="static/images/latency_compensation.svg" width="720" height="266" loading="lazy" alt="Measured planning latency and pre-plan EMA, followed by the distribution of actual minus predicted latency. MAE 25.6 ms, RMSE 32.7 ms, 95th-percentile absolute error 68.1 ms."></a>
@@ -440,12 +436,21 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
   <div id="indoor">
     <h3>Navigation Pipeline</h3>
     <p>OmniNav uses visual observations and a language instruction to predict local waypoints. HIPC tracks these waypoints as the humanoid moves through the scene.</p>
-    <img loading="lazy" src="static/images/teaser_vln/vln.svg" alt="Vision-and-language navigation pipeline">
-    <div class="choices" id="scenes" role="group" aria-label="Navigation scenes"></div>
-    <div class="instruction"><strong>Language instruction</strong> <span id="route-instruction" aria-live="polite"></span></div>
-    <div class="pair">
-      <figure><img id="scene" alt=""><figcaption>Motion sequence</figcaption></figure>
-      <figure><video id="execution" controls muted playsinline loop></video><figcaption>HIPC execution</figcaption></figure>
+    <div class="scene-gallery">
+      <div class="pipeline-art">
+        <img loading="lazy" width="912" height="292" src="static/images/teaser_vln/vln.svg" alt="OmniNav converts a language instruction and egocentric observations into waypoints for HIPC.">
+      </div>
+      <div id="scenes" role="group" aria-label="Navigation scenes"></div>
+      <div id="scene-preview" hidden inert role="group" aria-label="Navigation preview">
+        <div class="scene-media">
+          <img id="scene" alt="">
+          <video muted playsinline loop id="execution"></video>
+        </div>
+        <div class="scene-description">
+          <span id="route-instruction"></span>
+        </div>
+        <button id="scene-close" aria-label="Close scene">×</button>
+      </div>
     </div>
   </div>
   <div hidden id="maze">

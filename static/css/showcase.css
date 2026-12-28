@@ -98,6 +98,7 @@ figcaption span{font-weight:400;color:#696970;font-size:15px;margin-left:10px}
 .explorer{display:grid;grid-template-columns:31% 1fr;column-gap:3%;grid-template-rows:auto 1fr;padding:28px;background:white;border-radius:24px}
 /* Reserve each recording's frame before the video metadata arrives. */
 .explorer>.video-stage{grid-column:2;grid-row:1/3;align-self:start}
+#demos video,#maze video,#execution{object-fit:cover;background:transparent}
 #trial{aspect-ratio:auto 980/620}
 #trial[data-file^="goal/position/"]{aspect-ratio:auto 980/628}
 #trial[data-file="goal/end_effector/static"]{aspect-ratio:auto 956/618}
@@ -125,30 +126,84 @@ figcaption span{font-weight:400;color:#696970;font-size:15px;margin-left:10px}
 .metrics div{flex:1;border-top:2px solid var(--outline);padding-top:16px}
 b{display:block;font-size:clamp(28px,4vw,52px);letter-spacing:-.05em}
 #baseline{aspect-ratio:auto 1130/328;background:#fff}
-#cases,#scenes{justify-content:center}
+#cases{justify-content:center}
 #maze .video-stage{max-width:780px;margin:auto}
-#maze video{aspect-ratio:auto 990/696;object-fit:cover;background:transparent}
+#maze video{aspect-ratio:auto 990/696}
 #overview{border-bottom:1px solid #ddd}
 #abstract{margin:50px auto 0}
 #abstract h2{font-size:clamp(34px,4vw,46px)}
 #abstract p{font-size:18px;line-height:1.75;margin-bottom:50px}
 #indoor h3,#maze h3{margin:30px 0 12px}
-/* Equal heights for the 16:9 input and the 2:1 recording. */
-#indoor .pair{--columns:8fr 9fr;margin-top:18px}
-#scenes{margin:24px auto 14px}
-.instruction{display:flex;align-items:baseline;gap:6px 18px;padding:14px 18px;background:white;border-radius:12px}
-.instruction strong{flex:none;font-size:15px}
+/* Match the navigation panel in the original 912.33 × 292.14 SVG.
+   Its six static images are covered by the interactive scenes in reading order. */
+.scene-gallery{position:relative;background:white;border-radius:16px}
+.pipeline-art{overflow:hidden;border-radius:inherit}
+.pipeline-art img{height:auto;border-radius:0}
+#scenes{position:absolute;inset:18% 1.8% 10% 46.5%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:white}
+#scenes:empty{display:none}
+#scenes button{position:relative;display:grid;align-items:center;min-height:0;padding:0 4%;border:0;border-radius:0;cursor:zoom-in}
+#scenes img,#scene{aspect-ratio:16/9;object-fit:cover}
+#scenes img{border-radius:8px}
+#scenes span{--size:clamp(18px,2vw,24px);position:absolute;left:8%;bottom:16%;display:flex;align-items:center;height:var(--size);background:#19191dcc;border-radius:20px;color:white;pointer-events:none}
+#scenes span:before{content:'';width:var(--size);height:8px;background:currentColor;clip-path:polygon(calc(50% - 2px) 0,calc(50% + 5px) 50%,calc(50% - 2px) 100%)}
+@media(hover:hover) and (min-width:801px){
+  #scenes span:after{content:'Click to pin';white-space:nowrap;overflow:hidden;max-width:0;opacity:0;font:600 11px/1.2 system-ui,sans-serif}
+  #scenes:has(+ #scene-preview[inert]) button[aria-expanded=true]:hover span:after{max-width:7em;padding-right:8px;opacity:1}
+}
+#scenes button:is([aria-expanded=true],:focus-visible) img{outline:3px solid var(--primary);outline-offset:1px}
+#scenes button[aria-expanded=true] span{background:var(--rust)}
+#scene-preview{position:absolute;inset:50% 0 auto;transform:translateY(-50%);z-index:2;padding:12px;background:white;border-radius:18px;box-shadow:0 12px 48px #1113,0 0 0 1px #0001}
+.scene-media{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,9fr);gap:10px}
+.scene-media #scene,.scene-media video,.scene-media .video-stage{border-radius:10px}
+.scene-description{padding:12px 38px 4px 0;font-size:16px}
+#scene-close{position:absolute;bottom:8px;right:8px;font-size:22px;padding:0;width:32px;height:32px;background:white}
+#scene-preview[inert]{pointer-events:none}
+#scene-preview[inert] #scene-close{display:none}
+@media(min-width:801px){
+  /* Reserve space above and below the pipeline without moving it on hover. */
+  .scene-gallery{container-type:inline-size;margin-block:calc(2% + 46px)}
+  .scene-gallery:has(#scene-preview:not([hidden])) .pipeline-art{clip-path:inset(0 0 0 44.8%)}
+  #scene-preview:not([hidden]){
+    inset:48.48% 60% auto 4%;
+    display:grid;grid-template-columns:100%;grid-template-rows:auto calc(3.96em + 1cqw) auto;
+    align-items:center;padding:1cqw 2cqw;font-size:clamp(12px,1.3cqw,15px);
+    box-shadow:0 3px 14px #17171912,0 0 0 1px #d4d4d8;
+  }
+  .scene-media{display:contents}
+  #scene-preview .video-stage{grid-row:3;width:100%;aspect-ratio:2}
+  .scene-description{grid-row:2;padding:0;font-size:inherit;line-height:1.32;text-align:center;text-wrap:balance}
+  #scene-close{display:none}
+  #scenes:has(+ #scene-preview:not([inert])) button[aria-expanded=true]{cursor:pointer}
+  #scenes:has(+ #scene-preview:not([inert])) button[aria-expanded=true] span:before{
+    height:100%;clip-path:none;
+    background:center / 60% 60% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4L12 12M12 4L4 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  #scenes span:after{transition:max-width .18s ease,padding-right .18s ease,opacity .15s ease}
+  #scene-preview{animation:expand-scene .18s ease-out}
+}
+@keyframes expand-scene{from{scale:.95;opacity:.4}}
+@media(max-width:800px){
+  /* Stack the pipeline input and the six output scenes on narrow screens. */
+  /* Retain the SVG's first 363 units, excluding the horizontal connector
+     into the observation image, since navigation now sits below it. */
+  .pipeline-art img{width:244%;max-width:none;clip-path:polygon(0 0,39.8% 0,39.8% 26%,35.2% 26%,35.2% 28.5%,39.8% 28.5%,39.8% 100%,0 100%)}
+  #scenes{position:static;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:10px;border-radius:inherit}
+  #scenes button{padding:0}
+  #scenes span{left:6px;bottom:6px}
+  .scene-description{font-size:14px}
+  #scene-preview[inert]{inset:0 0 auto;transform:none}
+  #scene-preview:not([inert]){min-height:0;position:fixed;z-index:6;inset:0;transform:none;margin:auto;width:92%;height:fit-content;max-height:92dvh;overflow:auto;box-shadow:0 0 0 100vmax #1119}
+}
+@media(max-width:600px){
+  #scene-preview{padding:9px}
+  .scene-media{grid-template-columns:1fr;gap:6px}
+}
 #maze-guide span{white-space:nowrap;color:var(--ink);font-weight:600}
 #maze-guide span:before{content:"";display:inline-block;width:.65em;height:.65em;border-radius:50%;margin-right:.3em;background:#bf3331}
 #maze-guide .maze-subgoal:before{background:#078fae}
-@media(max-width:800px){
- #scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
- #scenes button{padding:8px 4px}
- .instruction{flex-direction:column;font-size:16px;padding:12px 14px}
-}
-#scene{aspect-ratio:16/9}
-#indoor>img{background:#fff}
-#execution{aspect-ratio:2/1;object-fit:cover;background:transparent}
+#execution{aspect-ratio:2/1}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:24px;font-size:14px;border-radius:14px}
 #copy{float:right;margin-top:-53px}
 @media(min-width:801px){

@@ -231,13 +231,77 @@ const scenes = [
   {image:5, video:6, instruction:'Go straight, passing the bed, and stop.'},
   {image:6, video:5, instruction:'Go straight and stop in front of the dark blue sofa.'}
 ]
-options($('scenes'), scenes.map(s => 'Scene '+s.image), i => {
-  const {image,video,instruction}=scenes[i]
-  $('scene').src = 'static/images/teaser_vln/'+image+'.webp'
+const gallery = $('scenes'), preview = $('scene-preview'), execution = $('execution')
+let currentScene = null
+function closeScene() {
+  if (!currentScene) return
+  currentScene.setAttribute('aria-expanded','false')
+  currentScene.setAttribute('aria-label',currentScene.dataset.label)
+  currentScene = null
+  preview.hidden = true
+  preview.inert = true
+  execution.pause()
+  execution.controls = false
+}
+function showScene(button, {image,video,instruction}) {
+  if (!preview.inert || currentScene === button) return
+  currentScene?.setAttribute('aria-expanded','false')
+  currentScene = button
+  button.setAttribute('aria-expanded','true')
+  $('scene').src = button.querySelector('img').src
   $('scene').alt = 'Humanoid motion sequence in scene '+image
   $('route-instruction').textContent = '“'+instruction+'”'
-  load($('execution'), 'video_vln/r'+video, 'Scene '+image)
+  preview.hidden = false
+  load(execution, 'video_vln/r'+video, 'Scene '+image+' execution')
+}
+scenes.forEach(scene => {
+  const button = document.createElement('button')
+  button.dataset.label = 'Preview navigation: '+scene.instruction
+  button.setAttribute('aria-label',button.dataset.label)
+  button.setAttribute('aria-controls','scene-preview')
+  button.setAttribute('aria-expanded','false')
+  button.innerHTML = '<img loading="lazy" alt="" src="static/images/teaser_vln/'+scene.image+'.webp"><span aria-hidden="true"></span>'
+  button.onpointerenter = e => {
+    if (e.pointerType === 'mouse') showScene(button,scene)
+  }
+  button.onfocus = () => {
+    if (button.matches(':focus-visible')) showScene(button,scene)
+  }
+  button.onblur = () => {
+    if (preview.inert && currentScene === button) closeScene()
+  }
+  button.onclick = () => {
+    if (!preview.inert && currentScene === button) return closeScene()
+    if (!preview.inert) closeScene()
+    showScene(button,scene)
+    button.setAttribute('aria-label','Close navigation preview')
+    preview.inert = false
+    execution.controls = true
+    if ($('scene-close').offsetWidth) $('scene-close').focus({preventScroll:true})
+    play(execution)
+  }
+  gallery.append(button)
 })
+// Moving through the gutters keeps the preview visible. Only a pinned
+// preview accepts input, so hovering never changes the tiles' hit areas.
+gallery.onpointerleave = e => {
+  if (preview.inert && e.pointerType === 'mouse') closeScene()
+}
+$('scene-close').onclick = () => {
+  currentScene?.focus({preventScroll:true})
+  closeScene()
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !currentScene) return
+  if (preview.inert) closeScene()
+  else $('scene-close').click()
+})
+document.addEventListener('pointerdown', e => {
+  if (!preview.inert && !preview.contains(e.target) && !gallery.contains(e.target)) closeScene()
+})
+preview.onfocusout = e => {
+  if (e.relatedTarget && !preview.contains(e.relatedTarget) && !gallery.contains(e.relatedTarget)) closeScene()
+}
 
 const motion = $('motion')
 let paused = reduced
@@ -308,7 +372,7 @@ const observer = new IntersectionObserver(entries => {
   }
 })
 document.querySelectorAll('video').forEach(v => {
-  if (!v.src) load(v,v.dataset.file,v.getAttribute('aria-label'))
+  if (!v.src && v.dataset.file) load(v,v.dataset.file,v.getAttribute('aria-label'))
   observer.observe(v)
 })
 // Measure the two natural layouts only when their sizes change.
