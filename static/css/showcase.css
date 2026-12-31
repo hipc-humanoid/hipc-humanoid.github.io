@@ -98,7 +98,7 @@ figcaption span{font-weight:400;color:#696970;font-size:15px;margin-left:10px}
 .explorer{display:grid;grid-template-columns:31% 1fr;column-gap:3%;grid-template-rows:auto 1fr;padding:28px;background:white;border-radius:24px}
 /* Reserve each recording's frame before the video metadata arrives. */
 .explorer>.video-stage{grid-column:2;grid-row:1/3;align-self:start}
-#demos video,#maze video,#execution{object-fit:cover;background:transparent}
+#demos video,#maze video,.scene-media video{object-fit:cover;background:transparent}
 #trial{aspect-ratio:auto 980/620}
 #trial[data-file^="goal/position/"]{aspect-ratio:auto 980/628}
 #trial[data-file="goal/end_effector/static"]{aspect-ratio:auto 956/618}
@@ -138,7 +138,7 @@ figcaption span{font-weight:400;color:#696970;font-size:15px;margin-left:10px}
 .metrics{display:flex;gap:24px;margin:42px 0 64px}
 .metrics div{flex:1;border-top:2px solid var(--outline);padding-top:16px}
 b{display:block;font-size:clamp(28px,4vw,52px);letter-spacing:-.05em}
-#baseline{aspect-ratio:auto 1130/328;background:#fff}
+#baseline video{aspect-ratio:auto 1130/328;background:#fff}
 #cases{justify-content:center}
 #maze .video-stage{max-width:780px;margin:auto}
 #maze video{aspect-ratio:auto 990/696}
@@ -216,7 +216,7 @@ b{display:block;font-size:clamp(28px,4vw,52px);letter-spacing:-.05em}
 #maze-guide span{white-space:nowrap;color:var(--ink);font-weight:600}
 #maze-guide span:before{content:"";display:inline-block;width:.65em;height:.65em;border-radius:50%;margin-right:.3em;background:#bf3331}
 #maze-guide .maze-subgoal:before{background:#078fae}
-#execution{aspect-ratio:2/1}
+.scene-media video{aspect-ratio:2/1}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:24px;font-size:14px;border-radius:14px}
 #copy{float:right;margin-top:-53px}
 @media(min-width:801px){

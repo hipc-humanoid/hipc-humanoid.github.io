@@ -92,13 +92,13 @@
     gtag('config', 'G-QZ38WT2YPD');
   </script>
 
-  <link rel="stylesheet" href="static/css/showcase.css?v=15f5f12fd">
-  <link rel="stylesheet" href="static/css/research.css?v=380135443">
+  <link rel="stylesheet" href="static/css/showcase.css?v=14bfc32a9">
+  <link rel="stylesheet" href="static/css/research.css?v=6b45291f8">
   <script defer src="static/js/ui.js"></script>
-  <script defer src="static/js/showcase.js?v=b7c66df38"></script>
+  <script defer src="static/js/showcase.js?v=d7b3cc4b2"></script>
   <script defer src="static/js/formulae.js"></script>
   <script defer src="static/js/goal-frame.js"></script>
-  <script defer src="static/js/research.js?v=7cf232dbc"></script>
+  <script defer src="static/js/research.js?v=864fd49e1"></script>
   <script defer src="static/js/handoff.js?v=266e13fca"></script>
 </head>
 <body>
@@ -484,12 +484,24 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
   <h2>Evaluation</h2>
   <h3>Planner Comparison</h3>
   <p>We compare HIPC with Kimodo, ARDY, TextOp, and OMG on the same 100 locomotion sequences selected from MotionDecode, covering 20 locomotion categories and 24 distinct text descriptions. Each case starts with a 16-frame motion history and uses the ground-truth root position in the horizontal plane 2 seconds later as the fixed goal.</p>
-  <div class="bench">
-    <div class="choices" id="metric" aria-label="Execution metric"></div>
-    <div id="score" aria-live="polite"></div>
-    <small>Offline evaluation with SONIC at 50 Hz and closed-loop replanning at 2 Hz. Each method runs 100 cases with three seeds per case, for 300 episodes of 10 seconds each. Lower is better. A dash indicates an unreported endpoint error.</small>
+  <div class="bench" id="planner-bench">
+    <div class="radar-layout">
+      <svg id="planner-radar" viewBox="0 0 540 440" role="group" aria-label="Planner comparison. Farther from the center is better. Select an axis to compare values."></svg>
+      <div class="radar-panel">
+        <h4>Farther out is better</h4>
+        <div class="radar-guide">Outer ring = best on each axis · 20% per ring</div>
+        <div class="planner-row planner-head">
+          <span>Planner</span><span>Endpoint error&nbsp;↓</span><span id="radar-metric"></span>
+        </div>
+        <div id="planner-key" role="group" aria-label="Highlight a planner"></div>
+        <div id="metric-note" aria-live="polite"></div>
+        <div class="radar-missing">Dashed lines · Endpoint error unreported (—)</div>
+      </div>
+    </div>
+    <small>Hover or tap an axis for values or a planner to highlight it.</small>
+    <small>SONIC 50 Hz · Replanning 2 Hz · 300 offline episodes per planner (100 cases × 3 seeds)</small>
   </div>
-  <video id="baseline" controls muted playsinline loop></video>
+  <div id="baseline"></div>
   <div id="cases" class="choices"></div>
 </section>
 <section id="navigation"><div class="wrap">
@@ -507,7 +519,6 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
       <div id="scene-preview" hidden inert role="group" aria-label="Navigation preview">
         <div class="scene-media">
           <img id="scene" alt="">
-          <video muted playsinline loop id="execution"></video>
         </div>
         <div class="scene-description">
           <span id="route-instruction"></span>

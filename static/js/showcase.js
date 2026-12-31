@@ -215,8 +215,40 @@ options($('modes'), modeNames, i => {
 options($('recover'), ['Simulation','Real world'], i =>
   load($('rise'), i ? 'real/robot_fall' : 'recovery/getup', 'Fall recovery'))
 const cases = ['07','10','23','84','99']
-options($('cases'), cases.map((_,i) => 'Case '+(i+1)), i =>
-  load($('baseline'), 'baselines/case_'+cases[i], 'Planner comparison '+(i+1)))
+const caseList = $('cases'), caseStage = $('baseline')
+const casePlayers = cases.map((file,i) => {
+  const video = document.createElement('video')
+  video.muted = video.controls = video.playsInline = true
+  caseStage.append(video)
+  attachStatus(video)
+  video.parentElement.hidden = true
+  load(video, 'baselines/case_'+file, 'Planner comparison '+(i+1))
+
+  // Buffer the next clip only after the active one has started playing.
+  const next = (i+1) % cases.length
+  video.onplaying = () => {
+    const upcoming = casePlayers[next]
+    upcoming.preload = 'auto'
+    if (upcoming.currentTime) upcoming.currentTime = 0
+  }
+  video.onended = () => {
+    if (video === activeCase) caseList.children[next].click()
+  }
+  return video
+})
+let activeCase
+options(caseList, cases.map((_,i) => 'Case '+(i+1)), i => {
+  const next = casePlayers[i]
+  const resume = visible.has(activeCase) && (!reduced || activeCase.ended)
+  if (activeCase && activeCase !== next) {
+    activeCase.pause()
+    activeCase.parentElement.hidden = true
+  }
+  if (next.currentTime) next.currentTime = 0
+  activeCase = next
+  next.parentElement.hidden = false
+  if (resume) play(next)
+})
 options($('routes'), ['Vision-and-language navigation','A* navigation'], i => {
   $('indoor').hidden = i === 1
   $('maze').hidden = i === 0
@@ -231,8 +263,23 @@ const scenes = [
   {image:5, video:6, instruction:'Go straight, passing the bed, and stop.'},
   {image:6, video:5, instruction:'Go straight and stop in front of the dark blue sofa.'}
 ]
-const gallery = $('scenes'), preview = $('scene-preview'), execution = $('execution')
-let currentScene = null
+const gallery = $('scenes'), preview = $('scene-preview')
+let currentScene = null, execution = null
+
+// One persistent player per scene. Let the browser buffer all six near the gallery.
+function preloadScenes() {
+  if (scenes[0].player.src) return
+  nearby.disconnect()
+  for (const {player,video} of scenes) {
+    player.preload = 'auto'
+    player.src = url('video_vln/r'+video)
+  }
+}
+const nearby = new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) preloadScenes()
+}, {rootMargin:'1200px 0px'})
+nearby.observe(gallery)
+
 function closeScene() {
   if (!currentScene) return
   currentScene.setAttribute('aria-expanded','false')
@@ -242,19 +289,30 @@ function closeScene() {
   preview.inert = true
   execution.pause()
   execution.controls = false
+  execution.parentElement.hidden = true
+  execution = null
 }
-function showScene(button, {image,video,instruction}) {
+function showScene(button, {image,player,instruction}) {
   if (!preview.inert || currentScene === button) return
-  currentScene?.setAttribute('aria-expanded','false')
+  preloadScenes()
+  if (currentScene) closeScene()
   currentScene = button
+  execution = player
   button.setAttribute('aria-expanded','true')
   $('scene').src = button.querySelector('img').src
   $('scene').alt = 'Humanoid motion sequence in scene '+image
   $('route-instruction').textContent = '“'+instruction+'”'
+  execution.parentElement.hidden = false
   preview.hidden = false
-  load(execution, 'video_vln/r'+video, 'Scene '+image+' execution')
 }
 scenes.forEach(scene => {
+  const player = scene.player = document.createElement('video')
+  player.muted = player.playsInline = player.loop = true
+  player.setAttribute('aria-label','Scene '+scene.image+' execution')
+  preview.querySelector('.scene-media').append(player)
+  attachStatus(player)
+  player.parentElement.hidden = true
+  stages.get(player).reset()
   const button = document.createElement('button')
   button.dataset.label = 'Preview navigation: '+scene.instruction
   button.setAttribute('aria-label',button.dataset.label)
