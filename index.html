@@ -93,12 +93,12 @@
   </script>
 
   <link rel="stylesheet" href="static/css/showcase.css?v=14bfc32a9">
-  <link rel="stylesheet" href="static/css/research.css?v=6b45291f8">
+  <link rel="stylesheet" href="static/css/research.css?v=40680ad13">
   <script defer src="static/js/ui.js"></script>
   <script defer src="static/js/showcase.js?v=d7b3cc4b2"></script>
   <script defer src="static/js/formulae.js"></script>
   <script defer src="static/js/goal-frame.js"></script>
-  <script defer src="static/js/research.js?v=864fd49e1"></script>
+  <script defer src="static/js/research.js?v=75a90c1c5"></script>
   <script defer src="static/js/handoff.js?v=266e13fca"></script>
 </head>
 <body>
@@ -489,13 +489,12 @@ Extensive experiments confirm the effectiveness of HIPC under switching and comp
       <svg id="planner-radar" viewBox="0 0 540 440" role="group" aria-label="Planner comparison. Farther from the center is better. Select an axis to compare values."></svg>
       <div class="radar-panel">
         <h4>Farther out is better</h4>
-        <div class="radar-guide">Outer ring = best on each axis · 20% per ring</div>
+        <div class="radar-guide">Fall-free and self-collision avoidance rates use 0–100%. Square-root scale for the rest · Text alignment up to 90%, others up to 80%.</div>
         <div class="planner-row planner-head">
           <span>Planner</span><span>Endpoint error&nbsp;↓</span><span id="radar-metric"></span>
         </div>
         <div id="planner-key" role="group" aria-label="Highlight a planner"></div>
         <div id="metric-note" aria-live="polite"></div>
-        <div class="radar-missing">Dashed lines · Endpoint error unreported (—)</div>
       </div>
     </div>
     <small>Hover or tap an axis for values or a planner to highlight it.</small>

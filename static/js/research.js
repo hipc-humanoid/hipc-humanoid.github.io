@@ -287,23 +287,31 @@ function setupRadar() {
   ]
   // Each radius uses a positive score. Keep the paper's measurements for the table.
   const axes = [
+    // Tracked execution (motion quality, table b).
     {title:'Goal|accuracy', metric:'Endpoint error', unit:' m', values:[.517,.179,null,null,.077]},
     {title:'Fall-free|rate', metric:'Fall rate', unit:'%', values:[11.667,.333,11,22,0],
-      score:fall => 100-fall, formula:'100% − fall rate'},
-    {title:'Text|alignment', metric:'R@3', unit:'', values:[.200,.296,.231,.269,.251], higher:true},
-    {title:'Ground non-|penetration', metric:'Ground penetration depth', short:'Ground pen.', unit:' cm', values:[2.067,1.781,3.797,4.710,2.479]},
-    {title:'Foot|stability', metric:'Foot skating', unit:' cm/s', values:[45.403,42.414,65.359,142.631,54.937]},
+      formula:'100% − fall rate'},
+    // Generated references (motion quality, table a).
+    {title:'Self-collision|avoidance', metric:'Self-penetration time', short:'Self-pen.', formula:'100% − self-penetration time', unit:'%', values:[10.167,13.277,41.553,4.563,1.840]},
+    {title:'Replanning|smoothness', metric:'AUJ', unit:'', values:[4.841,3.661,3.328,7.327,2.215]},
     {title:'Foot|grounding', metric:'Foot floating', unit:' cm', values:[.591,.969,.517,1.290,.190]},
-    {title:'Self-collision|avoidance', metric:'Self-penetration time', short:'Self-pen.', unit:'%', values:[10.167,13.277,41.553,4.563,1.840]},
-    {title:'Replanning|smoothness', metric:'AUJ', unit:'', values:[4.841,3.661,3.328,7.327,2.215]}
+    // Tracked execution continues across the top of the radar.
+    {title:'Text|alignment', metric:'R@3', unit:'', values:[.200,.296,.231,.269,.251], higher:true}
   ]
   for (const axis of axes) {
     const {values,unit,higher,metric} = axis
-    const best = (higher ? Math.max : Math.min)(...values.filter(v => v !== null))
-    const score = axis.score ?? (v => higher ? v : 1/v)
-    axis.radii = values.map(v => v === null ? null : score(v)/score(best))
-    const reference = best.toFixed(3)+unit
-    axis.formula ??= higher ? metric+' / '+reference : reference+' / '+metric
+    // Rates have absolute bounds. Only error magnitudes need a relative scale.
+    if (unit === '%') {
+      axis.radii = values.map(v => 1-v/100)
+    } else if (higher) {
+      const best = Math.max(...values)
+      axis.radii = values.map(v => 0.9*Math.sqrt(v/best))
+      axis.formula = '0.9 × √('+metric+' / '+best+')'
+    } else {
+      const best = Math.min(...values.filter(v => v !== null))
+      axis.radii = values.map(v => v === null ? null : 0.8*Math.sqrt(best/v))
+      axis.formula = '0.8 × √('+best.toFixed(3)+unit+' / '+metric+')'
+    }
   }
   const radar = id('planner-radar'), legend = id('planner-key')
   const cx = 270, cy = 220, radius = 160
@@ -316,10 +324,10 @@ function setupRadar() {
     return values[j] === null ? '—' : values[j].toFixed(3)+unit
   }
   const rings = [1,.8,.6,.4,.2].map(scale =>
-    `<circle cx="${cx}" cy="${cy}" r="${radius*scale}"/>`).join('')
+    `<polygon points="${axes.map((_,i) => point(i,radius*scale)).join(' ')}"/>`).join('')
   const spokes = axes.map((_,i) => `<path d="M${cx} ${cy}L${point(i,radius)}"/>`).join('')
   const labels = axes.map(({title},i) => {
-    const [x,y] = point(i, i%2 ? 211 : i%4 ? 215 : 192)
+    const [x,y] = point(i, i % (axes.length/2) === 0 ? 192 : 235)
     const [top,bottom] = title.split('|')
     return `<g class="radar-axis" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${title.replace('-|','-').replace('|',' ')}">
       <rect x="-54" y="-23" width="108" height="46" rx="10"/>
@@ -329,12 +337,11 @@ function setupRadar() {
     const points = axes.map(({radii},i) => point(i,radius*(radii[j] ?? 0)))
     // A missing endpoint is a visual notch, excluded from the numeric scale.
     const missing = axes[0].values[j] === null
-    const path = 'M'+points.slice(missing ? 1 : 0).join('L')+(missing ? '' : 'Z')
-    const notch = missing ? `<path stroke-dasharray="5 5" d="M${points.at(-1)}L${points[0]}L${points[1]}"/>` : ''
+    const path = 'M'+points.join('L')+'Z'
     const dots = points.map(([x,y],i) =>
       `<circle cx="${x}" cy="${y}" r="4" class="${!i && missing ? 'unreported' : ''}"/>`).join('')
     return `<g class="radar-profile" style="color:${color}" aria-hidden="true">
-      <polygon points="${points.join(' ')}"/><path d="${path}"/>${notch}${dots}</g>`
+      <polygon points="${points.join(' ')}"/><path d="${path}"/>${dots}</g>`
   }).join('')
   radar.innerHTML = `<g class="radar-grid">${rings}${spokes}</g>${profiles}${labels}`
   legend.innerHTML = planners.map(([name,color],j) => `<button class="planner-row" style="--planner:${color}">
